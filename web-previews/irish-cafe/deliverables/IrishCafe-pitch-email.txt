@@ -1,0 +1,19 @@
+Subject: A website preview for The Irish Cafe
+
+Hi,
+
+I'm a web designer based in Madurai. I put together a preview of what a website for The Irish Cafe could look like, built from your own photos and menu. A short phone recording is attached.
+
+What it does:
+- Opens on your white brick wall and crest sign, with the track lights switching on
+- A sliding strip of your dishes, and a swipeable "What people order" section with prices
+- Your full menu (appetizers to desserts) with veg and non-veg markers and a "Veg only" switch
+- Call, Directions and Menu buttons always at the bottom of the phone screen, so people can reach you in one tap
+
+It's built mainly for phones, which is where most people find a cafe on Google Maps.
+
+If you like it, I can update the prices, hours and photos with you and put it live on your own domain. Happy to show it on my phone if you'd like to see it in person.
+
+Thanks,
+[Your name]
+[Your phone number]
