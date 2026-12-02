@@ -1,0 +1,497 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Irish Cafe</title>
+<meta name="description" content="The Irish Cafe near Yadava College. Irish, American and Italian comfort food: wood-fired style pizza, burgers, pasta, shepherd's pie and Irish coffee.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:ital,wght@0,400;0,500;0,600;1,400&family=Ultra&display=swap" rel="stylesheet">
+<style>
+:root{
+  --limewash:#F2F2EE;
+  --paper:#FBFBF8;
+  --iron:#262422;
+  --iron-soft:#5B5853;
+  --walnut:#4A2D1B;
+  --walnut-dark:#2F1C10;
+  --fern:#2E5B3B;
+  --red:#A8231C;
+  --clay:#B4895A;
+  --mortar:#E2E2DC;
+  --line:#D6D4CD;
+
+  --display:"Ultra", "Rockwell Extra Bold", Georgia, serif;
+  --cond:"Barlow Condensed", "Arial Narrow", sans-serif;
+  --body:"Barlow", system-ui, sans-serif;
+
+  --gutter:clamp(16px, 4vw, 48px);
+  --max:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--limewash);color:var(--iron);font:400 17px/1.6 var(--body);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--fern);outline-offset:3px;border-radius:2px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--gutter)}
+.skip{position:absolute;left:-999px;top:8px;background:var(--iron);color:#fff;padding:8px 14px;z-index:50}
+.skip:focus{left:8px}
+
+/* ---------- crest ---------- */
+.crest{display:inline-block;vertical-align:middle}
+
+/* ---------- nav ---------- */
+.nav{position:sticky;top:0;z-index:20;background:rgba(242,242,238,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:400 15px/1 var(--display);letter-spacing:.04em}
+.brand .crest{width:26px;height:30px}
+.nav ul{display:flex;gap:clamp(14px,3vw,32px);list-style:none;margin:0;padding:0;align-items:center}
+.nav a{text-decoration:none;font:600 17px/1 var(--cond);letter-spacing:.02em}
+.nav a:hover{color:var(--red)}
+.nav .call{background:var(--iron);color:var(--limewash);padding:9px 14px;border-radius:3px}
+.nav .call:hover{background:var(--red);color:#fff}
+@media (max-width:520px){.nav .hide-sm{display:none}}
+
+/* ---------- hero: the wall ---------- */
+.wall{
+  position:relative;overflow:hidden;
+  background-color:var(--limewash);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='56'%3E%3Cg fill='none' stroke='%23DEDDD6' stroke-width='2'%3E%3Cpath d='M0 1H72M0 29H72M1 1V29M37 29V56'/%3E%3C/g%3E%3C/svg%3E");
+  padding:0 0 0;
+}
+.track{position:absolute;inset:0 0 auto 0;height:14px;background:var(--iron);z-index:2}
+.spots{position:absolute;inset:0;pointer-events:none;z-index:1}
+.spot{position:absolute;top:0;width:44vw;max-width:560px;height:100%;transform:translateX(-50%);
+  background:radial-gradient(ellipse 50% 62% at 50% 0%, rgba(255,247,226,.95), rgba(255,247,226,.35) 45%, rgba(255,247,226,0) 72%);
+  opacity:0;animation:lightOn .9s ease-out forwards}
+.spot::before{content:"";position:absolute;left:50%;top:10px;width:18px;height:26px;margin-left:-9px;background:var(--iron);border-radius:3px 3px 8px 8px}
+.spot:nth-child(1){left:18%;animation-delay:.25s}
+.spot:nth-child(2){left:50%;animation-delay:.55s}
+.spot:nth-child(3){left:82%;animation-delay:.85s}
+.wall-shade{position:absolute;inset:0;background:rgba(40,38,34,.10);z-index:0;animation:shadeOff 1.6s ease-out .2s forwards}
+@keyframes lightOn{0%{opacity:0}30%{opacity:.6}40%{opacity:.25}100%{opacity:1}}
+@keyframes shadeOff{to{opacity:0}}
+@media (prefers-reduced-motion:reduce){.spot{animation:none;opacity:1}.wall-shade{display:none}}
+
+.sign{position:relative;z-index:3;text-align:center;padding:clamp(110px,16vw,170px) var(--gutter) clamp(48px,7vw,72px)}
+.sign h1{margin:0;font:400 clamp(44px,10.5vw,132px)/.9 var(--display);letter-spacing:.02em;display:flex;align-items:flex-end;justify-content:center;gap:.12em;
+  text-shadow:0 .03em 0 rgba(0,0,0,.18), 0 .08em .14em rgba(0,0,0,.12)}
+.sign h1 .crest{width:1.05em;height:1.25em;margin:0 .04em -.02em;filter:drop-shadow(0 .05em .08em rgba(0,0,0,.15))}
+.sign h1 .cafe{font-size:.62em;margin-bottom:.06em}
+.sign .cuisines{margin:.9em 0 0;font:400 clamp(13px,2vw,22px)/1 var(--display);letter-spacing:.14em;word-spacing:.5em}
+.sign p.lede{max-width:34em;margin:clamp(28px,4vw,44px) auto 0;font-size:clamp(17px,1.8vw,19px);color:var(--iron-soft)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:26px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:3px;text-decoration:none;font:600 18px/1 var(--cond);letter-spacing:.02em;border:2px solid var(--iron);transition:background .15s,color .15s}
+.btn.solid{background:var(--iron);color:var(--limewash)}
+.btn.solid:hover{background:var(--red);border-color:var(--red)}
+.btn.ghost:hover{background:var(--iron);color:var(--limewash)}
+
+.room{position:relative;z-index:3}
+.room img{width:100%;height:clamp(240px,46vw,560px);object-fit:cover;object-position:50% 55%}
+
+/* ---------- quote ---------- */
+.quote{padding:clamp(64px,9vw,120px) 0}
+.quote .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(28px,5vw,72px);align-items:center}
+.quote blockquote{margin:0;font:400 clamp(30px,4.4vw,54px)/1.12 var(--display);letter-spacing:.005em}
+.quote figcaption{margin-top:18px;color:var(--iron-soft);font-size:16px}
+.quote .pics{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.quote .pics img{width:100%;height:100%;object-fit:cover;border-radius:2px}
+.quote .pics .tall{grid-row:span 2;aspect-ratio:4/5}
+.quote .pics .sq{aspect-ratio:1/1}
+@media (max-width:820px){.quote .wrap{grid-template-columns:1fr}}
+
+/* ---------- favourites ---------- */
+.favs{padding:0 0 clamp(64px,9vw,110px)}
+.head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px;margin-bottom:28px}
+h2{margin:0;font:400 clamp(30px,4vw,46px)/1.05 var(--display);letter-spacing:.01em}
+.head p{margin:0;color:var(--iron-soft);max-width:30em}
+.fav-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:clamp(150px,17vw,220px);gap:12px}
+.fav{position:relative;margin:0;overflow:hidden;border-radius:2px;background:var(--mortar)}
+.fav img{width:100%;height:100%;object-fit:cover}
+.fav.big{grid-column:span 2;grid-row:span 2}
+.fav.wide{grid-column:span 2}
+.fav figcaption{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;gap:10px;align-items:flex-end;padding:30px 14px 12px;color:#fff;
+  background:linear-gradient(to top,rgba(20,14,8,.78),rgba(20,14,8,0));font:600 19px/1.1 var(--cond)}
+.fav figcaption span{font-weight:500;opacity:.9;white-space:nowrap}
+@media (max-width:760px){.fav-grid{grid-template-columns:1fr 1fr;grid-auto-rows:170px}.fav.big{grid-column:span 2;grid-row:span 1;height:auto}.fav.big{grid-row:span 2}}
+
+/* ---------- menu: paper on the table ---------- */
+.menu{background:var(--walnut);
+  background-image:repeating-linear-gradient(90deg, rgba(0,0,0,.0) 0 118px, rgba(0,0,0,.28) 118px 122px, rgba(0,0,0,0) 122px 240px),
+    repeating-linear-gradient(90deg, rgba(255,255,255,.025) 0 3px, rgba(0,0,0,.03) 3px 7px);
+  padding:clamp(56px,8vw,100px) 0}
+.sheet{position:relative;background:var(--paper);color:var(--iron);border-radius:2px;box-shadow:0 2px 0 rgba(0,0,0,.25),0 24px 50px rgba(0,0,0,.35);
+  padding:clamp(28px,5vw,64px) clamp(20px,5vw,64px) clamp(36px,5vw,64px);overflow:hidden}
+.sheet::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' fill='none' stroke='%23262422' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 40l44-18-6 52z'/%3E%3Ccircle cx='38' cy='38' r='3'/%3E%3Ccircle cx='50' cy='50' r='2.5'/%3E%3Cpath d='M130 22h28v26a14 14 0 01-28 0z'/%3E%3Cpath d='M158 28h6a6 6 0 010 12h-6M136 14c2-4-2-6 0-10M148 14c2-4-2-6 0-10'/%3E%3Cpath d='M200 120c-8-10 4-20 10-10 6-10 18 0 10 10 10 6 0 18-10 10 0 12-14 12-10 0-10 8-20-4-10-10'/%3E%3Cpath d='M210 128l-4 22'/%3E%3Cpath d='M30 150c18-4 34 4 40 18-16 6-34 0-40-18z'/%3E%3Cpath d='M34 152c12 6 22 10 34 14'/%3E%3Cpath d='M110 190v36M104 190v12a6 6 0 0012 0v-12M110 190v0'/%3E%3Cpath d='M130 188c10 0 10 20 0 22v16'/%3E%3Cpath d='M96 96c8-14 30-14 38 0'/%3E%3Cpath d='M92 96h46l-6 10h-34z'/%3E%3Cpath d='M180 200c14-10 30-6 38 4-6 2-12 4-14 10-6-10-14-14-24-14z'/%3E%3C/svg%3E");
+  background-size:240px;opacity:.07;
+  -webkit-mask:linear-gradient(#000,#000) top/100% 120px no-repeat;mask:linear-gradient(#000,#000) top/100% 120px no-repeat}
+.sheet-head{position:relative;display:flex;flex-wrap:wrap;gap:16px 32px;justify-content:space-between;align-items:flex-end;margin-bottom:24px}
+.sheet-head h2{color:var(--red)}
+.sheet-head p{margin:6px 0 0;color:var(--iron-soft);font-size:15px}
+
+.legend{display:flex;gap:18px;align-items:center;font-size:15px;color:var(--iron-soft)}
+.mark{display:inline-grid;place-items:center;width:15px;height:15px;border:1.6px solid currentColor;border-radius:2px;flex:none}
+.mark::after{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.mark.v{color:var(--fern)}
+.mark.n{color:var(--red)}
+
+.vegtoggle{display:inline-flex;align-items:center;gap:10px;cursor:pointer;font:600 17px/1 var(--cond);user-select:none}
+.vegtoggle input{position:absolute;opacity:0;width:1px;height:1px}
+.vegtoggle .sw{width:42px;height:24px;border-radius:12px;background:var(--line);position:relative;transition:background .15s}
+.vegtoggle .sw::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.3);transition:transform .15s}
+.vegtoggle input:checked + .sw{background:var(--fern)}
+.vegtoggle input:checked + .sw::after{transform:translateX(18px)}
+.vegtoggle input:focus-visible + .sw{outline:3px solid var(--fern);outline-offset:2px}
+
+.tabs{position:relative;scroll-behavior:smooth;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;border-bottom:2px solid var(--iron);margin:0 calc(-1 * clamp(20px,5vw,64px));padding:0 clamp(20px,5vw,64px)}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;appearance:none;border:0;background:none;cursor:pointer;padding:12px 12px 10px;font:600 18px/1 var(--cond);color:var(--iron-soft);border-radius:3px 3px 0 0;letter-spacing:.01em}
+.tab:hover{color:var(--iron)}
+.tab[aria-selected="true"]{background:var(--iron);color:var(--paper)}
+
+.panel{position:relative;padding-top:28px}
+.panel-intro{margin:0 0 20px;color:var(--iron-soft);font-size:15px;max-width:44em}
+.items{list-style:none;margin:0;padding:0;columns:2;column-gap:clamp(28px,5vw,64px)}
+@media (max-width:760px){.items{columns:1}}
+.item{break-inside:avoid;padding:14px 0;border-bottom:1px dashed var(--line);display:grid;grid-template-columns:auto 1fr auto;gap:2px 10px;align-items:start}
+.item .mark{margin-top:4px}
+.item .marks{display:flex;gap:4px;margin-top:4px}
+.item .marks .mark{margin-top:0}
+.item h3{margin:0;font:700 20px/1.2 var(--cond);letter-spacing:.005em}
+.item .new{display:inline-block;margin-left:6px;padding:2px 6px;font:600 12px/1.2 var(--cond);background:var(--red);color:#fff;border-radius:2px;vertical-align:2px;letter-spacing:.03em}
+.item .price{font:600 19px/1.2 var(--cond);white-space:nowrap;text-align:right}
+.item .price small{display:block;font:500 13px/1.3 var(--body);color:var(--iron-soft)}
+.item p{grid-column:2 / 4;margin:2px 0 0;font-size:15px;line-height:1.5;color:var(--iron-soft)}
+.item.nomark{grid-template-columns:1fr auto}
+.item.nomark p{grid-column:1 / 3}
+.empty{padding:28px 0;color:var(--iron-soft)}
+.fineprint{position:relative;margin:28px 0 0;font-size:14px;color:var(--iron-soft)}
+
+/* ---------- tile band ---------- */
+.tiles{height:72px;background-color:#E9DFCF;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72'%3E%3Cg fill='none' stroke='%238C6741' stroke-width='2'%3E%3Cpath d='M36 6l30 30-30 30L6 36z'/%3E%3Ccircle cx='36' cy='36' r='9'/%3E%3Cpath d='M0 0l14 14M72 0L58 14M0 72l14-14M72 72L58 58'/%3E%3C/g%3E%3Cg fill='%23B4895A'%3E%3Ccircle cx='36' cy='36' r='4'/%3E%3Cpath d='M36 14l4 8h-8zM36 58l4-8h-8zM14 36l8 4v-8zM58 36l-8 4v-8z'/%3E%3C/g%3E%3C/svg%3E");
+  background-size:72px;border-top:3px solid var(--walnut-dark);border-bottom:1px solid var(--line)}
+
+/* ---------- visit ---------- */
+.visit{padding:clamp(64px,9vw,110px) 0}
+.visit .wrap{display:grid;grid-template-columns:.95fr 1.05fr;gap:clamp(28px,5vw,72px);align-items:center}
+.visit img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:2px}
+.visit dl{display:grid;grid-template-columns:auto 1fr;gap:14px 24px;margin:26px 0 30px}
+.visit dt{font:600 18px/1.4 var(--cond)}
+.visit dd{margin:0;color:var(--iron-soft)}
+.visit dd a{color:var(--iron);font-weight:600}
+.visit .cta{justify-content:flex-start}
+@media (max-width:820px){.visit .wrap{grid-template-columns:1fr}.visit img{aspect-ratio:4/3}}
+
+footer{background:var(--iron);color:#CFCDC7;padding:36px 0;font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;align-items:center}
+footer .brand{color:var(--limewash)}
+</style>
+</head>
+<body>
+<a class="skip" href="#menu">Skip to the menu</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="crest" viewBox="0 0 100 118">
+    <path d="M8 8 C30 14 70 14 92 8 L92 58 C92 86 70 104 50 112 C30 104 8 86 8 58 Z" fill="none" stroke="currentColor" stroke-width="7"/>
+    <path d="M30 70 L50 92 L70 70" fill="none" stroke="currentColor" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+    <text x="50" y="50" text-anchor="middle" font-size="19" textLength="66" lengthAdjust="spacingAndGlyphs" fill="currentColor" font-family="Ultra, Georgia, serif">IRISH</text>
+  </symbol>
+</svg>
+
+<nav class="nav" aria-label="Main">
+  <div class="wrap">
+    <a class="brand" href="#top"><svg class="crest" aria-hidden="true"><use href="#crest"/></svg>The Irish Cafe</a>
+    <ul>
+      <li><a href="#menu">Menu</a></li>
+      <li class="hide-sm"><a href="#visit">Visit</a></li>
+      <li><a class="call" href="tel:+918015186757">Call</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main id="top">
+  <header class="wall">
+    <div class="wall-shade" aria-hidden="true"></div>
+    <div class="track" aria-hidden="true"></div>
+    <div class="spots" aria-hidden="true"><i class="spot"></i><i class="spot"></i><i class="spot"></i></div>
+
+    <div class="sign">
+      <h1 aria-label="The Irish Cafe">
+        <span aria-hidden="true">THE</span>
+        <svg class="crest" aria-hidden="true"><use href="#crest"/></svg>
+        <span class="cafe" aria-hidden="true">CAFE</span>
+      </h1>
+      <p class="cuisines">IRISH AMERICAN ITALIAN</p>
+      <p class="lede">Shepherd's pie, 12-inch pizzas, stacked burgers and proper Irish coffee, served on wooden tables a short walk from Yadava College.</p>
+      <div class="cta">
+        <a class="btn solid" href="#menu">See the menu</a>
+        <a class="btn ghost" href="tel:+918015186757">Call to book a table</a>
+      </div>
+    </div>
+    <div class="room"><img src="img/interior.jpg" alt="Inside The Irish Cafe: white walls with the cafe's crest sign, wooden tables, metal chairs and a patterned tile floor"></div>
+  </header>
+
+  <section class="quote" aria-label="About the cafe">
+    <div class="wrap">
+      <figure style="margin:0">
+        <blockquote>Sometimes a little comfort food can go a long way.</blockquote>
+        <figcaption>Painted on our back wall, and the reason the portions are the size they are.</figcaption>
+      </figure>
+      <div class="pics">
+        <img class="tall" src="img/crest-room.jpg" alt="The long dining room with the crest sign on the far wall">
+        <img class="sq" src="img/mural.jpg" alt="The hand-lettered comfort food mural beside a wall of framed prints">
+        <img class="sq" src="img/brick-room.jpg" alt="White brick wall with the cafe sign and potted plants">
+      </div>
+    </div>
+  </section>
+
+  <section class="favs" aria-labelledby="favs-h">
+    <div class="wrap">
+      <div class="head">
+        <h2 id="favs-h">What people order</h2>
+        <p>The plates that turn up most in our guests' photos.</p>
+      </div>
+      <div class="fav-grid">
+        <figure class="fav big"><img src="img/cocktail-prawns.jpg" alt="Spicy cocktail prawns hung around a glass of dip" loading="lazy"><figcaption>Spicy Cocktail Prawns <span>₹320</span></figcaption></figure>
+        <figure class="fav"><img src="img/burger-shroom.jpg" alt="Shroom Hill burger with potato wedges" loading="lazy"><figcaption>Shroom Hill Burger <span>₹220</span></figcaption></figure>
+        <figure class="fav"><img src="img/calamari.jpg" alt="Crunchy calamari rings with a wedge of lime" loading="lazy"><figcaption>Calamari Rings <span>₹310</span></figcaption></figure>
+        <figure class="fav"><img src="img/fish-chips.jpg" alt="Fish and chips on a wooden board" loading="lazy"><figcaption>Fish and Chips <span>₹320</span></figcaption></figure>
+        <figure class="fav"><img src="img/garlic-bread.jpg" alt="Cheesy garlic bread with parsley" loading="lazy"><figcaption>Cheesy Garlic Bread <span>₹180</span></figcaption></figure>
+        <figure class="fav wide"><img src="img/pizza-bbq.jpg" alt="A whole BBQ chicken pizza" loading="lazy"><figcaption>BBQ Chicken Pizza <span>₹390</span></figcaption></figure>
+        <figure class="fav"><img src="img/wings.jpg" alt="Glazed chicken wings with a mayo drizzle" loading="lazy"><figcaption>Chicken Wings <span>₹290</span></figcaption></figure>
+        <figure class="fav"><img src="img/brownie.jpg" alt="Fudgy brownie with a scoop of ice cream and chocolate sauce" loading="lazy"><figcaption>Fudgy Brownie <span>₹160</span></figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="menu" id="menu" aria-labelledby="menu-h">
+    <div class="wrap">
+      <div class="sheet">
+        <div class="sheet-head">
+          <div>
+            <h2 id="menu-h">The menu</h2>
+            <p>Prices in rupees. Where you see two prices, the first is the veg version.</p>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:14px 26px;align-items:center">
+            <div class="legend"><span style="display:inline-flex;gap:6px;align-items:center"><i class="mark v"></i>Veg</span><span style="display:inline-flex;gap:6px;align-items:center"><i class="mark n"></i>Non-veg</span></div>
+            <label class="vegtoggle"><input type="checkbox" id="vegOnly"><span class="sw" aria-hidden="true"></span>Veg only</label>
+          </div>
+        </div>
+        <div class="tabs" role="tablist" aria-label="Menu sections" id="tabs"></div>
+        <div class="panel" role="tabpanel" id="panel" tabindex="0"></div>
+        <p class="fineprint">Pizzas are 12 inches. Build your own with the 12 inch DIY pizza: pick the sauce, cheese and toppings, or go half and half.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="tiles" aria-hidden="true"></div>
+
+  <section class="visit" id="visit" aria-labelledby="visit-h">
+    <div class="wrap">
+      <img src="img/facade.jpg" alt="The Irish Cafe sign on the white brick garden wall outside, surrounded by plants" loading="lazy">
+      <div>
+        <h2 id="visit-h">Come and eat</h2>
+        <dl>
+          <dt>Where</dt><dd>Near Yadava College, Madurai</dd>
+          <dt>When</dt><dd>Open every day, 12 pm to 11 pm</dd>
+          <dt>Phone</dt><dd><a href="tel:+918015186757">080151 86757</a></dd>
+          <dt>Tables</dt><dd>Walk in, or call ahead for groups of six or more.</dd>
+        </dl>
+        <div class="cta">
+          <a class="btn solid" href="https://www.google.com/maps/search/?api=1&query=The+Irish+Cafe+Yadava+College+Madurai" target="_blank" rel="noopener">Get directions</a>
+          <a class="btn ghost" href="tel:+918015186757">Call the cafe</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="brand" href="#top"><svg class="crest" aria-hidden="true"><use href="#crest"/></svg>The Irish Cafe</a>
+    <span>Irish, American and Italian comfort food in Madurai</span>
+  </div>
+</footer>
+
+<script>
+// v = veg, n = non-veg, b = both (veg / non-veg versions)
+const MENU = [
+ {id:"appetizers", name:"Appetizers", items:[
+  ["v","Bruschetta on Garlic Bread","Grilled bread topped with chopped garlic, juicy tangy tomatoes, olive oil and salt","160"],
+  ["v","Cheesy Garlic Bread","Creamy, buttery and cheesy garlic flavoured bread","180"],
+  ["v","Mushroom Garden","Subtly spiced mushrooms planted on a bed of mashed potatoes","210"],
+  ["v","Potato Wedges / French Fries","The classic ones","150"],
+  ["b","Baked Nachos","Crispy nachos tossed with lettuce, salsa, jalapeños and chicken cubes or cottage cheese, with a melted cheese dip","220 / 250"],
+  ["n","Chicken Wings","Juicy wings in hot sauce, BBQ sauce or butter garlic sauce","290"],
+  ["n","Fish and Chips","Salty, savoury and full of flavour. Served with tartar dip","320"],
+  ["n","Butter Garlic Prawns","Prawns infused with butter, garlic, pepper and lemon juice","320"],
+  ["n","Spicy Cocktail Prawns","Spicy prawns served around a cocktail glass of dip","320"],
+  ["n","Calamari Rings","Crunchy calamari with a zesty dip","310"],
+  ["n","Loaded Potatoes, Chicken / Lamb","A submarine potato loaded with subtly spiced creamy chicken or lamb, baked to perfection","270 / 290"],
+ ]},
+ {id:"mains", name:"Main course", items:[
+  ["v","Shepherd's Pie","Juicy vegetables in a rich gravy, topped with creamy cheesy mashed potatoes and baked until golden","250"],
+  ["v","Grilled Cottage Cheese","With herbed rice or mashed potatoes, brown sauce and roasted vegetables","250"],
+  ["v","Loaded Potatoes","A submarine potato loaded with subtly spiced creamy mushroom and cottage cheese, baked to perfection","260"],
+  ["n","Shepherd's Pie","Juicy meat and vegetables in a rich gravy, topped with creamy cheesy mashed potatoes and baked until golden","340"],
+  ["n","Lemon Chicken Steak","Parmesan-crusted lemon chicken in a fresh, zesty sauce","320"],
+  ["n","Chicken Parmesan","Crispy crumbed chicken fillet with parmesan and mozzarella on a bed of Italian tomato sauce","320"],
+  ["n","Grilled Chicken Steak / Fish Steak","Grilled king fish or chicken with herbed rice and roasted vegetables. Pick pepper, BBQ or mushroom sauce","310 / 340","chicken / fish"],
+  ["n","Butter Garlic Fish","Parmesan-crusted lemon fish in a fresh, zesty sauce","340"],
+  ["n","Lamb Ribs","Slow-braised spiced lamb ribs with fresh herbs and red wine, on mashed potatoes with rich brown gravy","340"],
+  ["n","Traditional Irish Goulash","A rich, hearty Irish stew of root vegetables and lamb, served with Irish bread","310"],
+  ["n","Grilled Sausage","Dijon-marinated grilled sausage with vegetables and mashed potatoes","310"],
+ ]},
+ {id:"pizza", name:"Pizza", intro:"All pizzas are 12 inch.", items:[
+  ["v","Classic Margherita","Shredded mozzarella, tomato and basil","340"],
+  ["v","Zen","Broccoli, green pepper, olives, capers and cottage cheese on a creamy pesto or tomato basil sauce","380"],
+  ["v","Sicilia","Fresh tomato sauce, mushrooms, garlic, pickled onions, confit tomatoes, chilli oil and basil with cheddar and mozzarella","360"],
+  ["v","Rustic","Spicy tomato sauce with Italian herbs, olives, onions, broccoli, roasted garlic, corn, parmesan and mozzarella","360"],
+  ["v","Pizza Alla Vod","Fresh tomato sauce with cheddar, pineapple, jalapeño, red peppers, cottage cheese, capers, corn and mozzarella","380"],
+  ["v","Quattro Formaggio","Cream cheese, smoked cheddar, mozzarella and parmesan","370"],
+  ["v","Fiery Aubergine","Tomato basil base, cheddar, mozzarella, grilled baby eggplant, jalapeño, mushrooms, confit tomato and chilli oil","400"],
+  ["v","Bocconcini Pesto Pizza","Basil pesto base, parmesan, bocconcini, mozzarella and cheddar","380"],
+  ["n","BBQ Chicken","Hickory BBQ chicken, pineapple, jalapeños and corn","390"],
+  ["n","Pollo Picante","Hot tomato sauce with Italian herbs, roasted chicken, capers, pickled onions, olives and mozzarella","400"],
+  ["n","St. Patrick's Irish Breakfast Pizza","Sausages, crispy potato wedges, onions and mushrooms with two cracked eggs in the middle, cheddar and mozzarella","420"],
+  ["n","Chicken Pepperoni","Melty, meaty chicken pepperoni on a garlic tomato base","440"],
+  ["n","Lamb Rosemarino","Tomato basil sauce, cheddar, mozzarella, spicy rosemary minced lamb, pickled onions, confit tomatoes and chilli oil","440"],
+  ["n","Gemberetto","Prawns, basil, capers and fresh tomato in béchamel with a pesto drizzle","440"],
+  ["n","Nortica Pizza","Tuna chunks, caramelised onions, fresh onions, olives, jalapeños and balsamic glaze","440"],
+  ["n","Aqua Bounty Pizza","Prawns, calamari, fish, olives, red peppers and confit tomatoes","510"],
+  ["n","Carnivorous's Cave","Chicken pepperoni, roasted chicken, chicken sausage, minced meat, jalapeño, onion and cheddar on tomato basil sauce","500"],
+  ["b","12 Inch DIY Pizza","Your choice of base sauce, cheese and toppings. Half and half works too","450 / 550"],
+ ]},
+ {id:"pasta", name:"Pasta", items:[
+  ["b","Al' Arrabiata","All-time favourite garlic, chilli and parsley in plum tomato sauce, with or without diced chicken","200 / 240"],
+  ["b","Pasta Alfredo","Pasta tossed with herby garlic butter, cream and parmesan for a luscious creamy sauce","220 / 260"],
+  ["b","Ravioli or Tortellini","Stuffed pasta in pink sauce, with vegetable or chicken filling","220 / 260"],
+  ["v","Mac and Cheese","Classic macaroni baked in a cheddar cheese sauce","260"],
+  ["n","Spaghetti Bolognese","Slow-cooked thick minced meat sauce topped with fresh basil and parmesan","280"],
+  ["n","Pasta Pescatore","Pasta with mixed seafood in a light, flavoured plum tomato sauce","320"],
+  ["b","Timballo","Spaghetti with marinara, the meat of your choice, olives, shredded mozzarella and grated parmesan","290"],
+  ["b","Pasta Pesto alla Genovese","Basil pesto with a rustic texture, with veggies, chicken or seafood","240 / 280 / 300","veg / chicken / seafood",true],
+  ["b","Aglio Olio","Spaghetti tossed in garlic, chilli flakes, parsley and olive oil, with veggies, chicken or prawns","200 / 240 / 290","veg / chicken / prawns",true],
+ ]},
+ {id:"lasagna", name:"Lasagna", items:[
+  ["v","Lasagna Vegetarian","Baked layers with seasonal vegetables, mozzarella, plum tomato sauce and béchamel. Served with garlic toast","250"],
+  ["n","Lasagna au Poulet","Oven-baked sheet pasta layered with minced chicken ragù, vegetables, mozzarella and béchamel. Served with garlic toast","290"],
+  ["n","Lasagna di Montone","Oven-baked sheet pasta layered with minced mutton ragù, vegetables, mozzarella and béchamel. Served with garlic toast","320"],
+ ]},
+ {id:"burgers", name:"Burgers", items:[
+  ["v","Chilly Lime Pesto","Veg patty, lime pesto sauce, cheese, lettuce, mayo and jalapeños","200"],
+  ["v","Shroom Hill Burger","Butter-sautéed mushrooms on a crispy veg patty with chilli garlic mayonnaise","220"],
+  ["v","Barnyard Burger","Sautéed cottage cheese and veg patty, mushrooms, caramelised onions, jalapeños, tomato, lettuce and sour cream","240"],
+  ["n","Classic Cheese Burger","Handmade ground chicken patty, cheese slice, lettuce, tomato, mayo and mustard","250"],
+  ["n","Roasted Chicken Burger","Succulent roasted chicken breast, cheese, pickled jalapeños and lettuce in our house sauce","270"],
+  ["n","Mafia Burger","Lemon aioli, handmade lamb patty, cheese, caramelised onions, chicken sausages, steak sauce and a fried egg","300"],
+  ["n","There's Something Fishy","Crumb-fried fish, tartar sauce and pickles","280"],
+  ["n","Surf and Turf","Crunchy calamari rings and crab meat on a lamb patty with tomato, jalapeño and caramelised onions in our cocktail sauce","340",null,true],
+ ]},
+ {id:"sandwiches", name:"Sandwiches", items:[
+  ["v","Irish Cheese Sandwich","If you love cheese, this is your time to indulge","210"],
+  ["v","Spicy Cottage Cheese Sandwich","Cottage cheese, herbs and hot sauce","235"],
+  ["v","Spicy Grilled Mushroom Sandwich","Spicy chopped mushrooms and herbs in butter, topped with mayo and cheese and grilled","235"],
+  ["v","Vegetable Club Sandwich","Crunchy lettuce, tomatoes, jalapeños, cucumber, corn, mayonnaise and cheese","250"],
+  ["n","Irish Cheese and Egg Sandwich","Soft buttery scrambled eggs with our four-cheese blend","250"],
+  ["n","Pulled Chicken Sandwich","Mint sour cream and roasted chicken layered with caramelised onion","270"],
+  ["n","Club Sandwich","A double decker of chicken chunks, crunchy veggies, egg and cheese","290"],
+  ["n","Tuna in Cream Cheese","Classic tuna salad with crisp celery and chopped onions","290"],
+ ]},
+ {id:"coffee", name:"Coffee", drinks:true, items:[
+  ["v","Irish Coffee","","160"],
+  ["v","Latte","","120"],
+  ["v","Americano","Black coffee served with sugar","110"],
+  ["v","Cappuccino","","120"],
+  ["v","Hot Cocoa","Served with cream and sugar","160"],
+  ["v","French Press Coffee","","140"],
+  ["v","Cold Black Coffee","","120"],
+ ]},
+ {id:"quenchers", name:"Quenchers", drinks:true, items:[
+  ["v","Mojito","Lime, peach or watermelon","140"],
+  ["v","Mango Mule","All you need in mango, with a twist","160"],
+  ["v","Cold Frappe","","160"],
+  ["v","Caramel Frappuccino","","160"],
+  ["v","Chocolate Oreo with Bobas","","180"],
+  ["v","Nutella Shake with Bobas","","180"],
+  ["v","Ice Milo","","150"],
+ ]},
+ {id:"dessert", name:"Dessert", items:[
+  ["v","Cookie Ice Cream Sandwich","Giant choco chip cookies around ice cream, dipped in Belgian chocolate","150"],
+  ["v","Chocolate Almond Pudding","Smooth chocolate pudding with chopped almonds and orange caramel","150"],
+  ["v","Fudgy Brownie","Ultra fudgy and slightly chewy with a crackly top, served with a scoop of ice cream","160"],
+  ["v","New York Cheesecake","Classic baked cheesecake: dense, tangy, smooth and creamy. Eggless","160"],
+ ]},
+];
+
+const tabsEl = document.getElementById('tabs');
+const panel = document.getElementById('panel');
+const vegOnly = document.getElementById('vegOnly');
+let current = 0;
+
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const markHTML = t => t === 'b'
+  ? '<span class="marks"><i class="mark v" title="Veg"></i><i class="mark n" title="Non-veg"></i></span>'
+  : `<i class="mark ${t}" title="${t === 'v' ? 'Veg' : 'Non-veg'}"></i>`;
+
+MENU.forEach((s, i) => {
+  const b = document.createElement('button');
+  b.className = 'tab'; b.role = 'tab'; b.id = 'tab-' + s.id;
+  b.textContent = s.name;
+  b.setAttribute('aria-controls', 'panel');
+  b.addEventListener('click', () => select(i));
+  tabsEl.appendChild(b);
+});
+
+tabsEl.addEventListener('keydown', e => {
+  const k = e.key;
+  if (!['ArrowRight','ArrowLeft','Home','End'].includes(k)) return;
+  e.preventDefault();
+  let n = k === 'ArrowRight' ? current + 1 : k === 'ArrowLeft' ? current - 1 : k === 'Home' ? 0 : MENU.length - 1;
+  n = (n + MENU.length) % MENU.length;
+  select(n); tabsEl.children[n].focus();
+});
+
+function select(i){
+  current = i;
+  [...tabsEl.children].forEach((b, j) => {
+    b.setAttribute('aria-selected', j === i);
+    b.tabIndex = j === i ? 0 : -1;
+  });
+  const t = tabsEl.children[i];
+  if (t.offsetLeft < tabsEl.scrollLeft || t.offsetLeft + t.offsetWidth > tabsEl.scrollLeft + tabsEl.clientWidth)
+    tabsEl.scrollTo({left: t.offsetLeft - 24, behavior: 'smooth'});
+  render();
+}
+
+function render(){
+  const s = MENU[current];
+  panel.setAttribute('aria-labelledby', 'tab-' + s.id);
+  let items = s.items;
+  if (vegOnly.checked) items = items.filter(it => it[0] !== 'n');
+  const list = items.map(([t, name, desc, price, note, isNew]) => {
+    // for veg-only view, show just the veg price of dual-priced items
+    let p = price;
+    if (vegOnly.checked && t === 'b') p = price.split(' / ')[0];
+    const priceNote = vegOnly.checked && t === 'b' ? '' : (note ? `<small>${esc(note)}</small>` : '');
+    return `<li class="item${s.drinks ? ' nomark' : ''}">
+      ${s.drinks ? '' : markHTML(vegOnly.checked && t === 'b' ? 'v' : t)}
+      <h3>${esc(name)}${isNew ? '<span class="new">New</span>' : ''}</h3>
+      <div class="price">₹${esc(p)}${priceNote}</div>
+      ${desc ? `<p>${esc(desc)}</p>` : ''}
+    </li>`;
+  }).join('');
+  panel.innerHTML = (s.intro ? `<p class="panel-intro">${esc(s.intro)}</p>` : '') +
+    (items.length ? `<ul class="items">${list}</ul>` : `<p class="empty">Nothing vegetarian in this section. Try Pasta or Pizza.</p>`);
+}
+
+vegOnly.addEventListener('change', render);
+select(0);
+</script>
+</body>
+</html>
