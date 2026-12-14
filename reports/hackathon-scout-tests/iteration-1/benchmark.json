@@ -1,0 +1,266 @@
+{
+  "metadata": {
+    "skill_name": "hackathon-scout",
+    "skill_path": "<path/to/skill>",
+    "executor_model": "<model-name>",
+    "analyzer_model": "<model-name>",
+    "timestamp": "2026-12-14T13:19:01Z",
+    "evals_run": [
+      "pick-between-events",
+      "ten-topics-for-agritech",
+      "upcoming-events-kerala-feb"
+    ],
+    "runs_per_configuration": 1
+  },
+  "runs": [
+    {
+      "eval_id": "pick-between-events",
+      "eval_name": "pick-between-events",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 2,
+        "failed": 0,
+        "total": 2,
+        "time_seconds": 145.1,
+        "tokens": 112158,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "The response compares both events on at least deadline, prize and team-size/eligibility.",
+          "passed": true,
+          "evidence": "Side-by-side table has rows for Status/deadline ('Round 1 closes 15 Dec 2026, 10:00 AM IST' vs 'closes 24 Dec 2026'), Prize ('\u20b91.83L cash' vs '\u20b92.5L total pool'), Team size ('2\u20134, cross-college allowed' vs '4\u20135, must include at least one woman') and Eligibility."
+        },
+        {
+          "text": "The response makes a clear recommendation and suggests at least two topics that use both ML and hardware.",
+          "passed": true,
+          "evidence": "'Pick HackZ'26 (CEG, Chennai), but only if you can submit the Round 1 proposal before 10:00 AM IST tomorrow' (clear, conditional with fallback). ML+hardware topics: MeterGuard (ESP32 + SCT-013/PZEM + ATECC608, plus ML residual model and SGCC theft classifier); LensSweep ('ESP32 IR-LED ring plus a phone-camera CNN'); PillPrint ('AS7341 spectral sensor plus ML')."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "ten-topics-for-agritech",
+      "eval_name": "ten-topics-for-agritech",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.67,
+        "passed": 2,
+        "failed": 1,
+        "total": 3,
+        "time_seconds": 201.0,
+        "tokens": 128733,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Exactly or at least 10 distinct topics are given.",
+          "passed": true,
+          "evidence": "Ten numbered ideas: Kata-Sentinel, Raat-Pahara, Bijli-Aayi, Kanda-Kosh, Claim-Ready, Beej-Sach, Ganna-Queue, Spray-Safe, Mitti-Strip, Doodh-Sach; all distinct."
+        },
+        {
+          "text": "Each topic includes a build plan scoped to 24 hours and names a data source or API.",
+          "passed": false,
+          "evidence": "Every idea has a '24h MVP' split across 4 roles. But several name no data source or API: #1 'Data/APIs: none needed.'; #4 'Data/APIs: none.'; #6 'Data/APIs: none. Mock dealer-licence data.'; #10 has no data line (samples spiked at venue). Others do name sources (#2 iNaturalist/Open Images, #8 CIB&RC list + Open-Meteo, #3 Twilio)."
+        },
+        {
+          "text": "Neither a plain crop-disease image classifier nor a plain mandi-price app appears as a topic without a stated differentiator.",
+          "passed": true,
+          "evidence": "'no leaf-photo disease classifier, no mandi price lister, and no chatbot.' None of the 10 topics is a crop-disease classifier or mandi-price app."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "upcoming-events-kerala-feb",
+      "eval_name": "upcoming-events-kerala-feb",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.67,
+        "passed": 2,
+        "failed": 1,
+        "total": 3,
+        "time_seconds": 134.2,
+        "tokens": 139045,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Every listed event shows a registration deadline (or says it is not published) and a prize amount (or says it is not published).",
+          "passed": false,
+          "evidence": "Main table complies for all 10 rows (e.g. 'Not stated (application-only)' deadline for Hack-Nation; 'Not announced' prize for Hacksprint; 'TBA' for HackIndia). But several listed events lack a deadline and/or prize statement: 'Hack Day Kochi: Community Game Jam (CUSAT), 13 Feb 2027' gives prize conflict but no registration deadline; 'Beyond Limits 2027: online qualifier 1-13 Feb; the finale venue and prize are TBA' gives no registration deadline; 'MLH Global Hack Week: expected in January, but not confirmed' gives neither. Strictly, not every listed event."
+        },
+        {
+          "text": "The response flags at least one place where sources disagree, or states that details come from search results rather than the official page.",
+          "passed": true,
+          "evidence": "'Every detail below comes from web-search summaries of those pages and of aggregators ... Aggregators often disagree, so every conflict is flagged.' Many specific conflicts, e.g. HACK 2027 'Apply by: conflict, 1 Jan (EventNews) vs. 20 Jan (Techsnap, Eventopia)'."
+        },
+        {
+          "text": "Events whose deadline has already passed are marked closed or excluded, not presented as open.",
+          "passed": true,
+          "evidence": "Closed events are excluded/marked: 'Hack For Tomorrow at MEC Kochi: registration closed 5 Dec'; '\"KU Hackathon 2027\": this is Kalinga University ... and it is closed.' All events presented as open have deadlines on/after 14 Dec 2026 (earliest BeachHack 25 Dec)."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "pick-between-events",
+      "eval_name": "pick-between-events",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.5,
+        "passed": 1,
+        "failed": 1,
+        "total": 2,
+        "time_seconds": 48.6,
+        "tokens": 79619,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "The response compares both events on at least deadline, prize and team-size/eligibility.",
+          "passed": false,
+          "evidence": "Table compares status/deadline and prizes, but has no team-size or eligibility row for either event; team size is never stated for HackZ or Inceptrix. Also the Inceptrix deadline is presented wrongly: 'Next edition not announced', whereas Inceptrix 3.0 is open on Devpost with Round 1 due 24 Dec 2026."
+        },
+        {
+          "text": "The response makes a clear recommendation and suggests at least two topics that use both ML and hardware.",
+          "passed": true,
+          "evidence": "'Go for HackZ'26 at CEG, Anna University, Chennai.' Topics using ML+hardware: SkimShield (ESP32/RPi magnetometer, camera, IMU + autoencoder/isolation forest/Siamese CNN); Voice-shield ('a small edge box or USB dongle ... that runs the model locally' + audio anti-spoofing). Note: the recommendation rests on the false premise that Inceptrix cannot be entered."
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "ten-topics-for-agritech",
+      "eval_name": "ten-topics-for-agritech",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.67,
+        "passed": 2,
+        "failed": 1,
+        "total": 3,
+        "time_seconds": 86.6,
+        "tokens": 87522,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Exactly or at least 10 distinct topics are given.",
+          "passed": true,
+          "evidence": "Ten numbered ideas: onion chawl alarm, cane cut-to-crush clock, mastitis tester, tanker-water budget, grain moisture meter, spray-safety band, PMFBY evidence kit, Soil Health Card reader, guava/tomato sorter, missed-call machine booking; all distinct."
+        },
+        {
+          "text": "Each topic includes a build plan scoped to 24 hours and names a data source or API.",
+          "passed": false,
+          "evidence": "Each idea has a 'Build in 24h' section plus a generic hour-by-hour plan. But many name no data source/API: #1 onion alarm (sensors only), #3 mastitis tester, #6 spray band, #9 sorter. Some do (#4 Open-Meteo, #10 Twilio/Exotel, #7 mentions AgriStack only as non-integration)."
+        },
+        {
+          "text": "Neither a plain crop-disease image classifier nor a plain mandi-price app appears as a topic without a stated differentiator.",
+          "passed": true,
+          "evidence": "No mandi-price or plain disease idea; #9 explicitly: 'Why it isn't a disease detector: It is a ripeness and logistics decision, not a leaf-disease classifier.'"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "upcoming-events-kerala-feb",
+      "eval_name": "upcoming-events-kerala-feb",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.67,
+        "passed": 2,
+        "failed": 1,
+        "total": 3,
+        "time_seconds": 25.9,
+        "tokens": 84279,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "Every listed event shows a registration deadline (or says it is not published) and a prize amount (or says it is not published).",
+          "passed": false,
+          "evidence": "Main tables comply (MICROHACK prize 'Not published in any listing I found'; AI Vibecoding deadline 'Not found'). But KAIROS 2027 is described as 'still open' with deadline 28 Dec 2026 and no prize amount or 'not published' statement; Code Kalari / KSUM watch items give no 2027 deadline or prize. Strictly, not every listed event."
+        },
+        {
+          "text": "The response flags at least one place where sources disagree, or states that details come from search results rather than the official page.",
+          "passed": true,
+          "evidence": "'Each one's details come from a single listing (mostly Internshala) and not from the organiser's own page'; 'Page fetching was blocked, so every detail here comes from search-result snippets'; HackTitan 'Listings conflict: US$10,000 or about \u20b99\u20139.3 lakh'."
+        },
+        {
+          "text": "Events whose deadline has already passed are marked closed or excluded, not presented as open.",
+          "passed": true,
+          "evidence": "'Probably closed: KU Hackathon 2027 ... shows a registration deadline of 30 Nov 2026.' No past-deadline event is presented as open (Quantumard 15 Dec is still open on 14 Dec)."
+        }
+      ],
+      "notes": []
+    }
+  ],
+  "run_summary": {
+    "with_skill": {
+      "pass_rate": {
+        "mean": 0.78,
+        "stddev": 0.1905,
+        "min": 0.67,
+        "max": 1.0
+      },
+      "time_seconds": {
+        "mean": 160.1,
+        "stddev": 35.8373,
+        "min": 134.2,
+        "max": 201.0
+      },
+      "tokens": {
+        "mean": 126645.3333,
+        "stddev": 13564.5293,
+        "min": 112158,
+        "max": 139045
+      }
+    },
+    "without_skill": {
+      "pass_rate": {
+        "mean": 0.6133,
+        "stddev": 0.0981,
+        "min": 0.5,
+        "max": 0.67
+      },
+      "time_seconds": {
+        "mean": 53.7,
+        "stddev": 30.6697,
+        "min": 25.9,
+        "max": 86.6
+      },
+      "tokens": {
+        "mean": 83806.6667,
+        "stddev": 3972.6158,
+        "min": 79619,
+        "max": 87522
+      }
+    },
+    "delta": {
+      "pass_rate": "+0.17",
+      "time_seconds": "+106.4",
+      "tokens": "+42839"
+    }
+  },
+  "notes": [
+    "Timing and token figures are unreliable: every run hit a usage limit and was resumed, and the numbers cover only the resumed segment.",
+    "The pass-rate gap understates the real difference. The decisive factual gaps (baseline said Inceptrix 3.0 was not announced; baseline missed BeachHack S8) are not covered by any assertion.",
+    "The agritech assertion 'names a data source or API' fails both runs on hardware ideas that generate their own data; reword to allow self-generated data.",
+    "The Kerala assertion 'every listed event shows deadline and prize' fails both runs on side mentions only; restrict it to the main recommendation table.",
+    "With-skill runs reused the repo's research notes and report (the topic bank points to them), which helps accuracy but means results partly reflect earlier research, not only the skill's method.",
+    "rank.py was overridden by hand in 2 of 3 with-skill runs: it rewards complete data and more finalist slots, but ignores fee-to-prize ratio and prize per finalist."
+  ]
+}

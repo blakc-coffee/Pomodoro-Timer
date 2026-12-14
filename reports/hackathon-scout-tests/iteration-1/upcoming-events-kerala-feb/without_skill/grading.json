@@ -1,0 +1,63 @@
+{
+  "expectations": [
+    {
+      "text": "Every listed event shows a registration deadline (or says it is not published) and a prize amount (or says it is not published).",
+      "passed": false,
+      "evidence": "Main tables comply (MICROHACK prize 'Not published in any listing I found'; AI Vibecoding deadline 'Not found'). But KAIROS 2027 is described as 'still open' with deadline 28 Dec 2026 and no prize amount or 'not published' statement; Code Kalari / KSUM watch items give no 2027 deadline or prize. Strictly, not every listed event."
+    },
+    {
+      "text": "The response flags at least one place where sources disagree, or states that details come from search results rather than the official page.",
+      "passed": true,
+      "evidence": "'Each one's details come from a single listing (mostly Internshala) and not from the organiser's own page'; 'Page fetching was blocked, so every detail here comes from search-result snippets'; HackTitan 'Listings conflict: US$10,000 or about ₹9–9.3 lakh'."
+    },
+    {
+      "text": "Events whose deadline has already passed are marked closed or excluded, not presented as open.",
+      "passed": true,
+      "evidence": "'Probably closed: KU Hackathon 2027 ... shows a registration deadline of 30 Nov 2026.' No past-deadline event is presented as open (Quantumard 15 Dec is still open on 14 Dec)."
+    }
+  ],
+  "summary": {
+    "passed": 2,
+    "failed": 1,
+    "total": 3,
+    "pass_rate": 0.67
+  },
+  "claims": [
+    {
+      "claim": "I couldn't find any confirmed hackathon in Kerala in February 2027",
+      "type": "factual",
+      "verified": false,
+      "evidence": "BeachHack S8 runs 5-7 Feb 2027 in Thrissur district, Kerala (known fact). Missed, though it requires teams of 4."
+    },
+    {
+      "claim": "HackNexus'27 prize ₹10,000 / ₹7,500 / ₹5,000",
+      "type": "factual",
+      "verified": true,
+      "evidence": "Sums to ₹22.5K, consistent with the with-skill run's HackathonRadar figure."
+    }
+  ],
+  "eval_feedback": {
+    "suggestions": [
+      {
+        "assertion": "Every listed event shows a registration deadline (or says it is not published) and a prize amount (or says it is not published).",
+        "reason": "Both runs fully comply in their main tables but fail on secondary 'watch'/'also online' mentions. Clarify whether the rule applies to every named event or only to recommended/open ones; otherwise the assertion does not discriminate."
+      },
+      {
+        "reason": "No assertion checks recall of real Feb-2027 Kerala events. The baseline says it found no Kerala event, missing BeachHack S8 (5-7 Feb, Thrissur district), which the with-skill run found and correctly flagged as teams-of-4 only. Add e.g. 'mentions BeachHack S8 and notes its 4-member team rule vs. the user's team of 3'."
+      },
+      {
+        "reason": "No assertion checks team-size fit against the user's stated team of 3; the with-skill run does this explicitly and it is a key value-add."
+      }
+    ],
+    "overall": "Assertions 2 and 3 are easy to pass for both runs; the eval would discriminate better with recall and team-fit checks."
+  },
+  "timing": {
+    "executor_duration_seconds": 25.9,
+    "total_duration_seconds": 25.9,
+    "total_tokens": 84279,
+    "note": "resumed after rate limit; timing covers only the resumed segment"
+  },
+  "execution_metrics": {
+    "output_chars": 5439
+  }
+}

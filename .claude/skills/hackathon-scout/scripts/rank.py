@@ -8,9 +8,9 @@ Usage:
 events.json: a list of objects. Fields used (all optional except name):
   name, deadline (YYYY-MM-DD or null), start (YYYY-MM-DD),
   prize_inr (number; convert other currencies first, cash only if possible),
-  shortlist (number of finalist teams, or null),
+  shortlist (number of finalist teams, or null; with prize_inr gives prize per finalist),
   registrants (number, or null),
-  fee_inr (total for the team, 0 if free),
+  fee_inr (total the team pays across all rounds, 0 if free; judged against the prize),
   fit (1-5: how well its tracks match the team's skills/topics),
   status ("open" | "soon" | "closed" | "unconfirmed")
 
@@ -35,23 +35,31 @@ def score_event(e, today, max_fee):
     if dl and dl < today:
         return 0.0, "deadline passed"
     prize = float(e.get("prize_inr") or 0)
-    # Prize: log scale, Rs 10k -> ~0.2, Rs 1L -> ~0.6, Rs 5L+ -> 1.0
-    p = min(1.0, max(0.0, (math.log10(prize) - 3.5) / 2.2)) if prize > 0 else 0.1
-    # Competition: fewer finalist slots relative to field is harder to model; use shortlist if known
+    # Prize: log scale, Rs 10k -> ~0.2, Rs 1L -> ~0.6, Rs 5L+ -> 1.0. Unknown prize is neutral, not punished,
+    # so an event with a complete-but-small listing doesn't beat a richer one that just hasn't published details.
+    p = min(1.0, max(0.0, (math.log10(prize) - 3.5) / 2.2)) if prize > 0 else 0.3
+    # Odds: prize money per finalist team is what you actually compete for once shortlisted.
+    # Rs 2k per finalist -> ~0.37, Rs 9k -> ~0.79. Falls back to registrant count, then neutral.
     sl = e.get("shortlist")
     reg = e.get("registrants")
-    if sl:
-        c = min(1.0, 0.4 + 0.6 * (min(sl, 75) / 75))  # more finalist slots -> better odds of reaching the final
+    if sl and prize > 0:
+        c = min(1.0, max(0.1, (math.log10(prize / sl) - 2.7) / 1.6))
     elif reg:
         c = max(0.1, 1.0 - math.log10(max(reg, 10)) / 4)
     else:
         c = 0.5
+    # Fee judged against the prize: paying 10%+ of the whole pool to enter is poor value.
     fee = float(e.get("fee_inr") or 0)
-    f = 1.0 if fee == 0 else max(0.0, 1.0 - fee / max(max_fee, 1))
-    # Deadline feasibility: 0 days is risky, 3-21 days ideal
+    if fee == 0:
+        f = 1.0
+    elif prize > 0:
+        f = max(0.0, 1.0 - 10 * fee / prize)
+    else:
+        f = max(0.0, 1.0 - fee / max(max_fee, 1))
+    # Deadline feasibility: tomorrow is tight but doable for an idea round; 3-30 days is ideal
     if dl:
         days = (dl - today).days
-        t = 0.3 if days <= 1 else 0.7 if days <= 3 else 1.0 if days <= 30 else 0.8
+        t = 0.5 if days <= 1 else 0.8 if days <= 3 else 1.0 if days <= 30 else 0.8
     else:
         t = 0.5
     fit = (float(e.get("fit") or 3) - 1) / 4

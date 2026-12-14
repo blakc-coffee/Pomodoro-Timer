@@ -1,0 +1,8 @@
+{
+  "eval_name": "pick-between-events",
+  "prompt": "Should we do HackZ'26 at CEG or Inceptrix at JAIN Bangalore? we're good at ML and have one hardware guy. also tell us what to build for whichever you pick",
+  "assertions": [
+    "The response compares both events on at least deadline, prize and team-size/eligibility.",
+    "The response makes a clear recommendation and suggests at least two topics that use both ML and hardware."
+  ]
+}

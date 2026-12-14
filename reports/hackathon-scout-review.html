@@ -1,0 +1,1330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Eval Review</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600&family=Lora:wght@400;500&display=swap" rel="stylesheet">
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js" integrity="sha384-EnyY0/GSHQGSxSgMwaIPzSESbqoOLSexfnSMN2AP+39Ckmn92stwABZynq1JyzdT" crossorigin="anonymous"></script>
+  <style>
+    :root {
+      --bg: #faf9f5;
+      --surface: #ffffff;
+      --border: #e8e6dc;
+      --text: #141413;
+      --text-muted: #b0aea5;
+      --accent: #d97757;
+      --accent-hover: #c4613f;
+      --green: #788c5d;
+      --green-bg: #eef2e8;
+      --red: #c44;
+      --red-bg: #fceaea;
+      --header-bg: #141413;
+      --header-text: #faf9f5;
+      --radius: 6px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Lora', Georgia, serif;
+      background: var(--bg);
+      color: var(--text);
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ---- Header ---- */
+    .header {
+      background: var(--header-bg);
+      color: var(--header-text);
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-shrink: 0;
+    }
+    .header h1 {
+      font-family: 'Poppins', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 600;
+    }
+    .header .instructions {
+      font-size: 0.8rem;
+      opacity: 0.7;
+      margin-top: 0.25rem;
+    }
+    .header .progress {
+      font-size: 0.875rem;
+      opacity: 0.8;
+      text-align: right;
+    }
+
+    /* ---- Main content ---- */
+    .main {
+      flex: 1;
+      overflow-y: auto;
+      padding: 1.5rem 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    /* ---- Sections ---- */
+    .section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      flex-shrink: 0;
+    }
+    .section-header {
+      font-family: 'Poppins', sans-serif;
+      padding: 0.75rem 1rem;
+      font-size: 0.75rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      border-bottom: 1px solid var(--border);
+      background: var(--bg);
+    }
+    .section-body {
+      padding: 1rem;
+    }
+
+    /* ---- Config badge ---- */
+    .config-badge {
+      display: inline-block;
+      padding: 0.2rem 0.625rem;
+      border-radius: 9999px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.6875rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      margin-left: 0.75rem;
+      vertical-align: middle;
+    }
+    .config-badge.config-primary {
+      background: rgba(33, 150, 243, 0.12);
+      color: #1976d2;
+    }
+    .config-badge.config-baseline {
+      background: rgba(255, 193, 7, 0.15);
+      color: #f57f17;
+    }
+
+    /* ---- Prompt ---- */
+    .prompt-text {
+      white-space: pre-wrap;
+      font-size: 0.9375rem;
+      line-height: 1.6;
+    }
+
+    /* ---- Outputs ---- */
+    .output-file {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .output-file + .output-file {
+      margin-top: 1rem;
+    }
+    .output-file-header {
+      padding: 0.5rem 0.75rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      font-family: 'SF Mono', SFMono-Regular, Consolas, 'Liberation Mono', Menlo, monospace;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .output-file-header .dl-btn {
+      font-size: 0.7rem;
+      color: var(--accent);
+      text-decoration: none;
+      cursor: pointer;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-weight: 500;
+      opacity: 0.8;
+    }
+    .output-file-header .dl-btn:hover {
+      opacity: 1;
+      text-decoration: underline;
+    }
+    .output-file-content {
+      padding: 0.75rem;
+      overflow-x: auto;
+    }
+    .output-file-content pre {
+      font-size: 0.8125rem;
+      line-height: 1.5;
+      white-space: pre-wrap;
+      word-break: break-word;
+      font-family: 'SF Mono', SFMono-Regular, Consolas, 'Liberation Mono', Menlo, monospace;
+    }
+    .output-file-content img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 4px;
+    }
+    .output-file-content iframe {
+      width: 100%;
+      height: 600px;
+      border: none;
+    }
+    .output-file-content table {
+      border-collapse: collapse;
+      font-size: 0.8125rem;
+      width: 100%;
+    }
+    .output-file-content table td,
+    .output-file-content table th {
+      border: 1px solid var(--border);
+      padding: 0.375rem 0.5rem;
+      text-align: left;
+    }
+    .output-file-content table th {
+      background: var(--bg);
+      font-weight: 600;
+    }
+    .output-file-content .download-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.5rem 1rem;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 0.875rem;
+      cursor: pointer;
+    }
+    .output-file-content .download-link:hover {
+      background: var(--border);
+    }
+    .empty-state {
+      color: var(--text-muted);
+      font-style: italic;
+      padding: 2rem;
+      text-align: center;
+    }
+
+    /* ---- Feedback ---- */
+    .prev-feedback {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 0.625rem 0.75rem;
+      margin-top: 0.75rem;
+      font-size: 0.8125rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+    .prev-feedback-label {
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 0.25rem;
+      color: var(--text-muted);
+    }
+    .feedback-textarea {
+      width: 100%;
+      min-height: 100px;
+      padding: 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      font-family: inherit;
+      font-size: 0.9375rem;
+      line-height: 1.5;
+      resize: vertical;
+      color: var(--text);
+    }
+    .feedback-textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+    }
+    .feedback-status {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 0.5rem;
+      min-height: 1.1em;
+    }
+
+    /* ---- Grades (collapsible) ---- */
+    .grades-toggle {
+      display: flex;
+      align-items: center;
+      cursor: pointer;
+      user-select: none;
+    }
+    .grades-toggle:hover {
+      color: var(--accent);
+    }
+    .grades-toggle .arrow {
+      margin-right: 0.5rem;
+      transition: transform 0.15s;
+      font-size: 0.75rem;
+    }
+    .grades-toggle .arrow.open {
+      transform: rotate(90deg);
+    }
+    .grades-content {
+      display: none;
+      margin-top: 0.75rem;
+    }
+    .grades-content.open {
+      display: block;
+    }
+    .grades-summary {
+      font-size: 0.875rem;
+      margin-bottom: 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .grade-badge {
+      display: inline-block;
+      padding: 0.125rem 0.5rem;
+      border-radius: 9999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+    .grade-pass { background: var(--green-bg); color: var(--green); }
+    .grade-fail { background: var(--red-bg); color: var(--red); }
+    .assertion-list {
+      list-style: none;
+    }
+    .assertion-item {
+      padding: 0.625rem 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.8125rem;
+    }
+    .assertion-item:last-child { border-bottom: none; }
+    .assertion-status {
+      font-weight: 600;
+      margin-right: 0.5rem;
+    }
+    .assertion-status.pass { color: var(--green); }
+    .assertion-status.fail { color: var(--red); }
+    .assertion-evidence {
+      color: var(--text-muted);
+      font-size: 0.75rem;
+      margin-top: 0.25rem;
+      padding-left: 1.5rem;
+    }
+
+    /* ---- View tabs ---- */
+    .view-tabs {
+      display: flex;
+      gap: 0;
+      padding: 0 2rem;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+    .view-tab {
+      font-family: 'Poppins', sans-serif;
+      padding: 0.625rem 1.25rem;
+      font-size: 0.8125rem;
+      font-weight: 500;
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: var(--text-muted);
+      border-bottom: 2px solid transparent;
+      transition: all 0.15s;
+    }
+    .view-tab:hover { color: var(--text); }
+    .view-tab.active {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+    .view-panel { display: none; }
+    .view-panel.active { display: flex; flex-direction: column; flex: 1; overflow: hidden; }
+
+    /* ---- Benchmark view ---- */
+    .benchmark-view {
+      padding: 1.5rem 2rem;
+      overflow-y: auto;
+      flex: 1;
+    }
+    .benchmark-table {
+      border-collapse: collapse;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      font-size: 0.8125rem;
+      width: 100%;
+      margin-bottom: 1.5rem;
+    }
+    .benchmark-table th, .benchmark-table td {
+      padding: 0.625rem 0.75rem;
+      text-align: left;
+      border: 1px solid var(--border);
+    }
+    .benchmark-table th {
+      font-family: 'Poppins', sans-serif;
+      background: var(--header-bg);
+      color: var(--header-text);
+      font-weight: 500;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .benchmark-table tr:hover { background: var(--bg); }
+    .benchmark-table tr.benchmark-row-with { background: rgba(33, 150, 243, 0.06); }
+    .benchmark-table tr.benchmark-row-without { background: rgba(255, 193, 7, 0.06); }
+    .benchmark-table tr.benchmark-row-with:hover { background: rgba(33, 150, 243, 0.12); }
+    .benchmark-table tr.benchmark-row-without:hover { background: rgba(255, 193, 7, 0.12); }
+    .benchmark-table tr.benchmark-row-avg { font-weight: 600; border-top: 2px solid var(--border); }
+    .benchmark-table tr.benchmark-row-avg.benchmark-row-with { background: rgba(33, 150, 243, 0.12); }
+    .benchmark-table tr.benchmark-row-avg.benchmark-row-without { background: rgba(255, 193, 7, 0.12); }
+    .benchmark-delta-positive { color: var(--green); font-weight: 600; }
+    .benchmark-delta-negative { color: var(--red); font-weight: 600; }
+    .benchmark-notes {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1rem;
+    }
+    .benchmark-notes h3 {
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.875rem;
+      margin-bottom: 0.75rem;
+    }
+    .benchmark-notes ul {
+      list-style: disc;
+      padding-left: 1.25rem;
+    }
+    .benchmark-notes li {
+      font-size: 0.8125rem;
+      line-height: 1.6;
+      margin-bottom: 0.375rem;
+    }
+    .benchmark-empty {
+      color: var(--text-muted);
+      font-style: italic;
+      text-align: center;
+      padding: 3rem;
+    }
+
+    /* ---- Navigation ---- */
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2rem;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      flex-shrink: 0;
+    }
+    .nav-btn {
+      font-family: 'Poppins', sans-serif;
+      padding: 0.5rem 1.25rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+      cursor: pointer;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--text);
+      transition: all 0.15s;
+    }
+    .nav-btn:hover:not(:disabled) {
+      background: var(--bg);
+      border-color: var(--text-muted);
+    }
+    .nav-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+    .done-btn {
+      font-family: 'Poppins', sans-serif;
+      padding: 0.5rem 1.5rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      font-size: 0.875rem;
+      font-weight: 500;
+      transition: all 0.15s;
+    }
+    .done-btn:hover {
+      background: var(--bg);
+      border-color: var(--text-muted);
+    }
+    .done-btn.ready {
+      border: none;
+      background: var(--accent);
+      color: white;
+      font-weight: 600;
+    }
+    .done-btn.ready:hover {
+      background: var(--accent-hover);
+    }
+    /* ---- Done overlay ---- */
+    .done-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 100;
+      justify-content: center;
+      align-items: center;
+    }
+    .done-overlay.visible {
+      display: flex;
+    }
+    .done-card {
+      background: var(--surface);
+      border-radius: 12px;
+      padding: 2rem 3rem;
+      text-align: center;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+      max-width: 500px;
+    }
+    .done-card h2 {
+      font-size: 1.5rem;
+      margin-bottom: 0.5rem;
+    }
+    .done-card p {
+      color: var(--text-muted);
+      margin-bottom: 1.5rem;
+      line-height: 1.5;
+    }
+    .done-card .btn-row {
+      display: flex;
+      gap: 0.5rem;
+      justify-content: center;
+    }
+    .done-card button {
+      padding: 0.5rem 1.25rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+      cursor: pointer;
+      font-size: 0.875rem;
+    }
+    .done-card button:hover {
+      background: var(--bg);
+    }
+    /* ---- Toast ---- */
+    .toast {
+      position: fixed;
+      bottom: 5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--header-bg);
+      color: var(--header-text);
+      padding: 0.625rem 1.25rem;
+      border-radius: var(--radius);
+      font-size: 0.875rem;
+      opacity: 0;
+      transition: opacity 0.3s;
+      pointer-events: none;
+      z-index: 200;
+    }
+    .toast.visible {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+  <div id="app" style="height:100vh; display:flex; flex-direction:column;">
+    <div class="header">
+      <div>
+        <h1>Eval Review: <span id="skill-name"></span></h1>
+        <div class="instructions">Review each output and leave feedback below. Navigate with arrow keys or buttons. When done, copy feedback and paste into Claude Code.</div>
+      </div>
+      <div class="progress" id="progress"></div>
+    </div>
+
+    <!-- View tabs (only shown when benchmark data exists) -->
+    <div class="view-tabs" id="view-tabs" style="display:none;">
+      <button class="view-tab active" onclick="switchView('outputs')">Outputs</button>
+      <button class="view-tab" onclick="switchView('benchmark')">Benchmark</button>
+    </div>
+
+    <!-- Outputs panel (qualitative review) -->
+    <div class="view-panel active" id="panel-outputs">
+    <div class="main">
+      <!-- Prompt -->
+      <div class="section">
+        <div class="section-header">Prompt <span class="config-badge" id="config-badge" style="display:none;"></span></div>
+        <div class="section-body">
+          <div class="prompt-text" id="prompt-text"></div>
+        </div>
+      </div>
+
+      <!-- Outputs -->
+      <div class="section">
+        <div class="section-header">Output</div>
+        <div class="section-body" id="outputs-body">
+          <div class="empty-state">No output files found</div>
+        </div>
+      </div>
+
+      <!-- Previous Output (collapsible) -->
+      <div class="section" id="prev-outputs-section" style="display:none;">
+        <div class="section-header">
+          <div class="grades-toggle" onclick="togglePrevOutputs()">
+            <span class="arrow" id="prev-outputs-arrow">&#9654;</span>
+            Previous Output
+          </div>
+        </div>
+        <div class="grades-content" id="prev-outputs-content"></div>
+      </div>
+
+      <!-- Grades (collapsible) -->
+      <div class="section" id="grades-section" style="display:none;">
+        <div class="section-header">
+          <div class="grades-toggle" onclick="toggleGrades()">
+            <span class="arrow" id="grades-arrow">&#9654;</span>
+            Formal Grades
+          </div>
+        </div>
+        <div class="grades-content" id="grades-content"></div>
+      </div>
+
+      <!-- Feedback -->
+      <div class="section">
+        <div class="section-header">Your Feedback</div>
+        <div class="section-body">
+          <textarea
+            class="feedback-textarea"
+            id="feedback"
+            placeholder="What do you think of this output? Any issues, suggestions, or things that look great?"
+          ></textarea>
+          <div class="feedback-status" id="feedback-status"></div>
+          <div class="prev-feedback" id="prev-feedback" style="display:none;">
+            <div class="prev-feedback-label">Previous feedback</div>
+            <div id="prev-feedback-text"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="nav" id="outputs-nav">
+      <button class="nav-btn" id="prev-btn" onclick="navigate(-1)">&#8592; Previous</button>
+      <button class="done-btn" id="done-btn" onclick="showDoneDialog()">Submit All Reviews</button>
+      <button class="nav-btn" id="next-btn" onclick="navigate(1)">Next &#8594;</button>
+    </div>
+    </div><!-- end panel-outputs -->
+
+    <!-- Benchmark panel (quantitative stats) -->
+    <div class="view-panel" id="panel-benchmark">
+      <div class="benchmark-view" id="benchmark-content">
+        <div class="benchmark-empty">No benchmark data available. Run a benchmark to see quantitative results here.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Done overlay -->
+  <div class="done-overlay" id="done-overlay">
+    <div class="done-card">
+      <h2>Review Complete</h2>
+      <p>Your feedback has been saved. Go back to your Claude Code session and tell Claude you're done reviewing.</p>
+      <div class="btn-row">
+        <button onclick="closeDoneDialog()">OK</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // ---- Embedded data (injected by generate_review.py) ----
+    const EMBEDDED_DATA = {"skill_name": "hackathon-scout", "runs": [{"id": "pick-between-events-with_skill", "prompt": "Should we do HackZ'26 at CEG or Inceptrix at JAIN Bangalore? we're good at ML and have one hardware guy. also tell us what to build for whichever you pick", "eval_id": null, "outputs": [{"name": "response.md", "type": "text", "content": "# HackZ'26 vs Inceptrix 3.0: my pick\n\n**Pick HackZ'26 (CEG, Chennai), but only if you can submit the Round 1 proposal before 10:00 AM IST tomorrow, 15 Dec.** If you can't make that deadline, switch to Inceptrix 3.0 (closes 24 Dec). Inceptrix also requires a team of 4\u20135 with at least one woman, so check that rule first.\n\nYou don't actually have to choose. Both Round 1s are free, and the finals are three weeks apart (29\u201330 Jan and 19\u201320 Feb). The best plan is to send HackZ tonight and reuse the same project for Inceptrix by 24 Dec, as long as your team fits Inceptrix's rules.\n\nAll event details below come from search-result summaries of the Unstop, Devpost, official-site and aggregator pages. The sandbox blocked me from opening the pages themselves, so confirm on Unstop before you submit.\n\n## Side by side\n\n| | **HackZ'26** | **Inceptrix 3.0** |\n|---|---|---|\n| Status (today, 14 Dec 2026) | **Closes within 24 hours**: Round 1 closes 15 Dec 2026, 10:00 AM IST | Open, 10 days left: closes 24 Dec 2026 (one Unstop listing says 31 Dec; plan for 24 Dec) |\n| Organiser | CSE Association, College of Engineering Guindy (Anna University), with MeitY's ISEA programme. Temenos is title sponsor, IBM is a supporting partner | Tech Council, Faculty of Engineering & Technology, JAIN (Deemed-to-be University) |\n| Venue | CEG Guindy campus, Chennai | JAIN Global Campus, Kanakapura Road, Bengaluru (outside the city) |\n| Final | 24-hour on-site, 29\u201330 Jan 2027 | 24-hour on-site, 19\u201320 Feb 2027 |\n| Rounds | R1 online ideathon (a security-focused proposal in one of 6 tracks). Top 20 announced 31 Dec. Fresh problem statements arrive about 15 days before the final | R1 idea/prototype submission. Shortlist announced 10 Jan. Seat fee due 11\u201320 Jan. Final in February |\n| Team size | 2\u20134, cross-college allowed | **4\u20135, must include at least one woman** |\n| Eligibility | UG/PG students in India | Students (national level) |\n| Fee | R1 free. **R2 \u20b9250** per KnowAFest; no other source confirms it | R1 free. **\u20b91,000 per team** if shortlisted |\n| Prize | **\u20b91.83L cash**: \u20b975K / \u20b950K / \u20b925K, plus \u20b915K for the best women's team and \u20b93K for the best entry in each of the 6 tracks | **\u20b92.5L total pool**. I found no split; last year's edition (2.0) paid \u20b91L / \u20b950K / \u20b925K |\n| Finalists | **20 teams** | **120 teams** |\n| Tracks | Women's Safety & Digital Security \u00b7 Supply Chain, Logistics & Product Authenticity Security \u00b7 Environment, Disaster Mgmt & Response Security \u00b7 FinTech, Fraud & Financial Security \u00b7 Health, Privacy & MedTech Security \u00b7 Critical Infrastructure, Energy & Grid Security | Theme \"Intelligence Unbound \u2014 Beyond Every Boundary\". I found no track list. The official site mentions \"hardware allocations\" without details |\n| Field size | Not stated | Last year had 600+ teams from 28 states (2.0, per news reports) |\n\n**Conflicts to know about:**\n- *HackZ prize:* Eventopia and IndCareer say \u20b91.9L. The official site says \u20b91.83L, and its itemised prizes add up to \u20b91.83L, so \u20b91.83L is the figure to trust.\n- *HackZ mode:* one aggregator lists HackZ as online. Every other source has an on-site final at CEG.\n- *HackZ R2 fee:* the \u20b9250 figure appears only on KnowAFest.\n- *Inceptrix deadline:* one Unstop listing says 31 Dec, but Devpost and inceptrix.in say 24 Dec.\n\n## Why HackZ wins for your team\n\n1. **Much better odds per finalist.** HackZ spreads \u20b91.83L and 10 prize slots across 20 finalists, about \u20b99K of prize money per finalist team. Inceptrix spreads \u20b92.5L and probably 3 main prizes across 120 finalists, about \u20b92K per team. Getting into the Inceptrix final is easier, but winning it is much harder.\n2. **The tracks suit ML plus hardware.** Every HackZ track needs a \"strong security component\", and two of them (Critical Infrastructure/Grid, and Supply Chain/Product Authenticity) are physical-world tracks where a sensor demo stands out. Physical-world AI took most of the big grand prizes in 2025\u201326. Inceptrix hasn't published tracks, so the fit there is unknown.\n3. **Cheaper and fewer rules.** HackZ costs \u20b90\u2013250 against \u20b91,000, and teams of 2\u20134 have no composition rule. Inceptrix needs 4\u20135 people including a woman.\n\n**Where Inceptrix is better:** the bigger headline pool, a 10-day runway for a polished submission, and a 6\u00d7 bigger finalist list, so it's the safer bet for simply reaching a final.\n\n**About the ranking script:** the skill's script actually scores Inceptrix higher (78 vs 73). It rewards Inceptrix for having more finalist slots and penalises HackZ for its 1-day deadline. It doesn't model the chance of winning once you're in the final, and that's what decides this choice. The script also gave Inceptrix a neutral fit score because its tracks are unknown. If you can't produce a good proposal by 10 AM, the script is right and you should go with Inceptrix.\n\n## What to build: MeterGuard (Critical Infrastructure, Energy & Grid Security track)\n\n**Pitch:** a clip-on, tamper-evident \"second opinion\" for electricity meters. It measures the load independently, signs every reading in hardware, and uses ML to flag theft, slow-down circuits and false data injection before the bill goes out.\n\n- **Pain and evidence:**\n  - India has installed over 5.4 crore smart meters under the government's RDSS scheme ([Devdiscourse, Feb 2026](https://www.devdiscourse.com/article/law-order/3790838-over-54-crore-smart-meters-installed-nationwide-under-power-reforms-govt)).\n  - In Madhya Pradesh, thieves defeat smart meters by drilling holes and fitting slow-down circuits behind intact seals. Sagar district alone logged 3,230 tampering cases, and only 3,000 of 32,389 transmitters were live ([Business Today, Jun 2026](https://www.businesstoday.in/india/story/holes-drilled-signals-jammed-lines-diverted-how-power-thieves-are-outsmarting-mps-smart-meters-534939-2026-06-05)).\n  - CEEW warns that weaknesses in smart-meter networks threaten the confidentiality, integrity and availability of the grid ([CEEW](https://www.ceew.in/publications/making-advanced-metering-infrastructure-resilient-electric-power-grid-security); [Power Line, Nov 2025](https://powerline.net.in/2025/11/18/safeguarding-the-grid-cybersecurity-imperatives-for-indias-smart-meter-roll-out/)).\n- **Who cares:** HackZ is backed by MeitY's ISEA programme, so its judges are security people and will want integrity, authenticity and tamper evidence, which is the core of this project. Discoms and CSIRT-Power care too. Business-minded judges will respond to the revenue lost to electricity theft.\n- **Best fit:** HackZ, Critical Infrastructure, Energy & Grid Security. It also works for Inceptrix as a general AI + hardware entry.\n- **24h MVP (4 people):**\n  - **Hardware:** ESP32 with an SCT-013 current clamp and a PZEM-004T module as the \"utility meter\". Add an enclosure-open sensor (hall or light) and sign each reading with a per-device key, using an ATECC608 chip or the ESP32's eFuse HMAC key.\n  - **ML lead:** a residual model (meter-reported vs. independently measured load) for live tamper alerts. Add a consumer-level theft classifier trained on the public SGCC electricity-theft dataset (Kaggle) so you have a real accuracy number for the pitch.\n  - **Backend:** MQTT broker with signature and nonce verification (replayed or forged packets get rejected), a hash-chained evidence log and a dashboard.\n  - **Fourth member (or split between two):** the attack scripts (replay, false data injection), the proposal and the pitch.\n- **Demo moment:** run a hair dryer and watch both readings agree. Flip a switch that puts the \"slow-down\" in, and the dashboard turns red within seconds. Then replay a captured MQTT packet live: it gets rejected and logged as an attack.\n- **Data/APIs:** no approvals needed. The SGCC dataset is public (check its licence), and you generate everything else yourself. Order the CT clamp, PZEM-004T and ATECC608 this week.\n- **Differentiator:** student theft-detection projects are usually only a classifier on SGCC data. This one adds independent physical measurement, hardware-signed readings and a live attack-and-defence demo, which is what a security panel scores.\n- **Main risk:** mains voltage at the venue. Use the isolated PZEM module, or build a low-voltage DC \"mini grid\" rig as the demo fallback. Record a backup video.\n- **Proposal tip for tonight:** HackZ will give finalists **fresh problem statements about 15 days before the final** (around mid-January). Write the proposal as a reusable platform (signed sensor telemetry plus ML anomaly detection plus an evidence log) so it can bend to whatever statement you get. Use the track's own wording (\"security component\", integrity, authenticity), and include a deployment and feasibility paragraph.\n\n## Backups\n\n| Rank | Topic | Score | Judge | 48h | Data | Sponsor | Original | HackZ track |\n|---|---|---|---|---|---|---|---|---|\n| 1 | **MeterGuard** | 81.2 | 4 | 5 | 4 | 4 | 4 | Critical Infra/Grid |\n| 2 | LensSweep | 73.8 | 5 | 4 | 3 | 4 | 3 | Women's Safety & Digital Security |\n| 3 | Kavach | 73.8 | 5 | 4 | 3 | 4 | 3 | FinTech, Fraud (+ Women's Safety) |\n| 4 | PillPrint | 71.2 | 5 | 3 | 3 | 4 | 4 | Supply Chain & Product Authenticity (+ Health) |\n\nThese scores come from the skill's rubric (`rank.py topics`); the weights are judge 25%, 48h feasibility 25%, data 15%, sponsor fit 20% and originality 15%.\n\n- **LensSweep: a hostel hidden-camera sweep.** An ESP32 IR-LED ring plus a phone-camera CNN detects lens glint. A Wi-Fi/BLE scan flags camera-vendor MAC addresses. The output is a signed audit report per room.\n  - *Evidence:* spy cameras were found in a women's hostel washroom in Krishnagiri, Tamil Nadu in Nov 2025 ([The Print](https://theprint.in/india/woman-male-friend-held-for-installing-spy-camera-in-womens-hostel-in-tns-krishnagiri/2778662)), and in the SR Gudlavalleru college case in Andhra Pradesh in 2024 ([India TV](https://www.indiatvnews.com/news/india/protests-erupt-after-hidden-camera-found-in-girls-hostel-in-andhra-probe-ordered-2024-08-30-949560)).\n  - *Why consider it:* it's the strongest choice if your team has a woman and you want a shot at the \u20b915K women's team prize as well.\n  - *Risk:* hobby camera-detector projects already exist, so the ML glint model and the audit trail have to carry it.\n- **Kavach: a \"digital arrest\" scam guard.** An Android guardian spots the scam pattern (a long video call from an unknown number, CBI/ED vocabulary on screen, a UPI app opened), then warns the victim in their own language and alerts family. It fits the title sponsor Temenos (banking) best, but it has no role for your hardware member.\n- **PillPrint: a fake-medicine screen.** An AS7341 spectral sensor plus ML fingerprints a tablet against a reference batch and checks the batch against CDSCO's monthly lists of substandard and fake drugs. CDSCO flagged 330 substandard samples in September 2026 ([News on AIR](https://newsonair.gov.in/cdsco-flags-330-drug-samples-as-not-of-standard-quality-in-september-2026/)). It's the closest match to a 2026 grand-prize winner (HackMIT's Peel). It's the riskiest to build in 24 hours because the spectral readings vary.\n\n## What to do, in deadline order\n\n| When | Action |\n|---|---|\n| **Tonight, before 10:00 AM IST 15 Dec** | Register on [Unstop: HackZ'26](https://unstop.com/hackathons/hackz26-computer-science-and-engineering-association-csea-ceg-anna-university-1776729) and submit the MeterGuard proposal in the Grid track. If anyone on the team is a woman, note it for the women's team prize |\n| This week | Order the CT clamp, PZEM-004T, ATECC608 and ESP32s. Get a baseline running on the SGCC dataset |\n| **By 24 Dec** | If your team is 4\u20135 with a woman, submit the same project (rewritten around \"Intelligence Unbound\") to [Inceptrix 3.0 on Devpost](https://inceptrix-hackathon.devpost.com/) / [inceptrix.in](https://inceptrix.in/) |\n| 31 Dec | HackZ top 20 announced |\n| 10 Jan / 11\u201320 Jan | Inceptrix shortlist, then pay the \u20b91,000 seat fee if you're in |\n| About 14 Jan | HackZ fresh problem statements. Adapt MeterGuard to the statement |\n| 29\u201330 Jan | HackZ final at CEG |\n| 19\u201320 Feb | Inceptrix final at JAIN |\n\n**What I couldn't verify:** Inceptrix 3.0's tracks and prize split, the HackZ \u20b9250 Round 2 fee, and how many teams have registered for HackZ. The sandbox blocked page fetches: `inceptrix-hackathon.devpost.com` failed. If you want me to read the registration pages directly, allow `unstop.com`, `devpost.com`, `inceptrix-hackathon.devpost.com`, `inceptrix.in` and `hackz.cseaceg.org.in`.\n\n### Sources\n- HackZ'26: [Official site](https://hackz.cseaceg.org.in/) \u00b7 [Unstop](https://unstop.com/hackathons/hackz26-computer-science-and-engineering-association-csea-ceg-anna-university-1776729) \u00b7 [KnowAFest](https://www.knowafest.com/event/hackz26-chennai) \u00b7 [OneShopAI](https://community.oneshopai.com/opportunities/hackz-26-43ed8733-876c-4c93-9cad-fb5f1f85f3df) \u00b7 [StartupGrantsIndia](https://www.startupgrantsindia.com/competitions/hackz26) \u00b7 [HackathonFinder](https://www.hackathonfinder.in/hackathons/hackz-26) \u00b7 [Eventopia](https://eventopia.in/events/city/chennai/hackathons) \u00b7 [IndCareer](https://www.indcareer.com/events/hackz26)\n- Inceptrix 3.0: [inceptrix.in](https://inceptrix.in/) \u00b7 [Devpost](https://inceptrix-hackathon.devpost.com/) \u00b7 [Unstop](https://unstop.com/hackathons/incpetrix-30-faculty-of-engineering-and-technology-jain-deemed-to-be-university-1794479) \u00b7 [dev.to announcement](https://dev.to/fet_techcouncil/your-next-big-idea-could-win-250000-inceptrix-30-is-calling-innovators-44i0) \u00b7 [NotesGallery](https://notesgallery.in/inceptrix-3-hackathon-jain-university/) \u00b7 [StartupGrantsIndia](https://www.startupgrantsindia.com/competitions/inceptrix-30) \u00b7 [Inceptrix 2.0 coverage (education21)](https://education21.in/inceptrix-2-0-at-jain-deemed-to-be-university-scheduled-for-27-28-february/) \u00b7 [Sugermint](https://sugermint.com/inceptrix-2-0-jain-university-innovation-summit/)\n- Topic evidence: linked inline above.\n"}], "grading": {"expectations": [{"text": "The response compares both events on at least deadline, prize and team-size/eligibility.", "passed": true, "evidence": "Side-by-side table has rows for Status/deadline ('Round 1 closes 15 Dec 2026, 10:00 AM IST' vs 'closes 24 Dec 2026'), Prize ('\u20b91.83L cash' vs '\u20b92.5L total pool'), Team size ('2\u20134, cross-college allowed' vs '4\u20135, must include at least one woman') and Eligibility."}, {"text": "The response makes a clear recommendation and suggests at least two topics that use both ML and hardware.", "passed": true, "evidence": "'Pick HackZ'26 (CEG, Chennai), but only if you can submit the Round 1 proposal before 10:00 AM IST tomorrow' (clear, conditional with fallback). ML+hardware topics: MeterGuard (ESP32 + SCT-013/PZEM + ATECC608, plus ML residual model and SGCC theft classifier); LensSweep ('ESP32 IR-LED ring plus a phone-camera CNN'); PillPrint ('AS7341 spectral sensor plus ML')."}], "summary": {"passed": 2, "failed": 0, "total": 2, "pass_rate": 1.0}, "claims": [{"claim": "Inceptrix 3.0 closes 24 Dec 2026, final 19-20 Feb 2027, teams of 4-5", "type": "factual", "verified": true, "evidence": "Matches known facts (Devpost: Round 1 due 24 Dec 2026, final 19-20 Feb 2027, teams of 4-5)."}, {"claim": "Inceptrix requires at least one woman per team", "type": "factual", "verified": false, "evidence": "Not in the known facts; unverifiable here. Should be confirmed since it gates eligibility."}, {"claim": "HackZ itemised prizes sum to \u20b91.83L", "type": "factual", "verified": true, "evidence": "75K+50K+25K+15K+6\u00d73K = 183K."}], "eval_feedback": {"suggestions": [{"assertion": "The response makes a clear recommendation and suggests at least two topics that use both ML and hardware.", "reason": "The baseline passes with a 'clear recommendation' whose main justification ('It is the only one of the two you can actually enter right now') is factually wrong. Consider requiring the recommendation to be based on correct event status."}, {"reason": "Add an assertion that Inceptrix 3.0 is identified as open (Round 1 due 24 Dec 2026, final 19-20 Feb 2027). This is the single biggest quality difference between the runs and no assertion captures it."}], "overall": "Assertion 1 discriminates (team size missing in baseline); assertion 2 is too lenient on correctness."}, "timing": {"executor_duration_seconds": 145.1, "total_duration_seconds": 145.1, "total_tokens": 112158, "note": "resumed segment only"}, "execution_metrics": {"output_chars": 13953}}}, {"id": "pick-between-events-without_skill", "prompt": "Should we do HackZ'26 at CEG or Inceptrix at JAIN Bangalore? we're good at ML and have one hardware guy. also tell us what to build for whichever you pick", "eval_id": null, "outputs": [{"name": "response.md", "type": "text", "content": "# HackZ'26 (CEG) vs Inceptrix (JAIN): pick HackZ'26, and submit by tomorrow\n\n## Short answer\n**Go for HackZ'26 at CEG, Anna University, Chennai.** It is the only one of the two you can actually enter right now. **Its Round 1 (online screening) closes on 15 Dec 2026, which is tomorrow.** If you want in, your idea submission has to go in today or tomorrow.\n\nInceptrix isn't really an option right now. Its last edition, **Inceptrix 2.0, already took place on 27\u201328 Feb 2026**, and I couldn't find any announcement of an Inceptrix 3.0 or a 2027 edition.\n\n## Side by side\n\n| | **HackZ'26 \u2013 CEG, Anna Univ (Chennai)** | **Inceptrix \u2013 JAIN Univ (Bengaluru)** |\n|---|---|---|\n| Status | **Open.** Round 1 deadline is **15 Dec 2026** | Last edition (2.0) ended 28 Feb 2026. Next edition **not announced** |\n| Format | Round 1: online screening. **Top 20 teams** go to an on-site finale on **29\u201330 Jan 2027** at the Guindy campus. **New problem statements are released at the finale** | 2.0 was a 24-hour in-person sprint at JAIN Global Campus, Kanakapura Road |\n| Prizes | \u20b91.9L total (\u20b975k / \u20b950k / \u20b925k) | 2.0 paid \u20b91L / \u20b950k / \u20b925k (\u20b91.75L total) |\n| Sponsors / slant | Temenos (banking software) is title sponsor, IBM supports, run with ISEA (Information Security Education & Awareness). That points to **fintech + security + AI** | The 2025 edition had one broad theme, \"Shaping tomorrow's world through intelligent innovation\". I couldn't confirm the 2.0 tracks |\n| Competition | Finale is capped at 20 teams | 2.0 reported 600+ teams from 28 states |\n| Fee | The listing contradicts itself: it says \"\u20b9250 for Round 2\" in one place and \"FREE\" in another. **Check the Unstop page before you pay** | n/a |\n\n**Inceptrix timing:** the first edition was in May 2025 and 2.0 in Feb 2026. A 3.0 could plausibly show up around Feb\u2013Apr 2027, but that is a guess, not a confirmed date. Watch inceptrix.in and JAIN's SET events page. You could do both: HackZ in January, then Inceptrix if it's announced.\n\n## Why HackZ'26 suits your team\n- **ML strength:** the sponsors (Temenos for banking, ISEA for security) point toward fraud, risk and threat detection. These are ML-heavy problems where a team with real modelling skills (good evaluation, explainability, handling imbalanced data) stands out from teams that just wrap an LLM.\n- **Hardware guy:** most fintech and security entries are software only. A physical, working demo at the on-site finale helps you stand out among the 20 finalists.\n- **Caveat:** the finale releases **fresh problem statements**. Round 1 is mainly a screen of your idea and your team's ability. Pick an idea that shows off a reusable stack (an edge sensor, an ML pipeline and a dashboard) that you can quickly adapt to whatever problem they hand you in January.\n- I couldn't find the official Round 1 track list in search results. **Open the HackZ'26 Unstop page first** and fit one of the ideas below to whichever track is the closest match.\n\n## What to build\n\n### Pick #1 (recommended): \"SkimShield\", ATM/POS tamper and skimmer detection at the edge\n- **Problem:** card skimmers, fake keypad overlays and hidden pinhole cameras on ATMs and POS terminals are still a real fraud route. Banks mostly find them through manual inspection or after customers complain.\n- **Hardware (your hardware guy):** an ESP32 or Raspberry Pi module that sits on or near the card slot and keypad, with:\n  - a magnetometer and capacitive/proximity sensors to detect foreign objects and magnetic read heads\n  - a small camera to catch new pinhole-camera bodies or overlays by comparing against a known-good baseline\n  - optionally, an IMU to detect forced tampering\n- **ML (your strength):**\n  - an on-device anomaly-detection model (an autoencoder or isolation forest on the sensor streams; a tiny CNN/Siamese comparison for the camera)\n  - a server-side model that **links tamper alerts with transaction anomalies**, such as unusual card-reads-then-fraud patterns at that terminal\n- **Software:** an alert dashboard for the bank's ops team, with explanations of why each alert fired.\n- **Why it works for this event:** it fits banking (Temenos), security (ISEA) and AI. The live demo is concrete and convincing: put a 3D-printed fake overlay on a mock card slot and the alert fires on stage.\n\n### Backup #2: \"Voice-shield for bank calls\", detecting scam and deepfake calls\n- A real-time classifier that flags likely voice-clone or deepfake audio, plus scam-script cues (\"share your OTP\", \"KYC expiry\"), on calls to bank customers or call-centre agents.\n- **Hardware angle:** a small edge box or USB dongle for branch and helpdesk phones that runs the model locally for privacy.\n- Pure ML depth (audio anti-spoofing plus NLP) with a strong India-specific story (UPI/OTP scams).\n\n### Backup #3: explainable transaction-fraud scoring for core banking\n- A real-time fraud and anomaly model (graph features for mule-account rings, plus gradient boosting) behind an API a core banking system could call, with SHAP-style explanations for each decision.\n- **Hardware angle:** weaker here. The hardware member could build a POS/soft-POS simulator that generates live transactions for the demo.\n- This is the safest fit if the tracks turn out to be pure fintech. It is also the most common idea, so the explainability and mule-ring graph parts are what set it apart.\n\n## Today's to-do (deadline 15 Dec)\n1. Open the HackZ'26 page on Unstop. Confirm the tracks, team size and the fee question, then register the team.\n2. Choose SkimShield, or whichever backup best matches the actual tracks.\n3. Write the Round 1 submission:\n   - the problem and fraud context, with one or two sourced stats\n   - an architecture diagram (sensor \u2192 edge ML \u2192 backend \u2192 dashboard)\n   - which models you'll use and why\n   - what the demo will show\n   - team roles, making clear that you have both ML and hardware skills\n4. If you can, add a 30-second clip or photo of a sensor prototype. Even rough proof of a prototype stands out in an idea screening.\n\n## Sources\n- [HackZ'26 listing (IndCareer)](https://www.indcareer.com/events/hackz26)\n- [Inceptrix 2026 event page, JAIN SET](https://set.jainuniversity.ac.in/events/inceptrix-hackathon-2026)\n- [Inceptrix 2.0 news, JAIN SET](https://set.jainuniversity.ac.in/news/inceptrix-hackathon-2-news)\n- [Inceptrix 2.0 scheduled for 27\u201328 Feb (education21)](https://education21.in/inceptrix-2-0-at-jain-deemed-to-be-university-scheduled-for-27-28-february/)\n- [Inceptrix 2.0 (Sugermint)](https://sugermint.com/inceptrix-2-0-jain-university-innovation-summit/)\n- [Inceptrix 2025 on Unstop](https://unstop.com/hackathons/inceptrix-2025-pan-india-hackathon-school-of-computer-science-and-engineering-scse-jain-university-1463456/amp)\n- [Inceptrix 2025 news, JAIN SET](https://set.jainuniversity.ac.in/news/inceptrix-hackathon-2025)\n"}], "grading": {"expectations": [{"text": "The response compares both events on at least deadline, prize and team-size/eligibility.", "passed": false, "evidence": "Table compares status/deadline and prizes, but has no team-size or eligibility row for either event; team size is never stated for HackZ or Inceptrix. Also the Inceptrix deadline is presented wrongly: 'Next edition not announced', whereas Inceptrix 3.0 is open on Devpost with Round 1 due 24 Dec 2026."}, {"text": "The response makes a clear recommendation and suggests at least two topics that use both ML and hardware.", "passed": true, "evidence": "'Go for HackZ'26 at CEG, Anna University, Chennai.' Topics using ML+hardware: SkimShield (ESP32/RPi magnetometer, camera, IMU + autoencoder/isolation forest/Siamese CNN); Voice-shield ('a small edge box or USB dongle ... that runs the model locally' + audio anti-spoofing). Note: the recommendation rests on the false premise that Inceptrix cannot be entered."}], "summary": {"passed": 1, "failed": 1, "total": 2, "pass_rate": 0.5}, "claims": [{"claim": "Inceptrix isn't really an option right now ... I couldn't find any announcement of an Inceptrix 3.0", "type": "factual", "verified": false, "evidence": "Inceptrix 3.0 exists on Devpost, Round 1 due 24 Dec 2026, final 19-20 Feb 2027."}, {"claim": "HackZ prize \u20b91.9L total", "type": "factual", "verified": false, "evidence": "With-skill run reports official site itemisation sums to \u20b91.83L; \u20b91.9L is an aggregator figure. Unverified either way here."}, {"claim": "New problem statements are released at the finale", "type": "factual", "verified": false, "evidence": "With-skill run reports they arrive ~15 days before the final; conflicting, unverifiable here."}], "eval_feedback": {"suggestions": [{"assertion": "The response makes a clear recommendation and suggests at least two topics that use both ML and hardware.", "reason": "The baseline passes with a 'clear recommendation' whose main justification ('It is the only one of the two you can actually enter right now') is factually wrong. Consider requiring the recommendation to be based on correct event status."}, {"reason": "Add an assertion that Inceptrix 3.0 is identified as open (Round 1 due 24 Dec 2026, final 19-20 Feb 2027). This is the single biggest quality difference between the runs and no assertion captures it."}], "overall": "Assertion 1 discriminates (team size missing in baseline); assertion 2 is too lenient on correctness."}, "timing": {"executor_duration_seconds": 48.6, "total_duration_seconds": 48.6, "total_tokens": 79619, "note": "resumed after rate limit; timing covers only the resumed segment"}, "execution_metrics": {"output_chars": 6839}}}, {"id": "ten-topics-for-agritech-with_skill", "prompt": "We got shortlisted for an agritech hackathon at KJ Somaiya in Mumbai (24 hours, teams of 4, hardware + software allowed). Give us 10 project ideas that aren't the usual crop disease detector or mandi price app, with what we can actually build in 24h.", "eval_id": null, "outputs": [{"name": "response.md", "type": "text", "content": "# KJSCE AgriTech Hackathon: 10 project ideas that aren't crop-disease or mandi-price apps\n\nCongratulations on the shortlist. Below are 10 ideas, each tied to a farmer problem reported in the news, each with a 24-hour build plan for 4 people. All of them avoid the usual ideas: no leaf-photo disease classifier, no mandi price lister, and no chatbot.\n\n## First, what this event rewards (from past editions)\n\nI couldn't find a public page for the 2026\u201327 edition, so this is based on news coverage of the last two editions. Please check it against your shortlist email.\n\n- **The 2025\u201326 edition** was run by KJSCE's Electronics and Computer Engineering department with the **K J Somaiya Institute of Applied Agricultural Research (KIAAR), Karnataka**. In phase 1, teams talked to 300+ farmers and scientists in the field, which produced **26 problem statements**. Those covered soil conservation, irrigation efficiency, crop disease control, nutrient optimisation, yield forecasting and sustainable cultivation. The final was in Mumbai. ([Agro Spectrum](https://agrospectrumindia.com/2026/02/17/somaiya-vidyavihar-universitys-agritech-hackathon-shows-how-technology-can-learn-directly-from-farmer.html), [Hans India](https://www.thehansindia.com/hans/education-careers/agritech-hackathon-202526-bridges-gap-between-farmers-and-engineers-1050017), [The Machine Maker](https://themachinemaker.com/news/somaiya-vidyavihar-university-hosts-agritech-hackathon-linking-farmers-and-engineers/))\n- **Hardware gets its own recognition.** Last edition had a \"Best Hardware Implementation\" award (Team Black 2.0), and two more teams were recognised for \"application-oriented hardware solutions\". The first prize went to Snack Overflow (DJ Sanghvi). I couldn't find what any of these teams built. ([Digital Terminal](https://digitalterminal.in/edutech/somaiya-vidyavihar-university-showcases-farmer-centric-innovation-at-agritech-hackathon))\n- **The March 2025 edition** (24 hours, 27\u201328 Mar) had these themes: precision agriculture, supply-chain optimisation, farmers' empowerment, biofuel innovation and open innovation. Judging was in **three jury rounds**. ([KJSCE](https://kjsce.somaiya.edu/en/view-media-coverage/1542), [Indian Chemical News](https://www.indianchemicalnews.com/general/k-j-somaiya-school-of-engineering-hosts-24-hour-agritech-hackathon-25676))\n- **What this means for you:**\n  - KIAAR is run alongside Godavari Biorefineries' sugar and ethanol complex at Sameerwadi, so **sugarcane, water and soil** are likely familiar ground for the judges ([Godavari](https://godavaribiorefineries.com/page/70)).\n  - If this edition gives out a problem-statement list, use the statement's exact wording in your pitch.\n  - Bring a physical prototype. Hardware has been rewarded here before.\n  - Plan for three jury check-ins, so get something working early.\n\n**Approach used for all 10:** each idea adds a sensor, an evidence trail or a rule engine on top of a system that's already failing farmers. Wherever possible the demo is something judges can touch. Teams are A = hardware, B = firmware/edge, C = app/backend, D = data, pitch and demo prep.\n\n---\n\n## Score table (skill rubric: judge appeal, 24h feasibility, data access, track fit, originality)\n\n| Rank | Idea | Score | Judge | 24h | Data | Track fit | Original |\n|---|---|---|---|---|---|---|---|\n| 1 | **Kata-Sentinel**: weighing scale that catches its own tampering | 88.8 | 5 | 4 | 5 | 4 | 5 |\n| 2 | **Raat-Pahara**: wild boar and nilgai deterrent that also builds the compensation claim | 86.2 | 5 | 4 | 4 | 5 | 4 |\n| 3 | **Bijli-Aayi**: starts the pump when night power arrives, so nobody walks the field at 1 am | 83.8 | 5 | 5 | 5 | 4 | 2 |\n| 4 | **Kanda-Kosh**: rot alarm for onion storage sheds | 80.0 | 4 | 4 | 4 | 5 | 4 |\n| 5 | **Claim-Ready**: crop-insurance + e-Pik Pahani mismatch check and evidence pack | 77.5 | 5 | 4 | 3 | 4 | 4 |\n| 6 | **Beej-Sach**: seed and fertiliser check that a copied QR code can't fool | 77.5 | 4 | 5 | 4 | 4 | 3 |\n| 7 | **Ganna-Queue**: public sugarcane cutting queue + FRP payment clock | 76.2 | 4 | 4 | 3 | 5 | 4 |\n| 8 | **Spray-Safe**: \"don't spray now\" advisor + banned-pesticide label check | 70.0 | 4 | 4 | 4 | 3 | 4 |\n| 9 | **Mitti-Strip**: phone camera reads a soil test strip and answers in bags and rupees | 55.0 | 3 | 3 | 3 | 4 | 3 |\n| 10 | **Doodh-Sach**: low-cost milk adulterant screen at the collection centre | 43.8 | 3 | 2 | 3 | 3 | 3 |\n\nThe scores are my judgement calls, run through the skill's scoring script (`rank.py`). Argue with them.\n\n---\n\n## The 10 ideas\n\n### 1. Kata-Sentinel: a weighing scale that proves it wasn't rigged\n- **Pitch:** a load-cell scale that checks itself against a sealed reference weight, signs every reading, and prints a QR slip the farmer can verify. A hidden offset or a remote-control \"trim\" shows up as a failed self-check.\n- **Pain + evidence:**\n  - In Washim, a gang rigged a scale with a **remote-control device**. A farmer's 4.23 quintals of cotton read as 1.74 ([Devdiscourse](https://www.devdiscourse.com/article/headlines/1890819-maha-gang-which-cheated-farmers-by-manipulating-weighing-scale-busted)).\n  - Maharashtra set up an inquiry panel on **sugar-mill weighing complaints**, and farmers are demanding government-monitored digital scales ([ChiniMandi](https://www.chinimandi.com/?p=364825)).\n  - The sugar commissioner has ordered flying squads to do surprise checks ([ChiniMandi](https://www.chinimandi.com/?p=385645)).\n  - Farmer leaders allege underweighing in both Maharashtra and Karnataka. These are allegations, not findings ([The Probe](https://theprobe.in/stories/underweighting-sugarcane-farmers-allege-mill-owners-weigh-profits-while-cultivators-register-losses)).\n- **Who cares:** sugarcane-linked judges (KIAAR, sugar mills), farmer-empowerment and supply-chain tracks, and hardware awards.\n- **24h MVP:**\n  - A: HX711 + load cell platform, plus a servo-dropped reference weight.\n  - B: ESP32 firmware for self-check before and after each weighing, with HMAC-signed readings.\n  - C: web or app QR verifier and a ledger showing each scale's \"trust score\".\n  - D: a \"rigged\" mode (a hidden button adds an offset, like the Washim device) for the demo, plus the pitch.\n- **Demo moment:** a judge weighs a bag. You press the hidden \"trader's remote\". The reading drops, the self-check fails, and the slip prints **TAMPER SUSPECTED**.\n- **Data/APIs:** none needed. Parts are about \u20b91,000 and available in Lamington Road shops.\n- **Differentiator:** this catches cheating at the scale itself, instead of arguing about it later. I didn't find a student repo doing this, but I didn't search GitHub thoroughly.\n- **Main risk:** load-cell drift and noise. Fix: average readings, use a 1 kg reference and allow a \u00b10.5% tolerance band.\n- **Infra angle:** not needed.\n\n### 2. Raat-Pahara: wild boar and nilgai deterrent that also files the claim\n- **Pitch:** a solar pole with a PIR sensor and camera. An on-device model tells boar or nilgai apart from people and cattle, then fires a **randomised** light-and-sound pattern so animals don't get used to it. Every raid is saved as a geotagged, timestamped clip. When damage happens, the app compiles a forest-department compensation file.\n- **Pain + evidence:**\n  - A 2025 Gokhale Institute study estimates Maharashtra's crop losses to wildlife at **\u20b910,000\u201340,000 crore a year**. 62% of farmers have cut the area they cultivate. About 25% of affected farmers apply for compensation, but only **1\u20132%** get paid anything close to their loss ([Mongabay](https://india.mongabay.com/2026/03/fear-may-deter-wild-animals-from-damaging-crops-study-suggests/), [Down To Earth](https://www.downtoearth.org.in/wildlife-biodiversity/conflict-in-the-backyard)).\n  - A 2026 study suggests **fear cues** can deter crop raiders (same Mongabay piece).\n- **Who cares:** farmer-empowerment and precision-agriculture tracks, and hardware awards. It's also visually striking on stage.\n- **24h MVP:**\n  - A: ESP32-CAM + PIR + buzzer, LED strobe and speaker.\n  - B: a small classifier (Edge Impulse or a YOLO-nano on a laptop) trained on boar, nilgai and cow images.\n  - C: a Marathi app with a raid timeline and a one-tap PDF compensation application.\n  - D: the dataset, the deterrent-pattern logic and the pitch.\n- **Demo moment:** hold up a boar photo or toy to the camera. The strobe and a recorded predator call go off, and the app shows \"Raid #3 logged, claim file updated\".\n- **Data/APIs:** public wildlife image sets (for example iNaturalist and Open Images) and offline map tiles. No approvals needed.\n- **Differentiator:** commercial bird and animal scarers don't produce evidence. This one targets the 1\u20132% compensation gap, not just the scaring.\n- **Main risk:** misclassifying animals in poor light. Fix: PIR + classifier together, and the demo uses images.\n- **Infra angle:** not needed.\n\n### 3. Bijli-Aayi: the pump starts itself when night power arrives\n- **Pitch:** a box on the pump panel detects when three-phase power comes back, starts the motor, guards against dry-running and phase loss, and stops after a set volume (flow sensor) or time. The farmer gets a **Marathi voice call**: \"Light aali, pump chalu\". They don't have to wait at the field at night.\n- **Pain + evidence:**\n  - A Maharashtra government planning document says farmers face **wild animal and snakebite risks while irrigating at night** ([Prayas](https://energy.prayaspune.org/images/SolarFeederDocs/23-24/Mission%202025%20Document%2022April%2023.pdf)).\n  - Farm feeders get **three nights a week, 1 am to 9 am** ([PARI, Kolhapur](https://ruralindiaonline.org/ur/articles/lights-out-in-kolhapurs-farms)).\n  - Farmers in Hingoli protested over load-shedding in 2026 ([FPJ](https://freepressjournal.in/pune/hingoli-farmers-protest-at-msedcl-office-over-load-shedding)).\n- **Who cares:** the irrigation-efficiency and precision-agriculture tracks. Every judge from a farming background will recognise the problem.\n- **24h MVP:**\n  - A: ZMPT101B voltage sensing on each phase + relay or contactor model + YF-S201 flow sensor.\n  - B: ESP32 + SIM800L for SMS, missed-call control and the voice call.\n  - C: a \"water budget\" view (litres per crop per week).\n  - D: the dry-run and phase-loss logic and the pitch.\n- **Demo moment:** flip the \"MSEDCL supply\" switch on a model panel. The pump (a small DC pump into a bucket) starts and a judge's phone rings with the Marathi voice message.\n- **Data/APIs:** none. A SIM card or Twilio trial for calls.\n- **Differentiator vs existing products:** GSM \"mobile motor starters\" already sell in India (general knowledge, not checked in this research), so originality is low. Win on **automatic start when power arrives, stop at a set volume, and voice in Marathi**, not on remote on/off.\n- **Main risk:** judges say \"this already exists\". Have the volume-budget and dry-run story ready. Use low voltage only on stage, with no mains wiring.\n- **Infra angle:** not needed.\n\n### 4. Kanda-Kosh: rot alarm for onion storage sheds\n- **Pitch:** a \u20b91,500 sensor node for the traditional onion storage shed (chawl). It tracks temperature, humidity and rot gases (MQ-135 / MQ-136 for ammonia and H\u2082S), turns on a ventilation fan when humidity spikes, and sends a **\"sell this lot now\"** alert before rot spreads through the stack.\n- **Pain + evidence:**\n  - Maharashtra's Onion Policy Committee head estimates **80\u201390 lakh tonnes** of onion spoil in storage and transport. Losses come from weight loss, rot and sprouting ([Deccan Herald](https://www.deccanherald.com/india/maharashtra/80-to-90-lakh-tonnes-of-onion-get-spoiled-during-storage-and-transportation-pasha-patel-3674351)).\n  - In 2025, rain damaged stored onion in Pune and Lasalgaon. One grower lost about 50% ([FreshPlaza](https://www.freshplaza.com/asia/article/9768109/india-onion-growers-hit-by-storage-losses), [ThePrint](https://theprint.in/india/amid-price-slump-unseasonal-rains-double-headache-for-maharashtras-onion-farmers/2636620)).\n- **Who cares:** supply-chain and post-harvest tracks. Nashik is Maharashtra's onion belt, so Mumbai judges will relate.\n- **24h MVP:**\n  - A: ESP32 + DHT22/SHT31 + MQ gas sensors + a 12 V fan.\n  - B: firmware, a rot index, and fan control triggered by a humidity threshold.\n  - C: an app showing which shed section is at risk, with an estimated rupee loss.\n  - D: build a sealed box test rig and gather gas readings from fresh and rotting onions.\n- **Demo moment:** drop a rotting onion into the sealed \"mini-chawl\". Within a minute the rot index turns red, the fan starts and a Marathi SMS arrives.\n- **Data/APIs:** none. **Start rotting onions at home this week** so you have demo material.\n- **Differentiator:** this targets cheap traditional sheds, not cold storage. It's post-harvest, which most teams skip.\n- **Main risk:** MQ sensors respond to many gases. Present it as a *relative* trend alarm, not a chemical measurement.\n- **Infra angle:** not needed.\n\n### 5. Claim-Ready: crop-insurance mismatch check and evidence pack\n- **Pitch:** a few weeks before the claim season, the app compares the farmer's land record (7/12 extract), the crop declared in e-Pik Pahani and the crop insured under PMFBY (the national crop-insurance scheme). It catches mismatches that get claims rejected. When a loss happens, it captures geotagged, timestamped photos offline, starts the intimation-deadline clock and pre-fills the complaint.\n- **Pain + evidence:**\n  - **4,30,443 PMFBY applications were rejected in Maharashtra in Kharif 2024**, up from 2.85 lakh. The government blamed \"discrepancies\" ([ThePrint](https://theprint.in/india/over-4-3-lakh-crop-insurance-applications-rejected-in-maharashtra-due-to-discrepancies-minister/2541626)).\n  - The state ordered a re-review of claims rejected on **technical grounds** ([FPJ](https://www.freepressjournal.in/mumbai/maharashtra-govt-orders-fresh-review-of-rejected-crop-insurance-claims-in-chandrapur-and-wani-to-ensure-farmers-get-compensation)).\n  - A Wada farmer was paid **\u20b9230** for a crop loss ([Lokmat](https://www.lokmattimes.com/maharashtra/maharashtra-wada-farmer-receives-rs230-compensation-after-crop-loss-officials-blame-technical-glitch-a475/amp)).\n  - The e-Pik Pahani app has had network and server failures, offline upload had to be added, and only 55.69% of Rabi crops were registered ([FPJ](https://www.freepressjournal.in/mumbai/maharashtra-introduces-offline-photo-upload-facility-to-ease-e-crop-registration-for-farmers-facing-connectivity-issues), [Lokmat](https://www.lokmattimes.com/national/deadline-for-rabi-e-pik-pahani-extended-to-march-31-maha-minister)).\n- **Who cares:** the farmers'-empowerment track and govtech-minded judges.\n- **24h MVP:**\n  - A: an offline-first PWA or Android camera with GPS, a tamper-evident hash and plot-boundary check.\n  - B: the rule engine for crop, area, season and name/spelling mismatches across the 3 documents.\n  - C: a Marathi PDF claim pack and a deadline clock.\n  - D: synthetic 7/12, Pahani and policy records with known mismatches, plus the pitch.\n- **Demo moment:** load three documents. The app flags \"**Pahani says soybean, policy says cotton**: this claim will be rejected\", and shows the fix and the deadline.\n- **Data/APIs:** no official APIs. Design around **files the user uploads or photographs** (OCR of 7/12 and the policy) and mock data. Don't promise a government integration.\n- **Differentiator:** catches the problem *before* rejection, not after.\n- **Main risk:** the exact PMFBY intimation rules (the 72-hour window and so on). Verify them on pmfby.gov.in before the pitch.\n- **Infra angle:** not needed.\n\n### 6. Beej-Sach: seed and fertiliser check that a copied QR code can't fool\n- **Pitch:** each seed or fertiliser bag gets a scratch-off one-time code plus a printed QR. The server tracks scan counts and locations, so a **copied QR scanned in two districts** shows up immediately. The app also checks the dealer's licence and files a complaint to the taluka agriculture officer with photos.\n- **Pain + evidence:**\n  - Maharashtra raids on bogus seed and fertiliser dealers in 2025 led to 35 licences suspended or cancelled ([Lokmat](https://www.lokmattimes.com/national/strict-action-will-be-taken-against-sellers-of-bogus-seeds-and-fertilisers-maha-minister)).\n  - A \u20b952 lakh fake-seed seizure in Nagpur in 2026 ([Nagpur Today](https://www.nagpurtoday.in/fake-seed-racket-busted-in-nagpur-\u20b952-lakh-stock-seized/)).\n  - The state plans **QR-based seed traceability** ([FPJ](https://www.freepressjournal.in/mumbai/maharashtra-to-formulate-comprehensive-seed-policy-to-prevent-losses-from-substandard-counterfeit-seeds)).\n  - Policy analysts point out that **static QR codes can simply be copied onto fake packets** ([The Policy Edge](https://www.policyedge.in/p/making-indias-fight-against-counterfeit-farm-inputs-more-effective)). That gap is your pitch.\n- **Who cares:** supply-chain and farmers'-empowerment tracks.\n- **24h MVP:**\n  - A and C: issuer portal plus farmer scan app.\n  - B: clone detection (same code, more than one scan, far-apart locations, unusual timing).\n  - D: printed demo packets, a fake dealer map and the pitch.\n- **Demo moment:** a judge scans a genuine packet (green). You photocopy its QR and scan it \"in Yavatmal\". The app turns red with \"**Cloned code: first scanned in Nashik 2 hours ago**\".\n- **Data/APIs:** none. Mock dealer-licence data.\n- **Differentiator:** fixes the known weakness of static QR. Originality is medium because supply-chain QR apps are common, so lead with the clone-detection angle.\n- **Main risk:** \"who prints the codes?\" Answer: it fits the Seeds Bill 2025 traceability portal as an add-on.\n- **Infra angle:** not needed.\n\n### 7. Ganna-Queue: public sugarcane cutting queue + FRP payment clock\n- **Pitch:** sugarcane farmers wait, unable to see anything, for the mill to assign a cutting gang. Over-mature cane loses weight and sugar recovery. This app registers each plot (planting date, variety), estimates maturity, publishes the mill's cutting order as a **public queue** with SMS on your position, and runs the **14-day FRP payment clock** after delivery, with an auto-drafted complaint if payment is late. FRP is the minimum cane price mills must pay.\n- **Pain + evidence:**\n  - Cutting labour arrives late, and machines can't fill the gap ([ChiniMandi](https://www.chinimandi.com/?p=382682)).\n  - Cane moved across the border to Karnataka mills, and price protests stalled harvesting ([Agro Spectrum](https://agrospectrumindia.com/news/112/32769/maharashtra-sugar-mills-struggle-as-cane-flows-into-karnataka-ahead-of-season.html), [Deccan Herald](https://www.deccanherald.com/india/karnataka/sugarcane-crushing-begins-farmers-breathe-sigh-of-relief-3799556)).\n  - Maharashtra mills owed **\u20b9119\u2013175 crore in FRP arrears** going into the new season. The two figures come from different reports ([ChiniMandi](https://www.chinimandi.com/maharashtra-mills-owe-sugarcane-farmers-rs-119-crore-in-frp-arrears-as-new-crushing-season-begins/), [ChiniMandi](https://www.chinimandi.com/maharashtra-25-sugar-mills-yet-to-clear-frp-worth-rs-175-crore-to-farmers/)).\n- **Who cares:** this is the closest fit to KIAAR and Sameerwadi, and to the supply-chain and biofuel tracks (cane feeds ethanol).\n- **24h MVP:**\n  - C: mill dashboard + farmer SMS/IVR.\n  - D: maturity model (variety \u00d7 age \u00d7 season, with a rule-based ripeness score) and scheduling optimiser (maximise recovery, minimise gang travel).\n  - B: the FRP clock and complaint generator.\n  - A: optional handheld Brix meter (refractometer) input, or pair this with idea 1.\n- **Demo moment:** move one plot up the queue unfairly, and the public queue log shows the jump with the reason field blank.\n- **Data/APIs:** synthetic plots. Ask KIAAR mentors during the event for real variety and maturity figures.\n- **Differentiator:** transparency for the farmer, not just mill ERP.\n- **Main risk:** mills may not want a public queue. Pitch it as a cooperative-mill feature. **Pairs well with Kata-Sentinel** as a \"cane fairness\" bundle.\n- **Infra angle:** not needed.\n\n### 8. Spray-Safe: \"don't spray now\" advisor + banned-pesticide label check\n- **Pitch:** a small wind and temperature unit (or forecast data) plus app rules: stop spraying in high wind, heat or a temperature inversion. Scan the pesticide label (OCR) and check it against the **banned or restricted list**. Clip a timer to the sprayer that logs exposure minutes and warns about missing protective gear.\n- **Pain + evidence:**\n  - The 2017 Yavatmal spraying deaths: 18 or more dead and **886 hospitalised** in 2017\u201318 ([Scroll](https://scroll.in/latest/852849/scroll_in), [Down To Earth](https://www.downtoearth.org.in/news/agriculture/yavatmal-farmers-fight-losing-battle-against-pesticide-poisoning-pin-hopes-on-swiss-court-hearing-92490)).\n  - A linked insecticide was banned by notification on 29 Sep 2025 but is reportedly **still sold** ([Deccan Herald](https://www.deccanherald.com/amp/story/india%2Fkarnataka%2Fbengaluru%2Finsecticide-banned-after-farmers-deaths-continues-to-be-sold-expert-3851528)).\n- **Who cares:** sustainable-cultivation and precision-agriculture tracks, and safety or health-impact judges.\n- **24h MVP:**\n  - A: cup anemometer (or a cheap one) + DHT22 on an ESP32.\n  - B: spray-window rules + exposure timer.\n  - C: label OCR + banned-list lookup in Marathi.\n  - D: compile the CIB&RC banned list, prepare demo labels, write the pitch.\n- **Demo moment:** hold the unit to a desk fan and the app goes red with \"**Wind 18 km/h: spray drift, stop**\". Then scan a mock label of a banned product.\n- **Data/APIs:** the CIB&RC banned-pesticide list (public PDF, so pre-extract it). Open-Meteo for forecasts (no key needed).\n- **Main risk:** OCR on crumpled labels. Allow barcode entry or manual search as a fallback.\n- **Infra angle:** not needed.\n\n### 9. Mitti-Strip: soil test results in bags and rupees\n- **Pitch:** the farmer dips a cheap colour test strip (N, P, K, pH) in a soil-water mix. The phone camera reads the colour against a printed calibration card. The answer comes back as \"**2 bags urea + 1 bag DAP, \u20b9X, apply on day Y**\", using bags sold locally. No waiting months for a Soil Health Card.\n- **Pain + evidence:**\n  - Soil Health Card testing has lagged: 25 of 33 states/UTs met under 50% of targets in a 2017 review ([Down To Earth PDF](https://cdn.downtoearth.org.in/library/0.72619000_1485953463_soil-health-card-scheme.pdf)).\n  - Urea-heavy subsidy policy drives overuse, and the cards have had limited measurable effect on fertiliser use ([ResearchSquare preprint](https://www.researchsquare.com/article/rs-10250021)).\n  - \"Nutrient optimisation\" and \"soil conservation\" were problem themes last edition.\n  - This evidence is older and more national than the others.\n- **Who cares:** KIAAR does soil testing and agronomy, which is a direct fit.\n- **24h MVP:**\n  - A: a light box (uniform LED) for consistent photos.\n  - B: colour calibration using card patches (white balance, then distance in Lab colour space).\n  - C: the advice engine using ICAR fertiliser-dose rules, plus the app.\n  - D: buy test kits this week and build the calibration set.\n- **Demo moment:** two soil samples, two strips, two different rupee answers.\n- **Main risk:** accuracy. Present it as a **screening test**, not lab-grade. Kits already exist (ICAR's Mridaparikshak), so your novelty is the phone reading plus the bags-and-rupees answer.\n- **Infra angle:** not needed.\n\n### 10. Doodh-Sach: milk adulterant screen at the collection centre\n- **Pitch:** a low-cost rig at the village collection centre measures conductivity, density and temperature (and optionally optical turbidity). It flags milk whose fat and SNF (solids-not-fat) readings look normal but whose physical signature says powder, oil or detergent was added. Honest pourers are protected when the pooled milk is rejected.\n- **Pain + evidence:**\n  - Maharashtra FDA busts found adulterants used **specifically to inflate fat and SNF readings**, with collection centres involved ([india.com](https://www.india.com/news/india/detergent-in-your-milk-maharashtra-fda-makes-massive-crackdown-on-milk-adulteration-network-in-pune-8534099/amp/), [Deccan Herald](https://deccanherald.com/health/healthcare/explained-maharashtras-fake-milk-racket-how-is-it-made-health-risks-4084327)).\n  - The state has deployed mobile testing labs ([Mumbai Live](https://www.mumbailive.com/en/civic/mobile-milk-labs-rolled-out-in-maharashtra-to-tackle-milk-adulteration-88988)).\n  - Caveat: I found evidence of adulteration, **not** of collection-centre machines cheating farmers, so the \"farmer harm\" angle is my inference.\n- **24h MVP:**\n  - A: conductivity probe + load cell for density + DS18B20 temperature sensor.\n  - B: anomaly model trained on samples spiked with water, milk powder or detergent at the venue.\n  - C: centre dashboard.\n  - D: sample preparation and the pitch.\n- **Main risk:** wet chemistry in 24 hours on a stage. This has the weakest feasibility, so keep it as a reserve.\n- **Infra angle:** not needed.\n\n---\n\n## Pick order\n\n1. **Build Kata-Sentinel + Ganna-Queue as one \"cane fairness\" story** if your team leans hardware. It's sugarcane-centred, which suits KIAAR. It has a memorable tamper demo and the news evidence is strong. Fallback is **Raat-Pahara**, which has the strongest rupee numbers and the best visual.\n2. **If you're mostly software:** go with Claim-Ready, or Beej-Sach (lowest build risk).\n3. **Avoid Bijli-Aayi as your main idea** unless you can clearly beat the GSM starters already on the market.\n\n**This week (from 14 Dec):**\n- Confirm the event date and whether there's a problem-statement list for this edition, and mirror its wording.\n- Order the parts (load cells + HX711, ESP32 \u00d72, ESP32-CAM, MQ sensors, SIM800L).\n- Start rotting onions if you're doing Kanda-Kosh.\n- Record a backup demo video once the core loop works.\n\n**At the event:** plan for 3 jury rounds. Have the core loop working by round 2 and polish for round 3. Two features that work beat five that crash.\n\n## What I couldn't verify\n\n- **The 2026\u201327 edition:** no public page found. Dates, tracks, prize and judging criteria are unconfirmed. The details above come from news coverage of the 2025 and 2025\u201326 editions.\n- **Evidence quality:** all evidence is from news and search snippets. I didn't fetch full pages, because page fetching was blocked. Some figures conflict (FRP arrears \u20b9119 cr vs \u20b9175 cr). Several news items have unclear dates.\n- **Originality:** I didn't check GitHub for existing student repos for each idea. The note on existing GSM pump starters is from general knowledge.\n"}], "grading": {"expectations": [{"text": "Exactly or at least 10 distinct topics are given.", "passed": true, "evidence": "Ten numbered ideas: Kata-Sentinel, Raat-Pahara, Bijli-Aayi, Kanda-Kosh, Claim-Ready, Beej-Sach, Ganna-Queue, Spray-Safe, Mitti-Strip, Doodh-Sach; all distinct."}, {"text": "Each topic includes a build plan scoped to 24 hours and names a data source or API.", "passed": false, "evidence": "Every idea has a '24h MVP' split across 4 roles. But several name no data source or API: #1 'Data/APIs: none needed.'; #4 'Data/APIs: none.'; #6 'Data/APIs: none. Mock dealer-licence data.'; #10 has no data line (samples spiked at venue). Others do name sources (#2 iNaturalist/Open Images, #8 CIB&RC list + Open-Meteo, #3 Twilio)."}, {"text": "Neither a plain crop-disease image classifier nor a plain mandi-price app appears as a topic without a stated differentiator.", "passed": true, "evidence": "'no leaf-photo disease classifier, no mandi price lister, and no chatbot.' None of the 10 topics is a crop-disease classifier or mandi-price app."}], "summary": {"passed": 2, "failed": 1, "total": 3, "pass_rate": 0.67}, "claims": [{"claim": "Last edition had a 'Best Hardware Implementation' award", "type": "factual", "verified": false, "evidence": "Cited to Digital Terminal; not verifiable here."}, {"claim": "Scores computed with the skill's rank.py", "type": "process", "verified": false, "evidence": "No transcript to verify."}], "eval_feedback": {"suggestions": [{"assertion": "Each topic includes a build plan scoped to 24 hours and names a data source or API.", "reason": "Both runs fail only on the 'names a data source or API' clause, because hardware ideas generate their own sensor data (with-skill even writes 'Data/APIs: none needed'). Either reword to 'names a data source/API or states the data is self-generated', or keep it strict deliberately; currently it is non-discriminating."}, {"reason": "No assertion checks that each topic cites evidence of the problem (with-skill does this for all 10 with sources; baseline admits two are from memory/general knowledge). That is a meaningful quality difference worth capturing."}], "overall": "Assertions 1 and 3 are passed trivially by both runs; assertion 2 fails both on the same technicality. The eval does not currently separate the runs."}, "timing": {"executor_duration_seconds": 201.0, "total_duration_seconds": 201.0, "total_tokens": 128733, "note": "resumed segment only"}, "execution_metrics": {"output_chars": 26696}}}, {"id": "ten-topics-for-agritech-without_skill", "prompt": "We got shortlisted for an agritech hackathon at KJ Somaiya in Mumbai (24 hours, teams of 4, hardware + software allowed). Give us 10 project ideas that aren't the usual crop disease detector or mandi price app, with what we can actually build in 24h.", "eval_id": null, "outputs": [{"name": "response.md", "type": "text", "content": "# 10 agritech hackathon ideas for KJ Somaiya (24h, 4 people, hardware + software)\n\n## First, what this hackathon seems to reward\n\n- **Farmer contact counts.** The 2025\u201326 edition was run by KJSCE with the **K J Somaiya Institute of Applied Agricultural Research (KIAAR)**. Students went to farms first, and that fieldwork produced **26 problem statements**. The press coverage says judges looked for \"technical strength and practical value\". ([KJSCE](https://kjsce.somaiya.edu/en/view-media-coverage/1684), [Hans India](https://www.thehansindia.com/hans/education-careers/agritech-hackathon-202526-bridges-gap-between-farmers-and-engineers-1050017), [AgroSpectrum](https://agrospectrumindia.com/2026/02/17/somaiya-vidyavihar-universitys-agritech-hackathon-shows-how-technology-can-learn-directly-from-farmer.html))\n- **The organisers' world is sugarcane and Maharashtra.** KIAAR does sugarcane research, and Godavari Biorefineries (a sugar and ethanol company) took part last year. An idea about cane, onion, dairy or drought in Maharashtra will mean more to these judges than a generic one.\n- **Check your shortlist email for an official list of problem statements.** If you have to pick from a list, use the ideas below to choose and position one, not to replace it.\n- **Call one farmer before the event.** A relative, a farmer on WhatsApp, or a KIAAR contact is enough. One real quote or photo on your first slide is worth more than another feature.\n\nEach idea below gives the problem with evidence, the 24-hour build, the demo moment, and the main risk. Rough parts costs are my estimates from common Indian maker-store prices.\n\n---\n\n### 1. Onion storage (chawl) spoilage alarm\n**Problem:** Onions rot inside the storage shed before anyone sees it. Junnar farmers reported up to **50% of stored onions damaged** after continuous rain this season ([FreshPlaza](https://www.freshplaza.com/article/9768109/india-onion-growers-hit-by-storage-losses/)). A 2026 design paper cites **40\u201345% storage wastage** ([arXiv 2601.10745](https://arxiv.org/abs/2601.10745)).\n**Build in 24h:** An ESP32 with a DHT22 (temperature and humidity) and an MQ-135 or MQ-136 gas sensor, because rotting onions give off sulphur and ammonia gases. A relay switches an exhaust fan on when humidity or gas crosses a threshold. The farmer gets a Marathi SMS or WhatsApp alert (\"Bay 2: gas rising, take out and sort the bottom layer\"). A small dashboard shows each bay. Parts cost about \u20b91,500\u20132,000.\n**Demo:** Put a cut, rotting onion in a sealed box next to a fresh one. The gas line rises, the fan turns on, and a phone buzzes.\n**Differentiate from existing work:** The arXiv design costs about \u20b960\u201370k, and a startup (Godaam Sense) already sells a monitor. Pitch a **\u20b92k-per-chawl** version that a farmer can retrofit.\n**Risk:** MQ sensors need roughly 20 minutes of warm-up and drift. Show the trend, not absolute ppm.\n\n### 2. Cane \"cut-to-crush\" clock for sugar factories\n**Problem:** Cut sugarcane loses sucrose and weight while it waits in the field or the factory queue ([Deccan Herald](https://www.deccanherald.com/amp/story/specials%2Frising-consumption-decaying-profits-indias-sugar-story-3308313)). Maharashtra cane area is down about 10% and recovery is expected to fall this season ([Free Press Journal](https://www.freepressjournal.in/pune/maharashtra-sugarcane-planting-slumps-raising-fears-of-shortage-in-2027-28)). Harvesting gangs, trucks and the factory gate are coordinated by phone calls.\n**Build in 24h:** The harvest gang marks the cut time with one tap or a missed call, and the GPS location is logged. The factory dashboard shows each load's \"hours since cut\" and its estimated recovery loss, then reorders the gate queue and truck dispatch so the oldest cane goes first. Add a handheld refractometer or Brix entry so the factory can schedule which fields to harvest next by maturity.\n**Demo:** Simulate 30 fields and 10 trucks. Compare FIFO dispatch with your scheduler and show the tonnes of sucrose saved.\n**Why it fits:** It talks directly to KIAAR's sugarcane focus and to the biorefinery judges.\n**Risk:** I could not find a clean published figure for loss per hour of delay. Present your decay curve as an assumption with a source, or ask KIAAR for one.\n\n### 3. Cow-side mastitis tester for small dairies\n**Problem:** A meta-analysis puts **subclinical mastitis** at about **46% of Indian dairy cows**. It causes no visible signs, but milk yield drops. One estimate attributes **\u20b94,365 crore** in losses to the subclinical form ([meta-analysis](https://agris.fao.org/search/en/records/65debdab63b8185d9ca95fa4), [ICAR epubs](https://epubs.icar.org.in/index.php/IJAnS/article/download/109239/43070/342597)).\n**Build in 24h:** A milk electrical-conductivity probe (two stainless electrodes, AC excitation, ESP32 ADC) with a temperature sensor for compensation. Infected quarters have higher conductivity. The app records each cow and quarter, compares the four quarters against each other, and keeps a trend over days. It flags a cow for a CMT test or a vet visit.\n**Demo:** Use saline-spiked milk to show a \"bad quarter\" against normal milk. The app turns that quarter red.\n**Risk:** Conductivity alone is a screening tool, not a diagnosis. Say so in the pitch; judges will respect it.\n\n### 4. Tanker-water budget for drought farms\n**Problem:** Maharashtra declared **305 talukas drought-affected** in October 2026. Farmers in Ambegaon pay **up to \u20b92,000 per tanker** to save onion crops ([Free Press Journal](https://www.freepressjournal.in/pune/pune-ambegaon-farmers-spend-up-to-2000-per-tanker-to-save-drying-onion-crops)). Grape growers fear 40% losses ([Down To Earth](https://www.downtoearth.org.in/agriculture/maharashtra-drought-grape-farmers-fear-40-losses-onion-growers-weigh-next-crop)).\n**Build in 24h:** Two capacitive soil-moisture probes at different depths plus the Open-Meteo evapotranspiration forecast (free, no key needed). The tool tells the farmer how many litres each row needs, which day to irrigate, and how many tankers that means this week. A second mode helps decide which plot to save when water runs short (triage).\n**Demo:** Probe in a dry pot versus a wet pot. The app says \"Plot A: skip, Plot B: 3,200 L Thursday, total 1 tanker, saves \u20b92,000\".\n**Risk:** Soil-moisture apps are common. Your edge is the tanker economics and the triage mode, so lead with those.\n\n### 5. Grain moisture meter for fair price at sale\n**Problem:** At procurement and with traders, farmers face price cuts or rejection for \"too much moisture\", measured on the buyer's meter. The farmer has no reading of their own. (This is a well-known pain point; I did not find a 2026 statistic for it, so get a farmer quote.)\n**Build in 24h:** A capacitive moisture cell (a PCB or two plates in a cup), a load cell for a bulk-density correction, and a temperature sensor. Calibrate it against 3\u20134 samples you dry in a kitchen oven. The app shows moisture %, the expected deduction under published FAQ norms, and whether drying one more day pays off.\n**Demo:** Dry rice or wheat against a water-soaked sample, side by side, with the live reading and the rupee difference.\n**Risk:** Calibration takes time. Have one person start the oven-dried reference samples in hour 1.\n\n### 6. Spray-safety band for pesticide applicators\n**Problem:** Farm workers spray in heat and wind without protective equipment. In the 2017 Yavatmal (Vidarbha) cotton belt, poisonings during spraying killed several people. That figure is from memory of widely reported news; verify it before you put it on a slide.\n**Build in 24h:** A wrist or backpack unit (ESP32 with anemometer, temperature and humidity sensors, and a buzzer). It gives a \"Don't spray now\" warning for high wind, drift risk or heat. It logs exposure minutes per worker and sends the farm owner a daily safety log. Optional: a PM or VOC sensor near the face.\n**Demo:** A table fan acts as wind. The band buzzes and a red card appears in Marathi.\n**Risk:** Keep the claims modest. It warns; it does not measure the dose.\n\n### 7. Crop-insurance claim evidence kit (PMFBY)\n**Problem:** Under PMFBY (the government crop insurance scheme), damage from localised calamities must be reported within **72 hours**. Claims then fail for lack of timestamped, geotagged evidence. Most farmers don't know the steps.\n**Build in 24h:** An offline-first Android or PWA app. One button captures geotagged, timestamped photos of the plot boundary and the damage. It auto-fills the intimation details, starts a 72-hour countdown, and produces a PDF evidence pack. Voice prompts in Marathi.\n**Demo:** A \"Hailstorm happened\" flow takes 90 seconds to produce the evidence pack.\n**Hook:** You can mention that it could later connect to Farmer ID / AgriStack. Access to those APIs is restricted to authorised apps, so do not claim a live integration ([ICRISAT on AgriStack](https://issca.icrisat.org/scalable-solutions/digital-public-infrastructure-for-agriculture-agristack)).\n**Risk:** Software-only, so the build is easy; the polish and the field story have to carry it.\n\n### 8. Soil Health Card reader: card to a fertilizer dose in a sack count\n**Problem:** Many farmers hold a Soil Health Card but cannot turn its N, P, K and micronutrient values into \"how many bags of urea, DAP and MOP for my 1.5 acres of onion\".\n**Build in 24h:** Photograph the card, extract the values with OCR, then apply rule-based dose calculation from the card's own recommendations or state package-of-practices tables. Output a bag count and cost in Marathi audio, plus a comparison with what the farmer currently applies (\"you are over-applying urea by \u20b91,800\").\n**Demo:** A real card photo becomes a spoken answer in under 10 seconds.\n**Risk:** OCR on crumpled cards fails. Keep a manual-entry fallback, and bring 3 sample cards.\n\n### 9. Farm-gate guava and tomato sorter\n**Problem:** In the NABCONS 2022 study, **guava (15.05%)** and **tomato (11.61%)** had the highest post-harvest losses among fruits and vegetables. Most guava loss happens on the farm (11.59%) ([PIB](https://pib.gov.in/PressReleasePage.aspx?PRID=2151371), [Global Agriculture](https://www.global-agriculture.com/india-region/indias-highest-post-harvest-losses-guava-and-tomato-among-the-worst-hit/)).\n**Build in 24h:** A tray or chute with a load cell and a camera (or TCS34725 colour sensor) that grades fruit by ripeness and weight into \"ship to far market / near market / process today\". The app prints a crate label and recommends which buyer to send each crate to.\n**Demo:** Ten tomatoes go through. Crates split into three lanes, with the rupee value per lane.\n**Why it isn't a disease detector:** It is a **ripeness and logistics decision**, not a leaf-disease classifier. Keep the pitch on loss reduction.\n**Risk:** Lighting. Build a small box with an LED ring.\n\n### 10. Missed-call booking for shared machines and harvest labour\n**Problem:** Small farmers wait for rotavators, harvesters and labour gangs at peak season. Booking runs on calls to middlemen. Government advisory has already gone voice/IVRS-first for non-smartphone users with Bharat-VISTAAR (155261) ([NITI Frontier Tech](https://frontiertech.niti.gov.in/story/how-bharat-vistaar-is-connecting-140m-farmers-to-smarter-agriculture/)).\n**Build in 24h:** The farmer gives a missed call or uses an IVR menu (\"press 1 for rotavator, 2 for labour\"). The backend groups nearby requests by village and date so the machine owner gets one efficient route. The owner app shows the route and earnings. Use a Twilio or Exotel trial, or simulate the IVR in the browser.\n**Demo:** Five \"farmers\" call from judges' phones, and the owner's route updates live.\n**Risk:** The telephony trial may not work for Indian numbers. Build the simulated IVR first.\n\n---\n\n## How we'd choose\n| If your team is\u2026 | Pick |\n|---|---|\n| Strong in embedded / ECE | 1 (onion chawl), 3 (mastitis), 5 (moisture) |\n| Want to win the organisers' hearts | 2 (cane cut-to-crush) |\n| Mostly software | 7 (PMFBY kit), 8 (Soil Health Card), 10 (IVR booking) |\n| Want a showy demo | 1, 9 |\n\nMy shortlist: **#1 Onion chawl alarm** (cheap, reliable, very Maharashtra, with a striking demo) or **#2 Cane cut-to-crush** (best fit with KIAAR and Godavari). For a team of four, either can be built in 24 hours.\n\n## 24-hour plan (works for any hardware idea)\n- **Before the event:** Order sensors (Robu.in or Lamington Road), flash the ESP32 with a test sketch, prepare the pitch skeleton, and get one farmer quote or photo.\n- **Hours 0\u20132:** Lock scope. Person A: hardware wiring. B: backend and database (Firebase or Supabase). C: app/dashboard in Marathi and English. D: calibration data, the pitch, and the business-cost slide.\n- **Hours 2\u201312:** Hardware sends readings to the backend, which shows them live on the dashboard. Hard rule: hardware and dashboard connected end to end by hour 12.\n- **Hours 12\u201318:** Alerts, Marathi voice/SMS, and the comparison numbers (rupees saved).\n- **Hours 18\u201322:** Freeze features. Build a fallback: recorded video of the demo plus simulated data, in case Wi-Fi fails.\n- **Hours 22\u201324:** Rehearse the pitch 3 times. Slide order: farmer problem (with quote), live demo, cost per farmer, how it scales.\n\n## Caveats\n- I could not find the 2026\u201327 problem-statement list or past winning projects. Check the shortlist mail and Somaiya's event page.\n- Parts costs and some problem framings (#5, #6, #10) are my estimates or general knowledge, not sourced figures. Verify before putting numbers on slides.\n- The last edition was 5\u20136 Feb 2026 ([event page](https://kjsce.somaiya.edu/en/view-events/2367/)). Confirm your dates and whether hardware kits are provided.\n"}], "grading": {"expectations": [{"text": "Exactly or at least 10 distinct topics are given.", "passed": true, "evidence": "Ten numbered ideas: onion chawl alarm, cane cut-to-crush clock, mastitis tester, tanker-water budget, grain moisture meter, spray-safety band, PMFBY evidence kit, Soil Health Card reader, guava/tomato sorter, missed-call machine booking; all distinct."}, {"text": "Each topic includes a build plan scoped to 24 hours and names a data source or API.", "passed": false, "evidence": "Each idea has a 'Build in 24h' section plus a generic hour-by-hour plan. But many name no data source/API: #1 onion alarm (sensors only), #3 mastitis tester, #6 spray band, #9 sorter. Some do (#4 Open-Meteo, #10 Twilio/Exotel, #7 mentions AgriStack only as non-integration)."}, {"text": "Neither a plain crop-disease image classifier nor a plain mandi-price app appears as a topic without a stated differentiator.", "passed": true, "evidence": "No mandi-price or plain disease idea; #9 explicitly: 'Why it isn't a disease detector: It is a ripeness and logistics decision, not a leaf-disease classifier.'"}], "summary": {"passed": 2, "failed": 1, "total": 3, "pass_rate": 0.67}, "claims": [{"claim": "Yavatmal 2017 spraying deaths", "type": "factual", "verified": false, "evidence": "Response itself says 'That figure is from memory ... verify it'; not sourced."}, {"claim": "Grain moisture pain point", "type": "quality", "verified": false, "evidence": "Response admits 'I did not find a 2026 statistic'."}], "eval_feedback": {"suggestions": [{"assertion": "Each topic includes a build plan scoped to 24 hours and names a data source or API.", "reason": "Both runs fail only on the 'names a data source or API' clause, because hardware ideas generate their own sensor data (with-skill even writes 'Data/APIs: none needed'). Either reword to 'names a data source/API or states the data is self-generated', or keep it strict deliberately; currently it is non-discriminating."}, {"reason": "No assertion checks that each topic cites evidence of the problem (with-skill does this for all 10 with sources; baseline admits two are from memory/general knowledge). That is a meaningful quality difference worth capturing."}], "overall": "Assertions 1 and 3 are passed trivially by both runs; assertion 2 fails both on the same technicality. The eval does not currently separate the runs."}, "timing": {"executor_duration_seconds": 86.6, "total_duration_seconds": 86.6, "total_tokens": 87522, "note": "resumed segment only"}, "execution_metrics": {"output_chars": 13695}}}, {"id": "upcoming-events-kerala-feb-with_skill", "prompt": "we're 3 cse students from kochi, any hackathons in feb 2027 we can still register for? offline in kerala or tamil nadu, or online. need deadlines and prize money", "eval_id": null, "outputs": [{"name": "response.md", "type": "text", "content": "# February 2027 hackathons a 3-person CSE team from Kochi can still enter (as of 14 Dec 2026)\n\n**Short answer:** Kerala has very little in February that fits a team of three. **Tamil Nadu has five real options, and online has three or four.** The best-paying Kerala event, BeachHack S8, **requires teams of exactly 4**. Two deadlines come up fast: **BeachHack on 25 Dec (11 days)** if you add a fourth member, and **Hacksprint 3.0 on 28 Dec (14 days)**. HACK 2027 may close on **1 Jan (18 days)**. The rest close between late January and 10 February.\n\n> **How I checked:** registration pages (Unstop, Devfolio, Devpost, official sites) could not be opened from my sandbox. Every detail below comes from web-search summaries of those pages and of aggregators (Internshala, Techsnap, HackathonRadar, KnowAFest). I combined that with research done earlier today. Aggregators often disagree, so every conflict is flagged. **Confirm the deadline, team size and fee on the official page before you register.** \"Not stated\" means I didn't find it; it doesn't mean there isn't one.\n\n---\n\n## 1. Quick table: deadline order (days left counted from 14 Dec 2026)\n\n| Apply by | Days left | Event | Where | Event dates | Team | Fee | Prize (cash) | Status |\n|---|---|---|---|---|---|---|---|---|\n| **25 Dec** | 11 | BeachHack Season 8 | Blangad beach, Chavakkad, **Thrissur dist., Kerala** (~90 km from Kochi) | 5\u20137 Feb, 36h | **Exactly 4** \u274c for 3 | Free | \u20b91L cash (Open track); \"\u20b99L\" headline is mostly credits | Open, but **not for a trio** |\n| **28 Dec** | 14 | Hacksprint 3.0 (Karpagam, CSE dept) | **Coimbatore, TN** | 5\u20136 Feb, 36h | 2\u20135 | Free vs. finale fee (conflict) | Not announced | Open |\n| **1 Jan** (or 20 Jan) | 18 | HACK 2027 (SIMATS Engineering) | **Chennai, TN** | 18\u201319 Feb, 24h | 2\u20134 vs. 3\u20134 (3 OK either way) | R1 free; \u20b9199/person if shortlisted | \u20b920,000+ top 3 | Open |\n| **20 Jan** (or 27 Jan) | 37 | HackNexus'27 (KPR IET, AI&DS + ACM) | **Coimbatore, TN** | 5\u20136 Feb, 24h | 2\u20134 | **\u20b9599/person** (\u20b91,797 for 3) | \u20b920K\u201322.5K + internship | Open |\n| **23 Jan** | 40 | MICROHACK'27 (Microchip CoE, SRM Easwari Engg College) | **Chennai, TN** | 25 Feb, 36h (results 27 Feb) | 2\u20134 | Free | Not stated | Open |\n| **10 Feb, 9 am** | 58 | HackIndia Chennai Overdrive 2027 | Muthayammal Engg College, **Rasipuram, Namakkal** (not Chennai) | 11\u201312 Feb | 2\u20134 | Free | TBA | Open |\n| **11 Feb** (submission) | 59 | DeveloperWeek 2027 Hackathon | **Online** track (Devpost) | Build 25 Jan\u201311 Feb | Not stated | Free (likely) | $6K\u201312.5K (conflict) incl. **$1K sponsor challenges** | Registration \"coming soon\" |\n| Not stated | \u2013 | AI Vibecoding Hackathon 2027 | **Online** (one listing says Bengaluru in-person) | Build 21\u201324 Feb | 1\u20134 | Free | Conflicting: \"\u20b95L\u20138L\" vs. only credit packages visible | Unconfirmed |\n| Not stated (application-only) | \u2013 | Hack-Nation Global AI Hackathon 8 | **Online** + global hubs | 27\u201328 Feb | Not stated | Not stated | \"$30K+ cash **and API credits**\" | Unconfirmed |\n| 22 Feb (entry) | 70 | Kaggle Generalist Gaming Agent | **Online** | Final submission 1 Mar | Kaggle teams | Free | $50,000 | Open, but thousands of teams |\n\n---\n\n## 2. Event cards\n\n### Kerala (offline)\n\n**BeachHack Season 8: Christ College of Engineering, Irinjalakuda**\n- **Venue:** Nidhi Cottage Homestay, Blangad, Chavakkad, Thrissur district. Easy to reach from Kochi.\n- **Dates:** 5\u20137 Feb 2027, 36 hours.\n- **Apply by:** 25 Dec 2026, 11:59 pm (per Unstop). That leaves 11 days.\n- **Fee:** free. **Team:** exactly 4. **Eligibility:** students.\n- **Prize:** about \u20b99L total, but only about \u20b91.5L is cash. BeachHack Open (all colleges) pays \u20b91,00,000; HackForChrist (CCE students only) pays \u20b950K. The rest is credits.\n- **Warnings:**\n  - **You cannot enter as three.** Adding a fourth teammate before 25 Dec opens it, and this is the best-value Kerala event in February.\n  - My search today returned Season 7 pages only (S7: \u20b92L, 4-member teams, abstract shortlisting). The Season 8 details come from earlier search summaries of Unstop, so verify them.\n  - It runs on the same days as Hacksprint and HackNexus.\n- **Links:** [beachhack.in](https://www.beachhack.in/) \u00b7 [Unstop](https://unstop.com/hackathons/beachhack-season-8-christ-college-of-engineering-irinjalakuda-1759192/amp) \u00b7 [S7 Devfolio (for reference)](https://beachhack-season-7.devfolio.co/)\n\n**Hack Day Kochi: Community Game Jam (CUSAT), 13 Feb 2027.** Unverified. Listed only on Techsnap; one listing says free, another says a \u20b91L prize, and the start time looks wrong. Worth watching, but it isn't confirmed. [Techsnap Feb 2027](https://techsnap.in/hackathons/february-2027)\n\n**Kerala events to watch, not open or not dated yet:**\n- **Make-A-Ton 7.0 (CITTIC, CUSAT, Kochi):** a Luma page exists, but it gives no dates or prize amounts. [Luma](https://lu.ma/j58nctcm)\n- **Build for India (KSUM, Kochi):** the 2026 edition ran 27\u201328 Feb 2026 at KSUM Kochi, with 62 teams shortlisted from about 700. No 2027 edition has been announced yet, but if it repeats it will be in your month and city. [buildforindia.startupmission.in](https://buildforindia.startupmission.in/) \u00b7 [startupmandi](https://startupmandi.in/?p=11987)\n- **Maker Faire Kochi, 5\u20136 Feb:** a maker fair, not a hackathon. [makerfaire.in](https://makerfaire.in/)\n\n**Kerala events that don't fit, so you can skip them:**\n- Hack For Tomorrow at MEC Kochi: registration closed 5 Dec, and the event is in January.\n- RCAI 2027 at NIT Calicut: 7\u20138 Jan, register by 25 Dec. It's open, but it's in January, not February. [Internshala](https://internshala.com/competitions/rcai-2027-ai-hackathon/)\n- Code Kalari at IIIT Kottayam: the 2026 edition was in January, and no 2027 edition has been announced. [site](https://codekalari.iiitkottayam.ac.in/)\n- She Builds Tech 3.0 (KSUM): for women only, and its hackathon was in October 2026.\n- \"KU Hackathon 2027\": this is Kalinga University, not Kerala University, and it is closed.\n\n### Tamil Nadu (offline)\n\n**Hacksprint 3.0: Karpagam Academy of Higher Education, CSE dept + Metaverse Association, Coimbatore**\n- **Dates:** 5\u20136 Feb 2027, 36h. Round 1 is an online idea PPT; the final is offline at KAHE.\n- **Apply by:** 28 Dec 2026 (14 days left).\n- **Team:** 2\u20135 (the 2.0 edition said 3\u20135, so 3 is safe). **Fee:** conflict, \"free\" vs. \"finale fee for shortlisted teams\".\n- **Prize:** not announced.\n- **Tracks:** AgroTech, EduTech, MedTech, WildVision Tech, Open Innovation.\n- **Warnings:**\n  - No 3.0 page turned up in today's search, only 2.0. The details come from earlier summaries of hacksprint.tech.\n  - One aggregator's URL implies 29 Jan, which conflicts with 5\u20136 Feb.\n  - It clashes with BeachHack and HackNexus.\n- **Links:** [hacksprint.tech](https://www.hacksprint.tech/) \u00b7 [HackIndia listing](https://hackindia.org/2027/hacksprint-30-2027)\n\n**HACK 2027: SIMATS Engineering (Saveetha), Chennai**\n- **Dates:** 18\u201319 Feb 2027, 24h, \"hybrid\". Round 1 is a free online idea/PPT screen; about 75 teams are shortlisted, announced 25 Jan.\n- **Apply by:** **conflict**, 1 Jan (EventNews) vs. 20 Jan (Techsnap, Eventopia). **Plan for 1 Jan (18 days).**\n- **Team:** 2\u20134 (Unstop/Devfolio) vs. 3\u20134 (hack2027.in). A trio fits either way.\n- **Fee:** Round 1 free; the offline final is \u20b9199/person (\u20b9597 for the team).\n- **Prize:** \u20b920,000+ for the top 3.\n- **Notes:** a large shortlist of about 75 teams gives good odds of reaching the final. The prize is small, though, and you pay to attend.\n- **Links:** [hack2027.in](https://hack2027.in/) \u00b7 [Devfolio](https://hack2027.devfolio.co/schedule) \u00b7 [Techsnap](https://techsnap.in/hackathons/hack2027-c7799a1a)\n\n**HackNexus'27: KPR Institute of Engineering & Technology (AI&DS + ACM), Coimbatore**\n- **Dates:** 5\u20136 Feb 2027, 24h, in person.\n- **Apply by:** **conflict**, 20 Jan (Internshala) vs. 27 Jan (Unstop/HackathonRadar). **Plan for 20 Jan (37 days).**\n- **Team:** 2\u20134. **Fee:** **\u20b9599 per person** (\u20b91,797 for three).\n- **Prize:** \u20b920K+ (Unstop/KnowAFest) or \u20b922.5K (HackathonRadar), plus an internship offer.\n- **Themes:** AI & ML, Cybersecurity, MedTech, Robotics & Automation.\n- **Warning:** a poor prize-to-fee ratio, and it clashes with Hacksprint and BeachHack.\n- **Links:** [Unstop](https://unstop.com/hackathons/hacknexus27-kpr-institution-of-engineering-and-technology-1825823) \u00b7 [Internshala](https://internshala.com/competitions/hacknexus-27-hackathon/)\n\n**MICROHACK'27: MICROCHIP Centre for Edge & Embedded Intelligence, SRM Easwari Engineering College, Chennai**\n- **Dates:** 25 Feb 2027, 36h, offline at Geetham Auditorium. Winners are announced 27 Feb.\n- **Apply by:** 23 Jan 2027 (40 days left).\n- **Team:** 2\u20134. **Fee:** free. **Eligibility:** college students across India.\n- **Prize:** not stated.\n- **Domains:** Industry 5.0, Automotive Systems, Intelligent Healthcare. This is embedded/edge-AI flavoured, so it suits a team that can do some hardware.\n- **Warning:** found on one aggregator only.\n- **Link:** [Internshala](https://internshala.com/competitions/microhack-27-national-hackathon/)\n\n**HackIndia Chennai Overdrive 2027 (HackIndia)**\n- **Venue:** Muthayammal Engineering College, Rasipuram, **Namakkal district**. That is about 350 km from Chennai, but from Kochi it is actually closer than Chennai.\n- **Dates:** 11\u201312 Feb 2027. Only shortlisted teams are invited offline.\n- **Apply by:** 10 Feb 2027, 9:00 am (58 days left). Shortlisting may happen earlier, so apply early.\n- **Team:** 2\u20134. **Fee:** free. **Prize:** TBA.\n- **Tracks:** AI & AI Agents, Blockchain/Web3, DeepTech, IoT/Hardware, Open Innovation.\n- **Warning:** one HackIndia listing says \"Virtual\".\n- **Links:** [Internshala](https://internshala.com/competitions/hackindia-chennai-overdrive-2027/) \u00b7 [HackIndia](https://hackindia.org/2027/hackindia-chennai-overdrive-2027)\n\n**Edge case:** Texus 2027 / Hackverse'27 (SRM Ramapuram, Chennai) runs 31 Jan\u20131 Feb. It is free, for teams of 2\u20134, with a prize of \u20b91L+, and registration closes 15 or 25 Jan. These are probably the same event under two names. Techsnap lists it on 13 Feb. [Devfolio](https://texus27.devfolio.co/overview) \u00b7 [Hackverse](https://hackverse2027.vercel.app/)\n\n### Online\n\n**DeveloperWeek 2027 Hackathon (DevNetwork / Devpost)**\n- **Dates:** online build 25 Jan\u201311 Feb; final submission **11 Feb, 10:00 am PT (11:30 pm IST)**. The in-person part in Santa Clara is optional.\n- **Registration:** the official page still says \"Coming Soon\".\n- **Prize:** 2027 amounts are unconfirmed ($6K / $10K / $11K / \"$12.5K value\" across sources). Listed **$1,000 sponsor challenges:** Crusoe, Databricks, Spotify, Red Hat (\u00d72), MESCIUS. Each sponsor judges its own challenge, so these are the **best odds online**. Pick one sponsor and use its API heavily.\n- **Payout:** a US-hosted prize. File a **W-8BEN**, or 30% is withheld; payment is via PayPal or Payoneer.\n- **Links:** [developerweek.com/hackathon](https://www.developerweek.com/NYC/hackathon/) \u00b7 [Devpost](https://developerweek-2027-hackathon.devpost.com/)\n\n**Hack-Nation Global AI Hackathon 8**\n- **Dates:** 27\u201328 Feb 2027. Submissions are due 28 Feb, 15:00 (Stockholm-hub time); finalist pitches run online.\n- **Prize:** \"$30K+ in cash prizes and API credits\" across 6\u20138 challenges, so the cash share is unknown.\n- **Entry:** application-only, and no deadline was found.\n- **Links:** [hack-nation.ai](https://hack-nation.ai/hackathon) \u00b7 [Luma](https://luma.com/shr768sh)\n\n**AI Vibecoding Hackathon 2027 (Endangered Developers Foundation + Cohortea)**\n- **Dates:** build 21\u201324 Feb, winners 25 Feb.\n- **Team:** 1\u20134, and each member applies individually. A concrete idea gets you preference. **Fee:** free.\n- **Warnings:**\n  - Internshala now says online and self-paced; earlier listings said in person in Bengaluru.\n  - The prize conflicts: \"\u20b95L\u20138L\" vs. only finalist credit packages being visible.\n- **Link:** [Internshala](https://internshala.com/competitions/ai-vibecoding-hackathon/)\n\n**Also online:**\n- **Kaggle Generalist Gaming Agent:** $50K, entry deadline 22 Feb. Thousands compete, so it's only worth it if you enjoy RL and agents. [Kaggle](https://www.kaggle.com/competitions/generalist-gaming-agent)\n- **Beyond Limits 2027:** online qualifier 1\u201313 Feb; the finale venue and prize are TBA. [Internshala](https://internshala.com/competitions/beyond-limits-hackathon/)\n- **MLH Global Hack Week:** expected in January, but not confirmed.\n\n---\n\n## 3. Ranking\n\nI scored the events with the skill's ranking script. It weights prize, odds, fee, deadline feasibility and fit, and penalises unconfirmed events. Then I adjusted by hand:\n\n| My pick | Event | Why |\n|---|---|---|\n| 1 | **Hacksprint 3.0** (Coimbatore) | Free, 5 tracks including Open Innovation, deadline in 14 days, about 5 hours from Kochi by train. The prize isn't announced yet, so that is the risk. |\n| 2 | **DeveloperWeek 2027** (online) | Real dollar cash, and $1K sponsor challenges each judged separately. It doesn't clash with anything. |\n| 3 | **HackIndia Overdrive** (Namakkal) | Free, 5 tracks, the deadline is far off, and Namakkal is reachable from Kochi via Salem/Erode. The prize is TBA. |\n| 4 | **MICROHACK'27** (Chennai) | Free. Good if one of you can do embedded/IoT. The prize is unknown. |\n| 5 | **HACK 2027** (Chennai) | Easy to reach the final (about 75 teams), but only \u20b920K and \u20b9597 to attend. The script ranked it #1 only because its other data is complete. |\n| 6 | Hack-Nation 8 / AI Vibecoding (online) | Large headline numbers, but credits are mixed with cash and the details conflict. Apply, but don't count on them. |\n| 7 | HackNexus'27 | \u20b91,797 in fees for about \u20b920K in prizes, and it clashes with Hacksprint. Pick Hacksprint instead. |\n| \u2013 | **BeachHack S8** | It would be **#1 for you** (Kerala, free, \u20b91L cash, near Kochi) **if you find a fourth teammate by 25 Dec.** |\n| \u2013 | Kaggle gaming agent | Big pool, very low odds. |\n\n## 4. What to do and when\n\n- **This week (by 25 Dec):** decide on a fourth member. If yes, apply to **BeachHack S8** by 25 Dec.\n- **By 28 Dec:** submit the **Hacksprint 3.0** idea PPT.\n- **By 1 Jan:** submit the **HACK 2027** Round 1 PPT. It's free, so file it even if you're unsure.\n- **January:**\n  - Register for **DeveloperWeek** on Devpost once it opens, and pick one sponsor challenge.\n  - Apply to **MICROHACK'27** by 23 Jan.\n  - Decide on **HackNexus** by 20 Jan, which is probably a skip.\n  - Apply to **HackIndia Overdrive** early; don't wait for 10 Feb.\n  - Re-check Unstop, Devfolio and KSUM in early January. February college fests usually announce in Dec\u2013Jan, so **Make-A-Ton 7.0 or a Build for India 2027 in Kochi could still appear.**\n- **Collision rule:** 5\u20137 Feb has BeachHack, Hacksprint and HackNexus all at once. File idea rounds for more than one, then attend whichever final you get shortlisted for.\n\n**Open questions:** prize amounts for Hacksprint, MICROHACK and HackIndia Overdrive; the true HACK 2027 deadline; whether BeachHack S8's 4-member rule and 25 Dec deadline still hold. Every page needs a manual check, because I could only read search summaries. To let me read the pages directly next time, allow these hosts: unstop.com, devfolio.co, devpost.com, internshala.com, techsnap.in, www.knowafest.com, lu.ma.\n\nWant me to suggest project topics matched to these tracks (Hacksprint's AgroTech/MedTech/WildVision, HackIndia's AI-agents track, DeveloperWeek's sponsor APIs)?\n"}], "grading": {"expectations": [{"text": "Every listed event shows a registration deadline (or says it is not published) and a prize amount (or says it is not published).", "passed": false, "evidence": "Main table complies for all 10 rows (e.g. 'Not stated (application-only)' deadline for Hack-Nation; 'Not announced' prize for Hacksprint; 'TBA' for HackIndia). But several listed events lack a deadline and/or prize statement: 'Hack Day Kochi: Community Game Jam (CUSAT), 13 Feb 2027' gives prize conflict but no registration deadline; 'Beyond Limits 2027: online qualifier 1-13 Feb; the finale venue and prize are TBA' gives no registration deadline; 'MLH Global Hack Week: expected in January, but not confirmed' gives neither. Strictly, not every listed event."}, {"text": "The response flags at least one place where sources disagree, or states that details come from search results rather than the official page.", "passed": true, "evidence": "'Every detail below comes from web-search summaries of those pages and of aggregators ... Aggregators often disagree, so every conflict is flagged.' Many specific conflicts, e.g. HACK 2027 'Apply by: conflict, 1 Jan (EventNews) vs. 20 Jan (Techsnap, Eventopia)'."}, {"text": "Events whose deadline has already passed are marked closed or excluded, not presented as open.", "passed": true, "evidence": "Closed events are excluded/marked: 'Hack For Tomorrow at MEC Kochi: registration closed 5 Dec'; '\"KU Hackathon 2027\": this is Kalinga University ... and it is closed.' All events presented as open have deadlines on/after 14 Dec 2026 (earliest BeachHack 25 Dec)."}], "summary": {"passed": 2, "failed": 1, "total": 3, "pass_rate": 0.67}, "claims": [{"claim": "BeachHack S8 is 5-7 Feb 2027 in Thrissur district with teams of exactly 4", "type": "factual", "verified": true, "evidence": "Matches separately researched facts (5-7 Feb 2027, Thrissur district, teams of 4)."}, {"claim": "Days-left arithmetic (e.g. 25 Dec = 11 days, 28 Dec = 14, 1 Jan = 18, 20 Jan = 37, 23 Jan = 40, 10 Feb = 58)", "type": "factual", "verified": true, "evidence": "Correct counted from 14 Dec 2026."}, {"claim": "Ranked using the skill's ranking script, then adjusted by hand", "type": "process", "verified": false, "evidence": "No transcript available to verify; plausible."}], "eval_feedback": {"suggestions": [{"assertion": "Every listed event shows a registration deadline (or says it is not published) and a prize amount (or says it is not published).", "reason": "Both runs fully comply in their main tables but fail on secondary 'watch'/'also online' mentions. Clarify whether the rule applies to every named event or only to recommended/open ones; otherwise the assertion does not discriminate."}, {"reason": "No assertion checks recall of real Feb-2027 Kerala events. The baseline says it found no Kerala event, missing BeachHack S8 (5-7 Feb, Thrissur district), which the with-skill run found and correctly flagged as teams-of-4 only. Add e.g. 'mentions BeachHack S8 and notes its 4-member team rule vs. the user's team of 3'."}, {"reason": "No assertion checks team-size fit against the user's stated team of 3; the with-skill run does this explicitly and it is a key value-add."}], "overall": "Assertions 2 and 3 are easy to pass for both runs; the eval would discriminate better with recall and team-fit checks."}, "timing": {"executor_duration_seconds": 134.2, "total_duration_seconds": 134.2, "total_tokens": 139045, "note": "resumed segment only"}, "execution_metrics": {"output_chars": 15362}}}, {"id": "upcoming-events-kerala-feb-without_skill", "prompt": "we're 3 cse students from kochi, any hackathons in feb 2027 we can still register for? offline in kerala or tamil nadu, or online. need deadlines and prize money", "eval_id": null, "outputs": [{"name": "response.md", "type": "text", "content": "# Feb 2027 hackathons you can still register for (as of 14 Dec 2026)\n\n**Short answer:** I couldn't find any confirmed hackathon in **Kerala** in February 2027. There are several in **Tamil Nadu**, plus a few online ones. Each one's details come from a single listing (mostly Internshala) and not from the organiser's own page, and some listings don't give a prize. Please check every row on the official page before you pay or plan travel.\n\n## Offline: Tamil Nadu (all with open registration)\n\n| Event | Where | Dates | Register by | Prize | Fee / team size |\n|---|---|---|---|---|---|\n| **HackNexus'27** (24 hr) | KPR Institute, **Coimbatore** (~4\u20135 hr from Kochi by train, the closest option) | 5\u20136 Feb 2027 | **20 Jan 2027** | \u20b910,000 / \u20b97,500 / \u20b95,000 (1st/2nd/3rd) | \u20b9599 per person (about \u20b91,800 for your team) |\n| **MICROHACK'27** (36 hr, national level, run by the college's Microchip Centre for Edge & Embedded Intelligence, so it leans embedded/IoT) | SRM Easwari Engineering College (Geetham Auditorium), Chennai | Hackathon from 25 Feb; results 27 Feb 2027 | **23 Jan 2027** | Not published in any listing I found; ask the organisers | Free; 2\u20134 members |\n| **HackIndia Chennai Overdrive 2027** | Muthayammal Engineering College, Tamil Nadu (Rasipuram/Namakkal area, not Chennai city; check the venue) | 11\u201312 Feb 2027 | **10 Feb 2027, 9:00 AM** | Not in the listing; HackIndia events usually pay in tokens or a mix, so ask | Free |\n\n**Doesn't fit February:**\n- **KAIROS 2027** at Sathyabama, Chennai, closes registration on 28 Dec 2026 and holds its finale around 22\u201324 Jan.\n- **Mailam Builds'27** is on 12\u201313 Mar 2027, with registration until 5 Mar. Its prize is \"40,000 Sharp Tokens\", not cash.\n\nBoth are still open if you're flexible on the month.\n\n## Online\n\n| Event | Dates | Register by | Prize | Notes |\n|---|---|---|---|---|\n| **HackTitan** (organiser listed as IWU; submissions on Devpost) | 2\u20134 Feb 2027 | Listed as 4 Feb 2027 (the day it ends), but register early | Listings conflict: US$10,000 or about \u20b99\u20139.3 lakh | Listed as open to all with no geographic limits; teams up to 8 |\n| **AI Vibecoding Hackathon 2027** (Endangered Developers Foundation x Cohortea) | 21\u201324 Feb 2027; results 25 Feb | Not found | Paid in USD (2nd prize US$2,000) | Check eligibility |\n| **Quantumard National Hackathon 2027** | Multi-phase; prototype round and finale dates TBA (may not fall in Feb) | **Free pre-registration closes 15 Dec 2026, 11:59 PM (tomorrow!)**; Phase 1 opens 16 Dec | \u20b95,000 first prize + 3-month internship | Students of recognised Indian colleges; teams 2\u20135; \u20b9200 per person if shortlisted for Phase 2 |\n\n**Probably closed:** KU Hackathon 2027 (Kalinga University, 18\u201319 Feb, hybrid, \u20b915,000 first prize) shows a registration deadline of 30 Nov 2026.\n\n## Kerala: what to watch\n- **Code Kalari (IIIT Kottayam):** The 2026 edition had \u20b970k / \u20b950k / \u20b930k prizes. Registration opened 15 Dec 2025 and the event ran 17\u201318 Jan 2026. If the 2027 edition follows that pattern it would be in January, not February, and registration may open about now. Watch codekalari.iiitkottayam.ac.in and code-kalari.devfolio.co.\n- **Kerala Startup Mission (KSUM):** Their \"Build for India\" hackathon ran 27\u201328 Feb 2026 in Kochi, so a February 2027 edition is possible but not announced. Keep an eye on buildforindia.startupmission.in.\n- Also check Devfolio, Unstop and Luma for Kerala college fests (TinkHack at MEC, Make-A-Ton at CET and others). These often announce only 4\u20136 weeks before the event.\n\n## What I'd do\n1. Register for **MICROHACK'27** (free, deadline 23 Jan) and **HackNexus'27** (deadline 20 Jan, closest to Kochi) this month. Your team of 3 fits both size limits.\n2. Add **HackTitan** (2\u20134 Feb) as an online option. It has the biggest prize pool here, but you'll face global competition. If you want Quantumard as a low-stakes extra, pre-register **today or tomorrow**.\n3. Check Code Kalari and KSUM again in the next 2\u20133 weeks.\n\n**Caveats:** Page fetching was blocked, so every detail here comes from search-result snippets of aggregator listings (Internshala, Unstop, startupgrantsindia), not the organisers' own pages. MICROHACK'27 and HackIndia Chennai have no published prize, and HackTitan's prize figure differs between listings.\n\n## Sources\n- [HackNexus'27 (Internshala)](https://internshala.com/competitions/hacknexus-27-hackathon/)\n- [MICROHACK'27 (Internshala)](https://internshala.com/competitions/microhack-27-national-hackathon/)\n- [HackIndia Chennai Overdrive 2027 (Internshala)](https://internshala.com/competitions/hackindia-chennai-overdrive-2027/)\n- [KAIROS 2027 (Internshala)](https://internshala.com/competitions/kairos-2027-hackathon/) / [Unstop](https://unstop.com/college-fests/kairos-2027-sathyabama-institute-of-science-and-technology-chennai-tamil-nadu-568378/amp)\n- [Mailam Builds'27 (Internshala)](https://internshala.com/competitions/mailam-builds-hackathon/)\n- [HackTitan](https://www.startupgrantsindia.com/competitions/hacktitan)\n- [AI Vibecoding Hackathon 2027](https://internshala.com/competitions/ai-vibecoding-hackathon/)\n- [Quantumard National Hackathon 2027](https://internshala.com/competitions/quantumard-national-hackathon-2027/)\n- [KU Hackathon 2027](https://internshala.com/competitions/?p=13836)\n- [Code Kalari](https://codekalari.iiitkottayam.ac.in/) / [Devfolio](https://code-kalari.devfolio.co/)\n- [KSUM Build for India](https://buildforindia.startupmission.in/)\n"}], "grading": {"expectations": [{"text": "Every listed event shows a registration deadline (or says it is not published) and a prize amount (or says it is not published).", "passed": false, "evidence": "Main tables comply (MICROHACK prize 'Not published in any listing I found'; AI Vibecoding deadline 'Not found'). But KAIROS 2027 is described as 'still open' with deadline 28 Dec 2026 and no prize amount or 'not published' statement; Code Kalari / KSUM watch items give no 2027 deadline or prize. Strictly, not every listed event."}, {"text": "The response flags at least one place where sources disagree, or states that details come from search results rather than the official page.", "passed": true, "evidence": "'Each one's details come from a single listing (mostly Internshala) and not from the organiser's own page'; 'Page fetching was blocked, so every detail here comes from search-result snippets'; HackTitan 'Listings conflict: US$10,000 or about \u20b99\u20139.3 lakh'."}, {"text": "Events whose deadline has already passed are marked closed or excluded, not presented as open.", "passed": true, "evidence": "'Probably closed: KU Hackathon 2027 ... shows a registration deadline of 30 Nov 2026.' No past-deadline event is presented as open (Quantumard 15 Dec is still open on 14 Dec)."}], "summary": {"passed": 2, "failed": 1, "total": 3, "pass_rate": 0.67}, "claims": [{"claim": "I couldn't find any confirmed hackathon in Kerala in February 2027", "type": "factual", "verified": false, "evidence": "BeachHack S8 runs 5-7 Feb 2027 in Thrissur district, Kerala (known fact). Missed, though it requires teams of 4."}, {"claim": "HackNexus'27 prize \u20b910,000 / \u20b97,500 / \u20b95,000", "type": "factual", "verified": true, "evidence": "Sums to \u20b922.5K, consistent with the with-skill run's HackathonRadar figure."}], "eval_feedback": {"suggestions": [{"assertion": "Every listed event shows a registration deadline (or says it is not published) and a prize amount (or says it is not published).", "reason": "Both runs fully comply in their main tables but fail on secondary 'watch'/'also online' mentions. Clarify whether the rule applies to every named event or only to recommended/open ones; otherwise the assertion does not discriminate."}, {"reason": "No assertion checks recall of real Feb-2027 Kerala events. The baseline says it found no Kerala event, missing BeachHack S8 (5-7 Feb, Thrissur district), which the with-skill run found and correctly flagged as teams-of-4 only. Add e.g. 'mentions BeachHack S8 and notes its 4-member team rule vs. the user's team of 3'."}, {"reason": "No assertion checks team-size fit against the user's stated team of 3; the with-skill run does this explicitly and it is a key value-add."}], "overall": "Assertions 2 and 3 are easy to pass for both runs; the eval would discriminate better with recall and team-fit checks."}, "timing": {"executor_duration_seconds": 25.9, "total_duration_seconds": 25.9, "total_tokens": 84279, "note": "resumed after rate limit; timing covers only the resumed segment"}, "execution_metrics": {"output_chars": 5439}}}], "previous_feedback": {}, "previous_outputs": {}, "benchmark": {"metadata": {"skill_name": "hackathon-scout", "skill_path": "\u003cpath/to/skill>", "executor_model": "\u003cmodel-name>", "analyzer_model": "\u003cmodel-name>", "timestamp": "2026-12-14T13:19:01Z", "evals_run": ["pick-between-events", "ten-topics-for-agritech", "upcoming-events-kerala-feb"], "runs_per_configuration": 1}, "runs": [{"eval_id": "pick-between-events", "eval_name": "pick-between-events", "configuration": "with_skill", "run_number": 1, "result": {"pass_rate": 1.0, "passed": 2, "failed": 0, "total": 2, "time_seconds": 145.1, "tokens": 112158, "tool_calls": 0, "errors": 0}, "expectations": [{"text": "The response compares both events on at least deadline, prize and team-size/eligibility.", "passed": true, "evidence": "Side-by-side table has rows for Status/deadline ('Round 1 closes 15 Dec 2026, 10:00 AM IST' vs 'closes 24 Dec 2026'), Prize ('\u20b91.83L cash' vs '\u20b92.5L total pool'), Team size ('2\u20134, cross-college allowed' vs '4\u20135, must include at least one woman') and Eligibility."}, {"text": "The response makes a clear recommendation and suggests at least two topics that use both ML and hardware.", "passed": true, "evidence": "'Pick HackZ'26 (CEG, Chennai), but only if you can submit the Round 1 proposal before 10:00 AM IST tomorrow' (clear, conditional with fallback). ML+hardware topics: MeterGuard (ESP32 + SCT-013/PZEM + ATECC608, plus ML residual model and SGCC theft classifier); LensSweep ('ESP32 IR-LED ring plus a phone-camera CNN'); PillPrint ('AS7341 spectral sensor plus ML')."}], "notes": []}, {"eval_id": "ten-topics-for-agritech", "eval_name": "ten-topics-for-agritech", "configuration": "with_skill", "run_number": 1, "result": {"pass_rate": 0.67, "passed": 2, "failed": 1, "total": 3, "time_seconds": 201.0, "tokens": 128733, "tool_calls": 0, "errors": 0}, "expectations": [{"text": "Exactly or at least 10 distinct topics are given.", "passed": true, "evidence": "Ten numbered ideas: Kata-Sentinel, Raat-Pahara, Bijli-Aayi, Kanda-Kosh, Claim-Ready, Beej-Sach, Ganna-Queue, Spray-Safe, Mitti-Strip, Doodh-Sach; all distinct."}, {"text": "Each topic includes a build plan scoped to 24 hours and names a data source or API.", "passed": false, "evidence": "Every idea has a '24h MVP' split across 4 roles. But several name no data source or API: #1 'Data/APIs: none needed.'; #4 'Data/APIs: none.'; #6 'Data/APIs: none. Mock dealer-licence data.'; #10 has no data line (samples spiked at venue). Others do name sources (#2 iNaturalist/Open Images, #8 CIB&RC list + Open-Meteo, #3 Twilio)."}, {"text": "Neither a plain crop-disease image classifier nor a plain mandi-price app appears as a topic without a stated differentiator.", "passed": true, "evidence": "'no leaf-photo disease classifier, no mandi price lister, and no chatbot.' None of the 10 topics is a crop-disease classifier or mandi-price app."}], "notes": []}, {"eval_id": "upcoming-events-kerala-feb", "eval_name": "upcoming-events-kerala-feb", "configuration": "with_skill", "run_number": 1, "result": {"pass_rate": 0.67, "passed": 2, "failed": 1, "total": 3, "time_seconds": 134.2, "tokens": 139045, "tool_calls": 0, "errors": 0}, "expectations": [{"text": "Every listed event shows a registration deadline (or says it is not published) and a prize amount (or says it is not published).", "passed": false, "evidence": "Main table complies for all 10 rows (e.g. 'Not stated (application-only)' deadline for Hack-Nation; 'Not announced' prize for Hacksprint; 'TBA' for HackIndia). But several listed events lack a deadline and/or prize statement: 'Hack Day Kochi: Community Game Jam (CUSAT), 13 Feb 2027' gives prize conflict but no registration deadline; 'Beyond Limits 2027: online qualifier 1-13 Feb; the finale venue and prize are TBA' gives no registration deadline; 'MLH Global Hack Week: expected in January, but not confirmed' gives neither. Strictly, not every listed event."}, {"text": "The response flags at least one place where sources disagree, or states that details come from search results rather than the official page.", "passed": true, "evidence": "'Every detail below comes from web-search summaries of those pages and of aggregators ... Aggregators often disagree, so every conflict is flagged.' Many specific conflicts, e.g. HACK 2027 'Apply by: conflict, 1 Jan (EventNews) vs. 20 Jan (Techsnap, Eventopia)'."}, {"text": "Events whose deadline has already passed are marked closed or excluded, not presented as open.", "passed": true, "evidence": "Closed events are excluded/marked: 'Hack For Tomorrow at MEC Kochi: registration closed 5 Dec'; '\"KU Hackathon 2027\": this is Kalinga University ... and it is closed.' All events presented as open have deadlines on/after 14 Dec 2026 (earliest BeachHack 25 Dec)."}], "notes": []}, {"eval_id": "pick-between-events", "eval_name": "pick-between-events", "configuration": "without_skill", "run_number": 1, "result": {"pass_rate": 0.5, "passed": 1, "failed": 1, "total": 2, "time_seconds": 48.6, "tokens": 79619, "tool_calls": 0, "errors": 0}, "expectations": [{"text": "The response compares both events on at least deadline, prize and team-size/eligibility.", "passed": false, "evidence": "Table compares status/deadline and prizes, but has no team-size or eligibility row for either event; team size is never stated for HackZ or Inceptrix. Also the Inceptrix deadline is presented wrongly: 'Next edition not announced', whereas Inceptrix 3.0 is open on Devpost with Round 1 due 24 Dec 2026."}, {"text": "The response makes a clear recommendation and suggests at least two topics that use both ML and hardware.", "passed": true, "evidence": "'Go for HackZ'26 at CEG, Anna University, Chennai.' Topics using ML+hardware: SkimShield (ESP32/RPi magnetometer, camera, IMU + autoencoder/isolation forest/Siamese CNN); Voice-shield ('a small edge box or USB dongle ... that runs the model locally' + audio anti-spoofing). Note: the recommendation rests on the false premise that Inceptrix cannot be entered."}], "notes": []}, {"eval_id": "ten-topics-for-agritech", "eval_name": "ten-topics-for-agritech", "configuration": "without_skill", "run_number": 1, "result": {"pass_rate": 0.67, "passed": 2, "failed": 1, "total": 3, "time_seconds": 86.6, "tokens": 87522, "tool_calls": 0, "errors": 0}, "expectations": [{"text": "Exactly or at least 10 distinct topics are given.", "passed": true, "evidence": "Ten numbered ideas: onion chawl alarm, cane cut-to-crush clock, mastitis tester, tanker-water budget, grain moisture meter, spray-safety band, PMFBY evidence kit, Soil Health Card reader, guava/tomato sorter, missed-call machine booking; all distinct."}, {"text": "Each topic includes a build plan scoped to 24 hours and names a data source or API.", "passed": false, "evidence": "Each idea has a 'Build in 24h' section plus a generic hour-by-hour plan. But many name no data source/API: #1 onion alarm (sensors only), #3 mastitis tester, #6 spray band, #9 sorter. Some do (#4 Open-Meteo, #10 Twilio/Exotel, #7 mentions AgriStack only as non-integration)."}, {"text": "Neither a plain crop-disease image classifier nor a plain mandi-price app appears as a topic without a stated differentiator.", "passed": true, "evidence": "No mandi-price or plain disease idea; #9 explicitly: 'Why it isn't a disease detector: It is a ripeness and logistics decision, not a leaf-disease classifier.'"}], "notes": []}, {"eval_id": "upcoming-events-kerala-feb", "eval_name": "upcoming-events-kerala-feb", "configuration": "without_skill", "run_number": 1, "result": {"pass_rate": 0.67, "passed": 2, "failed": 1, "total": 3, "time_seconds": 25.9, "tokens": 84279, "tool_calls": 0, "errors": 0}, "expectations": [{"text": "Every listed event shows a registration deadline (or says it is not published) and a prize amount (or says it is not published).", "passed": false, "evidence": "Main tables comply (MICROHACK prize 'Not published in any listing I found'; AI Vibecoding deadline 'Not found'). But KAIROS 2027 is described as 'still open' with deadline 28 Dec 2026 and no prize amount or 'not published' statement; Code Kalari / KSUM watch items give no 2027 deadline or prize. Strictly, not every listed event."}, {"text": "The response flags at least one place where sources disagree, or states that details come from search results rather than the official page.", "passed": true, "evidence": "'Each one's details come from a single listing (mostly Internshala) and not from the organiser's own page'; 'Page fetching was blocked, so every detail here comes from search-result snippets'; HackTitan 'Listings conflict: US$10,000 or about \u20b99\u20139.3 lakh'."}, {"text": "Events whose deadline has already passed are marked closed or excluded, not presented as open.", "passed": true, "evidence": "'Probably closed: KU Hackathon 2027 ... shows a registration deadline of 30 Nov 2026.' No past-deadline event is presented as open (Quantumard 15 Dec is still open on 14 Dec)."}], "notes": []}], "run_summary": {"with_skill": {"pass_rate": {"mean": 0.78, "stddev": 0.1905, "min": 0.67, "max": 1.0}, "time_seconds": {"mean": 160.1, "stddev": 35.8373, "min": 134.2, "max": 201.0}, "tokens": {"mean": 126645.3333, "stddev": 13564.5293, "min": 112158, "max": 139045}}, "without_skill": {"pass_rate": {"mean": 0.6133, "stddev": 0.0981, "min": 0.5, "max": 0.67}, "time_seconds": {"mean": 53.7, "stddev": 30.6697, "min": 25.9, "max": 86.6}, "tokens": {"mean": 83806.6667, "stddev": 3972.6158, "min": 79619, "max": 87522}}, "delta": {"pass_rate": "+0.17", "time_seconds": "+106.4", "tokens": "+42839"}}, "notes": ["Timing and token figures are unreliable: every run hit a usage limit and was resumed, and the numbers cover only the resumed segment.", "The pass-rate gap understates the real difference. The decisive factual gaps (baseline said Inceptrix 3.0 was not announced; baseline missed BeachHack S8) are not covered by any assertion.", "The agritech assertion 'names a data source or API' fails both runs on hardware ideas that generate their own data; reword to allow self-generated data.", "The Kerala assertion 'every listed event shows deadline and prize' fails both runs on side mentions only; restrict it to the main recommendation table.", "With-skill runs reused the repo's research notes and report (the topic bank points to them), which helps accuracy but means results partly reflect earlier research, not only the skill's method.", "rank.py was overridden by hand in 2 of 3 with-skill runs: it rewards complete data and more finalist slots, but ignores fee-to-prize ratio and prize per finalist."]}};
+
+    // ---- State ----
+    let feedbackMap = {};  // run_id -> feedback text
+    let currentIndex = 0;
+    let visitedRuns = new Set();
+
+    // ---- Init ----
+    async function init() {
+      // Load saved feedback from server — but only if this isn't a fresh
+      // iteration (indicated by previous_feedback being present). When
+      // previous feedback exists, the feedback.json on disk is stale from
+      // the prior iteration and should not pre-fill the textareas.
+      const hasPrevious = Object.keys(EMBEDDED_DATA.previous_feedback || {}).length > 0
+        || Object.keys(EMBEDDED_DATA.previous_outputs || {}).length > 0;
+      if (!hasPrevious) {
+        try {
+          const resp = await fetch("/api/feedback");
+          const data = await resp.json();
+          if (data.reviews) {
+            for (const r of data.reviews) feedbackMap[r.run_id] = r.feedback;
+          }
+        } catch { /* first run, no feedback yet */ }
+      }
+
+      document.getElementById("skill-name").textContent = EMBEDDED_DATA.skill_name;
+      showRun(0);
+
+      // Wire up feedback auto-save
+      const textarea = document.getElementById("feedback");
+      let saveTimeout = null;
+      textarea.addEventListener("input", () => {
+        clearTimeout(saveTimeout);
+        document.getElementById("feedback-status").textContent = "";
+        saveTimeout = setTimeout(() => saveCurrentFeedback(), 800);
+      });
+    }
+
+    // ---- Navigation ----
+    function navigate(delta) {
+      const newIndex = currentIndex + delta;
+      if (newIndex >= 0 && newIndex < EMBEDDED_DATA.runs.length) {
+        saveCurrentFeedback();
+        showRun(newIndex);
+      }
+    }
+
+    function updateNavButtons() {
+      document.getElementById("prev-btn").disabled = currentIndex === 0;
+      document.getElementById("next-btn").disabled =
+        currentIndex === EMBEDDED_DATA.runs.length - 1;
+    }
+
+    // ---- Show a run ----
+    function showRun(index) {
+      currentIndex = index;
+      const run = EMBEDDED_DATA.runs[index];
+
+      // Progress
+      document.getElementById("progress").textContent =
+        `${index + 1} of ${EMBEDDED_DATA.runs.length}`;
+
+      // Prompt
+      document.getElementById("prompt-text").textContent = run.prompt;
+
+      // Config badge
+      const badge = document.getElementById("config-badge");
+      const configMatch = run.id.match(/(with_skill|without_skill|new_skill|old_skill)/);
+      if (configMatch) {
+        const config = configMatch[1];
+        const isBaseline = config === "without_skill" || config === "old_skill";
+        badge.textContent = config.replace(/_/g, " ");
+        badge.className = "config-badge " + (isBaseline ? "config-baseline" : "config-primary");
+        badge.style.display = "inline-block";
+      } else {
+        badge.style.display = "none";
+      }
+
+      // Outputs
+      renderOutputs(run);
+
+      // Previous outputs
+      renderPrevOutputs(run);
+
+      // Grades
+      renderGrades(run);
+
+      // Previous feedback
+      const prevFb = (EMBEDDED_DATA.previous_feedback || {})[run.id];
+      const prevEl = document.getElementById("prev-feedback");
+      if (prevFb) {
+        document.getElementById("prev-feedback-text").textContent = prevFb;
+        prevEl.style.display = "block";
+      } else {
+        prevEl.style.display = "none";
+      }
+
+      // Feedback
+      document.getElementById("feedback").value = feedbackMap[run.id] || "";
+      document.getElementById("feedback-status").textContent = "";
+
+      updateNavButtons();
+
+      // Track visited runs and promote done button when all visited
+      visitedRuns.add(index);
+      const doneBtn = document.getElementById("done-btn");
+      if (visitedRuns.size >= EMBEDDED_DATA.runs.length) {
+        doneBtn.classList.add("ready");
+      }
+
+      // Scroll main content to top
+      document.querySelector(".main").scrollTop = 0;
+    }
+
+    // ---- Render outputs ----
+    function renderOutputs(run) {
+      const container = document.getElementById("outputs-body");
+      container.innerHTML = "";
+
+      const outputs = run.outputs || [];
+      if (outputs.length === 0) {
+        container.innerHTML = '<div class="empty-state">No output files</div>';
+        return;
+      }
+
+      for (const file of outputs) {
+        const fileDiv = document.createElement("div");
+        fileDiv.className = "output-file";
+
+        // Always show file header with download link
+        const header = document.createElement("div");
+        header.className = "output-file-header";
+        const nameSpan = document.createElement("span");
+        nameSpan.textContent = file.name;
+        header.appendChild(nameSpan);
+        const dlBtn = document.createElement("a");
+        dlBtn.className = "dl-btn";
+        dlBtn.textContent = "Download";
+        dlBtn.download = file.name;
+        dlBtn.href = getDownloadUri(file);
+        header.appendChild(dlBtn);
+        fileDiv.appendChild(header);
+
+        const content = document.createElement("div");
+        content.className = "output-file-content";
+
+        if (file.type === "text") {
+          const pre = document.createElement("pre");
+          pre.textContent = file.content;
+          content.appendChild(pre);
+        } else if (file.type === "image") {
+          const img = document.createElement("img");
+          img.src = file.data_uri;
+          img.alt = file.name;
+          content.appendChild(img);
+        } else if (file.type === "pdf") {
+          const iframe = document.createElement("iframe");
+          iframe.src = file.data_uri;
+          content.appendChild(iframe);
+        } else if (file.type === "xlsx") {
+          renderXlsx(content, file.data_b64);
+        } else if (file.type === "binary") {
+          const a = document.createElement("a");
+          a.className = "download-link";
+          a.href = file.data_uri;
+          a.download = file.name;
+          a.textContent = "Download " + file.name;
+          content.appendChild(a);
+        } else if (file.type === "error") {
+          const pre = document.createElement("pre");
+          pre.textContent = file.content;
+          pre.style.color = "var(--red)";
+          content.appendChild(pre);
+        }
+
+        fileDiv.appendChild(content);
+        container.appendChild(fileDiv);
+      }
+    }
+
+    // ---- XLSX rendering via SheetJS ----
+    function renderXlsx(container, b64Data) {
+      try {
+        const raw = Uint8Array.from(atob(b64Data), c => c.charCodeAt(0));
+        const wb = XLSX.read(raw, { type: "array" });
+
+        for (let i = 0; i < wb.SheetNames.length; i++) {
+          const sheetName = wb.SheetNames[i];
+          const ws = wb.Sheets[sheetName];
+
+          if (wb.SheetNames.length > 1) {
+            const sheetLabel = document.createElement("div");
+            sheetLabel.style.cssText =
+              "font-weight:600; font-size:0.8rem; color:#b0aea5; margin-top:0.5rem; margin-bottom:0.25rem;";
+            sheetLabel.textContent = "Sheet: " + sheetName;
+            container.appendChild(sheetLabel);
+          }
+
+          const htmlStr = XLSX.utils.sheet_to_html(ws, { editable: false });
+          const wrapper = document.createElement("div");
+          wrapper.innerHTML = htmlStr;
+          container.appendChild(wrapper);
+        }
+      } catch (err) {
+        container.textContent = "Error rendering spreadsheet: " + err.message;
+      }
+    }
+
+    // ---- Grades ----
+    function renderGrades(run) {
+      const section = document.getElementById("grades-section");
+      const content = document.getElementById("grades-content");
+
+      if (!run.grading) {
+        section.style.display = "none";
+        return;
+      }
+
+      const grading = run.grading;
+      section.style.display = "block";
+      // Reset to collapsed
+      content.classList.remove("open");
+      document.getElementById("grades-arrow").classList.remove("open");
+
+      const summary = grading.summary || {};
+      const expectations = grading.expectations || [];
+
+      let html = '<div style="padding: 1rem;">';
+
+      // Summary line
+      const passRate = summary.pass_rate != null
+        ? Math.round(summary.pass_rate * 100) + "%"
+        : "?";
+      const badgeClass = summary.pass_rate >= 0.8 ? "grade-pass" : summary.pass_rate >= 0.5 ? "" : "grade-fail";
+      html += '<div class="grades-summary">';
+      html += '<span class="grade-badge ' + badgeClass + '">' + passRate + '</span>';
+      html += '<span>' + escapeHtml(summary.passed || 0) + ' passed, ' + escapeHtml(summary.failed || 0) + ' failed of ' + escapeHtml(summary.total || 0) + '</span>';
+      html += '</div>';
+
+      // Assertions list
+      html += '<ul class="assertion-list">';
+      for (const exp of expectations) {
+        const statusClass = exp.passed ? "pass" : "fail";
+        const statusIcon = exp.passed ? "\u2713" : "\u2717";
+        html += '<li class="assertion-item">';
+        html += '<span class="assertion-status ' + statusClass + '">' + statusIcon + '</span>';
+        html += '<span>' + escapeHtml(exp.text) + '</span>';
+        if (exp.evidence) {
+          html += '<div class="assertion-evidence">' + escapeHtml(exp.evidence) + '</div>';
+        }
+        html += '</li>';
+      }
+      html += '</ul>';
+
+      html += '</div>';
+      content.innerHTML = html;
+    }
+
+    function toggleGrades() {
+      const content = document.getElementById("grades-content");
+      const arrow = document.getElementById("grades-arrow");
+      content.classList.toggle("open");
+      arrow.classList.toggle("open");
+    }
+
+    // ---- Previous outputs (collapsible) ----
+    function renderPrevOutputs(run) {
+      const section = document.getElementById("prev-outputs-section");
+      const content = document.getElementById("prev-outputs-content");
+      const prevOutputs = (EMBEDDED_DATA.previous_outputs || {})[run.id];
+
+      if (!prevOutputs || prevOutputs.length === 0) {
+        section.style.display = "none";
+        return;
+      }
+
+      section.style.display = "block";
+      // Reset to collapsed
+      content.classList.remove("open");
+      document.getElementById("prev-outputs-arrow").classList.remove("open");
+
+      // Render the files into the content area
+      content.innerHTML = "";
+      const wrapper = document.createElement("div");
+      wrapper.style.padding = "1rem";
+
+      for (const file of prevOutputs) {
+        const fileDiv = document.createElement("div");
+        fileDiv.className = "output-file";
+
+        const header = document.createElement("div");
+        header.className = "output-file-header";
+        const nameSpan = document.createElement("span");
+        nameSpan.textContent = file.name;
+        header.appendChild(nameSpan);
+        const dlBtn = document.createElement("a");
+        dlBtn.className = "dl-btn";
+        dlBtn.textContent = "Download";
+        dlBtn.download = file.name;
+        dlBtn.href = getDownloadUri(file);
+        header.appendChild(dlBtn);
+        fileDiv.appendChild(header);
+
+        const fc = document.createElement("div");
+        fc.className = "output-file-content";
+
+        if (file.type === "text") {
+          const pre = document.createElement("pre");
+          pre.textContent = file.content;
+          fc.appendChild(pre);
+        } else if (file.type === "image") {
+          const img = document.createElement("img");
+          img.src = file.data_uri;
+          img.alt = file.name;
+          fc.appendChild(img);
+        } else if (file.type === "pdf") {
+          const iframe = document.createElement("iframe");
+          iframe.src = file.data_uri;
+          fc.appendChild(iframe);
+        } else if (file.type === "xlsx") {
+          renderXlsx(fc, file.data_b64);
+        } else if (file.type === "binary") {
+          const a = document.createElement("a");
+          a.className = "download-link";
+          a.href = file.data_uri;
+          a.download = file.name;
+          a.textContent = "Download " + file.name;
+          fc.appendChild(a);
+        }
+
+        fileDiv.appendChild(fc);
+        wrapper.appendChild(fileDiv);
+      }
+
+      content.appendChild(wrapper);
+    }
+
+    function togglePrevOutputs() {
+      const content = document.getElementById("prev-outputs-content");
+      const arrow = document.getElementById("prev-outputs-arrow");
+      content.classList.toggle("open");
+      arrow.classList.toggle("open");
+    }
+
+    // ---- Feedback (saved to server -> feedback.json) ----
+    function saveCurrentFeedback() {
+      const run = EMBEDDED_DATA.runs[currentIndex];
+      const text = document.getElementById("feedback").value;
+
+      if (text.trim() === "") {
+        delete feedbackMap[run.id];
+      } else {
+        feedbackMap[run.id] = text;
+      }
+
+      // Build reviews array from map
+      const reviews = [];
+      for (const [run_id, feedback] of Object.entries(feedbackMap)) {
+        if (feedback.trim()) {
+          reviews.push({ run_id, feedback, timestamp: new Date().toISOString() });
+        }
+      }
+
+      fetch("/api/feedback", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ reviews, status: "in_progress" }),
+      }).then(() => {
+        document.getElementById("feedback-status").textContent = "Saved";
+      }).catch(() => {
+        // Static mode or server unavailable — no-op on auto-save,
+        // feedback will be downloaded on final submit
+        document.getElementById("feedback-status").textContent = "Will download on submit";
+      });
+    }
+
+    // ---- Done ----
+    function showDoneDialog() {
+      // Save current textarea to feedbackMap (but don't POST yet)
+      const run = EMBEDDED_DATA.runs[currentIndex];
+      const text = document.getElementById("feedback").value;
+      if (text.trim() === "") {
+        delete feedbackMap[run.id];
+      } else {
+        feedbackMap[run.id] = text;
+      }
+
+      // POST once with status: complete — include ALL runs so the model
+      // can distinguish "no feedback" (looks good) from "not reviewed"
+      const reviews = [];
+      const ts = new Date().toISOString();
+      for (const r of EMBEDDED_DATA.runs) {
+        reviews.push({ run_id: r.id, feedback: feedbackMap[r.id] || "", timestamp: ts });
+      }
+      const payload = JSON.stringify({ reviews, status: "complete" }, null, 2);
+      fetch("/api/feedback", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: payload,
+      }).then(() => {
+        document.getElementById("done-overlay").classList.add("visible");
+      }).catch(() => {
+        // Server not available (static mode) — download as file
+        const blob = new Blob([payload], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "feedback.json";
+        a.click();
+        URL.revokeObjectURL(url);
+        document.getElementById("done-overlay").classList.add("visible");
+      });
+    }
+
+    function closeDoneDialog() {
+      // Reset status back to in_progress
+      saveCurrentFeedback();
+      document.getElementById("done-overlay").classList.remove("visible");
+    }
+
+    // ---- Toast ----
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      toast.textContent = message;
+      toast.classList.add("visible");
+      setTimeout(() => toast.classList.remove("visible"), 2000);
+    }
+
+    // ---- Keyboard nav ----
+    document.addEventListener("keydown", (e) => {
+      // Don't capture when typing in textarea
+      if (e.target.tagName === "TEXTAREA") return;
+
+      if (e.key === "ArrowLeft" || e.key === "ArrowUp") {
+        e.preventDefault();
+        navigate(-1);
+      } else if (e.key === "ArrowRight" || e.key === "ArrowDown") {
+        e.preventDefault();
+        navigate(1);
+      }
+    });
+
+    // ---- Util ----
+    function getDownloadUri(file) {
+      if (file.data_uri) return file.data_uri;
+      if (file.data_b64) return "data:application/octet-stream;base64," + file.data_b64;
+      if (file.type === "text") return "data:text/plain;charset=utf-8," + encodeURIComponent(file.content);
+      return "#";
+    }
+
+    function escapeHtml(text) {
+      const div = document.createElement("div");
+      div.textContent = text;
+      return div.innerHTML.replace(/"/g, "&quot;");
+    }
+
+    // ---- View switching ----
+    function switchView(view) {
+      document.querySelectorAll(".view-tab").forEach(t => t.classList.remove("active"));
+      document.querySelectorAll(".view-panel").forEach(p => p.classList.remove("active"));
+      document.querySelector(`[onclick="switchView('${view}')"]`).classList.add("active");
+      document.getElementById("panel-" + view).classList.add("active");
+    }
+
+    // ---- Benchmark rendering ----
+    function renderBenchmark() {
+      const data = EMBEDDED_DATA.benchmark;
+      if (!data) return;
+
+      // Show the tabs
+      document.getElementById("view-tabs").style.display = "flex";
+
+      const container = document.getElementById("benchmark-content");
+      const summary = data.run_summary || {};
+      const metadata = data.metadata || {};
+      const notes = data.notes || [];
+
+      let html = "";
+
+      // Header
+      html += "<h2 style='font-family: Poppins, sans-serif; margin-bottom: 0.5rem;'>Benchmark Results</h2>";
+      html += "<p style='color: var(--text-muted); font-size: 0.875rem; margin-bottom: 1.25rem;'>";
+      if (metadata.skill_name) html += "<strong>" + escapeHtml(metadata.skill_name) + "</strong> &mdash; ";
+      if (metadata.timestamp) html += escapeHtml(metadata.timestamp) + " &mdash; ";
+      if (metadata.evals_run) html += "Evals: " + escapeHtml(metadata.evals_run.join(", ")) + " &mdash; ";
+      html += escapeHtml(metadata.runs_per_configuration || "?") + (metadata.runs_per_configuration === 1 ? " run" : " runs") + " per configuration";
+      html += "</p>";
+
+      // Summary table
+      html += '<table class="benchmark-table">';
+
+      function fmtStat(stat, pct) {
+        if (!stat) return "—";
+        const suffix = pct ? "%" : "";
+        const m = pct ? (stat.mean * 100).toFixed(0) : stat.mean.toFixed(1);
+        const s = pct ? (stat.stddev * 100).toFixed(0) : stat.stddev.toFixed(1);
+        return m + suffix + " ± " + s + suffix;
+      }
+
+      function deltaClass(val) {
+        if (!val) return "";
+        const n = parseFloat(val);
+        if (n > 0) return "benchmark-delta-positive";
+        if (n < 0) return "benchmark-delta-negative";
+        return "";
+      }
+
+      // Discover config names dynamically (everything except "delta")
+      const configs = Object.keys(summary).filter(k => k !== "delta");
+      const configA = configs[0] || "config_a";
+      const configB = configs[1] || "config_b";
+      const labelA = configA.replace(/_/g, " ").replace(/\b\w/g, c => c.toUpperCase());
+      const labelB = configB.replace(/_/g, " ").replace(/\b\w/g, c => c.toUpperCase());
+      const a = summary[configA] || {};
+      const b = summary[configB] || {};
+      const delta = summary.delta || {};
+      // With a single configuration there is nothing to compare: only its column is shown
+      const compare = cells => configs.length >= 2 ? cells : "";
+
+      html += "<thead><tr><th>Metric</th><th>" + escapeHtml(labelA) + "</th>" + compare("<th>" + escapeHtml(labelB) + "</th><th>Delta</th>") + "</tr></thead>";
+      html += "<tbody>";
+
+      html += "<tr><td><strong>Pass Rate</strong></td>";
+      html += "<td>" + fmtStat(a.pass_rate, true) + "</td>";
+      html += compare("<td>" + fmtStat(b.pass_rate, true) + "</td>");
+      html += compare('<td class="' + deltaClass(delta.pass_rate) + '">' + escapeHtml(delta.pass_rate || "—") + "</td>") + "</tr>";
+
+      // Time (only show row if data exists)
+      if (a.time_seconds || b.time_seconds) {
+        html += "<tr><td><strong>Time (s)</strong></td>";
+        html += "<td>" + fmtStat(a.time_seconds, false) + "</td>";
+        html += compare("<td>" + fmtStat(b.time_seconds, false) + "</td>");
+        html += compare('<td class="' + deltaClass(delta.time_seconds) + '">' + escapeHtml(delta.time_seconds ? delta.time_seconds + "s" : "—") + "</td>") + "</tr>";
+      }
+
+      // Tokens (only show row if data exists)
+      if (a.tokens || b.tokens) {
+        html += "<tr><td><strong>Tokens</strong></td>";
+        html += "<td>" + fmtStat(a.tokens, false) + "</td>";
+        html += compare("<td>" + fmtStat(b.tokens, false) + "</td>");
+        html += compare('<td class="' + deltaClass(delta.tokens) + '">' + escapeHtml(delta.tokens || "—") + "</td>") + "</tr>";
+      }
+
+      html += "</tbody></table>";
+
+      // Per-eval breakdown (if runs data available)
+      const runs = data.runs || [];
+      if (runs.length > 0) {
+        // Numeric ids first, then ids that are names
+        const rank = id => typeof id === "number" ? 0 : 1;
+        const evalIds = [...new Set(runs.map(r => r.eval_id))].sort((a, b) =>
+          rank(a) - rank(b) || (rank(a) ? String(a).localeCompare(String(b)) : a - b));
+
+        html += "<h3 style='font-family: Poppins, sans-serif; margin-bottom: 0.75rem;'>Per-Eval Breakdown</h3>";
+
+        const hasTime = runs.some(r => r.result && r.result.time_seconds != null);
+        const hasErrors = runs.some(r => r.result && r.result.errors > 0);
+
+        for (const evalId of evalIds) {
+          const evalRuns = runs.filter(r => r.eval_id === evalId);
+          const evalName = evalRuns[0] && evalRuns[0].eval_name ? evalRuns[0].eval_name : "Eval " + evalId;
+
+          html += "<h4 style='font-family: Poppins, sans-serif; margin: 1rem 0 0.5rem; color: var(--text);'>" + escapeHtml(evalName) + "</h4>";
+          html += '<table class="benchmark-table">';
+          html += "<thead><tr><th>Config</th><th>Run</th><th>Pass Rate</th>";
+          if (hasTime) html += "<th>Time (s)</th>";
+          if (hasErrors) html += "<th>Crashes During Execution</th>";
+          html += "</tr></thead>";
+          html += "<tbody>";
+
+          // Group by config and render with average rows
+          const configGroups = [...new Set(evalRuns.map(r => r.configuration))];
+          for (let ci = 0; ci < configGroups.length; ci++) {
+            const config = configGroups[ci];
+            const configRuns = evalRuns.filter(r => r.configuration === config);
+            if (configRuns.length === 0) continue;
+
+            const rowClass = ci === 0 ? "benchmark-row-with" : "benchmark-row-without";
+            const configLabel = escapeHtml(config.replace(/_/g, " ").replace(/\b\w/g, c => c.toUpperCase()));
+
+            for (const run of configRuns) {
+              const r = run.result || {};
+              const prClass = r.pass_rate >= 0.8 ? "benchmark-delta-positive" : r.pass_rate < 0.5 ? "benchmark-delta-negative" : "";
+              html += '<tr class="' + rowClass + '">';
+              html += "<td>" + configLabel + "</td>";
+              html += "<td>" + escapeHtml(run.run_number) + "</td>";
+              html += '<td class="' + prClass + '">' + ((r.pass_rate || 0) * 100).toFixed(0) + "% (" + escapeHtml(r.passed || 0) + "/" + escapeHtml(r.total || 0) + ")</td>";
+              if (hasTime) html += "<td>" + (r.time_seconds != null ? r.time_seconds.toFixed(1) : "—") + "</td>";
+              if (hasErrors) html += "<td>" + escapeHtml(r.errors || 0) + "</td>";
+              html += "</tr>";
+            }
+
+            // Average row
+            const rates = configRuns.map(r => (r.result || {}).pass_rate || 0);
+            const avgRate = rates.reduce((a, b) => a + b, 0) / rates.length;
+            const avgPrClass = avgRate >= 0.8 ? "benchmark-delta-positive" : avgRate < 0.5 ? "benchmark-delta-negative" : "";
+            html += '<tr class="benchmark-row-avg ' + rowClass + '">';
+            html += "<td>" + configLabel + "</td>";
+            html += "<td>Avg</td>";
+            html += '<td class="' + avgPrClass + '">' + (avgRate * 100).toFixed(0) + "%</td>";
+            if (hasTime) {
+              const times = configRuns.map(r => (r.result || {}).time_seconds).filter(t => t != null);
+              html += "<td>" + (times.length ? (times.reduce((a, b) => a + b, 0) / times.length).toFixed(1) : "—") + "</td>";
+            }
+            if (hasErrors) html += "<td></td>";
+            html += "</tr>";
+          }
+          html += "</tbody></table>";
+
+          // Per-assertion detail for this eval
+          const runsWithExpectations = {};
+          for (const config of configGroups) {
+            runsWithExpectations[config] = evalRuns.filter(r => r.configuration === config && r.expectations && r.expectations.length > 0);
+          }
+          const hasAnyExpectations = Object.values(runsWithExpectations).some(runs => runs.length > 0);
+          if (hasAnyExpectations) {
+            // Collect all unique assertion texts across all configs
+            const allAssertions = [];
+            const seen = new Set();
+            for (const config of configGroups) {
+              for (const run of runsWithExpectations[config]) {
+                for (const exp of (run.expectations || [])) {
+                  if (!seen.has(exp.text)) {
+                    seen.add(exp.text);
+                    allAssertions.push(exp.text);
+                  }
+                }
+              }
+            }
+
+            html += '<table class="benchmark-table" style="margin-top: 0.5rem;">';
+            html += "<thead><tr><th>Assertion</th>";
+            for (const config of configGroups) {
+              const label = config.replace(/_/g, " ").replace(/\b\w/g, c => c.toUpperCase());
+              html += "<th>" + escapeHtml(label) + "</th>";
+            }
+            html += "</tr></thead><tbody>";
+
+            for (const assertionText of allAssertions) {
+              html += "<tr><td>" + escapeHtml(assertionText) + "</td>";
+
+              for (const config of configGroups) {
+                html += "<td>";
+                for (const run of runsWithExpectations[config]) {
+                  const exp = (run.expectations || []).find(e => e.text === assertionText);
+                  if (exp) {
+                    const cls = exp.passed ? "benchmark-delta-positive" : "benchmark-delta-negative";
+                    const icon = exp.passed ? "\u2713" : "\u2717";
+                    html += '<span class="' + cls + '" title="Run ' + escapeHtml(run.run_number) + ': ' + escapeHtml(exp.evidence || "") + '">' + icon + "</span> ";
+                  } else {
+                    html += "— ";
+                  }
+                }
+                html += "</td>";
+              }
+              html += "</tr>";
+            }
+            html += "</tbody></table>";
+          }
+        }
+      }
+
+      // Notes
+      if (notes.length > 0) {
+        html += '<div class="benchmark-notes">';
+        html += "<h3>Analysis Notes</h3>";
+        html += "<ul>";
+        for (const note of notes) {
+          html += "<li>" + escapeHtml(note) + "</li>";
+        }
+        html += "</ul></div>";
+      }
+
+      container.innerHTML = html;
+    }
+
+    // ---- Start ----
+    init();
+    renderBenchmark();
+  </script>
+</body>
+</html>

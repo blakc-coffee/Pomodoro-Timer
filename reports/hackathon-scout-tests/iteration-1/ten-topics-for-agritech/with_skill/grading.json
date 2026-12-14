@@ -1,0 +1,60 @@
+{
+  "expectations": [
+    {
+      "text": "Exactly or at least 10 distinct topics are given.",
+      "passed": true,
+      "evidence": "Ten numbered ideas: Kata-Sentinel, Raat-Pahara, Bijli-Aayi, Kanda-Kosh, Claim-Ready, Beej-Sach, Ganna-Queue, Spray-Safe, Mitti-Strip, Doodh-Sach; all distinct."
+    },
+    {
+      "text": "Each topic includes a build plan scoped to 24 hours and names a data source or API.",
+      "passed": false,
+      "evidence": "Every idea has a '24h MVP' split across 4 roles. But several name no data source or API: #1 'Data/APIs: none needed.'; #4 'Data/APIs: none.'; #6 'Data/APIs: none. Mock dealer-licence data.'; #10 has no data line (samples spiked at venue). Others do name sources (#2 iNaturalist/Open Images, #8 CIB&RC list + Open-Meteo, #3 Twilio)."
+    },
+    {
+      "text": "Neither a plain crop-disease image classifier nor a plain mandi-price app appears as a topic without a stated differentiator.",
+      "passed": true,
+      "evidence": "'no leaf-photo disease classifier, no mandi price lister, and no chatbot.' None of the 10 topics is a crop-disease classifier or mandi-price app."
+    }
+  ],
+  "summary": {
+    "passed": 2,
+    "failed": 1,
+    "total": 3,
+    "pass_rate": 0.67
+  },
+  "claims": [
+    {
+      "claim": "Last edition had a 'Best Hardware Implementation' award",
+      "type": "factual",
+      "verified": false,
+      "evidence": "Cited to Digital Terminal; not verifiable here."
+    },
+    {
+      "claim": "Scores computed with the skill's rank.py",
+      "type": "process",
+      "verified": false,
+      "evidence": "No transcript to verify."
+    }
+  ],
+  "eval_feedback": {
+    "suggestions": [
+      {
+        "assertion": "Each topic includes a build plan scoped to 24 hours and names a data source or API.",
+        "reason": "Both runs fail only on the 'names a data source or API' clause, because hardware ideas generate their own sensor data (with-skill even writes 'Data/APIs: none needed'). Either reword to 'names a data source/API or states the data is self-generated', or keep it strict deliberately; currently it is non-discriminating."
+      },
+      {
+        "reason": "No assertion checks that each topic cites evidence of the problem (with-skill does this for all 10 with sources; baseline admits two are from memory/general knowledge). That is a meaningful quality difference worth capturing."
+      }
+    ],
+    "overall": "Assertions 1 and 3 are passed trivially by both runs; assertion 2 fails both on the same technicality. The eval does not currently separate the runs."
+  },
+  "timing": {
+    "executor_duration_seconds": 201.0,
+    "total_duration_seconds": 201.0,
+    "total_tokens": 128733,
+    "note": "resumed segment only"
+  },
+  "execution_metrics": {
+    "output_chars": 26696
+  }
+}

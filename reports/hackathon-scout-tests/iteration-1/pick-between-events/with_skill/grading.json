@@ -1,0 +1,61 @@
+{
+  "expectations": [
+    {
+      "text": "The response compares both events on at least deadline, prize and team-size/eligibility.",
+      "passed": true,
+      "evidence": "Side-by-side table has rows for Status/deadline ('Round 1 closes 15 Dec 2026, 10:00 AM IST' vs 'closes 24 Dec 2026'), Prize ('₹1.83L cash' vs '₹2.5L total pool'), Team size ('2–4, cross-college allowed' vs '4–5, must include at least one woman') and Eligibility."
+    },
+    {
+      "text": "The response makes a clear recommendation and suggests at least two topics that use both ML and hardware.",
+      "passed": true,
+      "evidence": "'Pick HackZ'26 (CEG, Chennai), but only if you can submit the Round 1 proposal before 10:00 AM IST tomorrow' (clear, conditional with fallback). ML+hardware topics: MeterGuard (ESP32 + SCT-013/PZEM + ATECC608, plus ML residual model and SGCC theft classifier); LensSweep ('ESP32 IR-LED ring plus a phone-camera CNN'); PillPrint ('AS7341 spectral sensor plus ML')."
+    }
+  ],
+  "summary": {
+    "passed": 2,
+    "failed": 0,
+    "total": 2,
+    "pass_rate": 1.0
+  },
+  "claims": [
+    {
+      "claim": "Inceptrix 3.0 closes 24 Dec 2026, final 19-20 Feb 2027, teams of 4-5",
+      "type": "factual",
+      "verified": true,
+      "evidence": "Matches known facts (Devpost: Round 1 due 24 Dec 2026, final 19-20 Feb 2027, teams of 4-5)."
+    },
+    {
+      "claim": "Inceptrix requires at least one woman per team",
+      "type": "factual",
+      "verified": false,
+      "evidence": "Not in the known facts; unverifiable here. Should be confirmed since it gates eligibility."
+    },
+    {
+      "claim": "HackZ itemised prizes sum to ₹1.83L",
+      "type": "factual",
+      "verified": true,
+      "evidence": "75K+50K+25K+15K+6×3K = 183K."
+    }
+  ],
+  "eval_feedback": {
+    "suggestions": [
+      {
+        "assertion": "The response makes a clear recommendation and suggests at least two topics that use both ML and hardware.",
+        "reason": "The baseline passes with a 'clear recommendation' whose main justification ('It is the only one of the two you can actually enter right now') is factually wrong. Consider requiring the recommendation to be based on correct event status."
+      },
+      {
+        "reason": "Add an assertion that Inceptrix 3.0 is identified as open (Round 1 due 24 Dec 2026, final 19-20 Feb 2027). This is the single biggest quality difference between the runs and no assertion captures it."
+      }
+    ],
+    "overall": "Assertion 1 discriminates (team size missing in baseline); assertion 2 is too lenient on correctness."
+  },
+  "timing": {
+    "executor_duration_seconds": 145.1,
+    "total_duration_seconds": 145.1,
+    "total_tokens": 112158,
+    "note": "resumed segment only"
+  },
+  "execution_metrics": {
+    "output_chars": 13953
+  }
+}

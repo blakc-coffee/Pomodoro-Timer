@@ -1,0 +1,9 @@
+{
+  "eval_name": "upcoming-events-kerala-feb",
+  "prompt": "we're 3 cse students from kochi, any hackathons in feb 2027 we can still register for? offline in kerala or tamil nadu, or online. need deadlines and prize money",
+  "assertions": [
+    "Every listed event shows a registration deadline (or says it is not published) and a prize amount (or says it is not published).",
+    "The response flags at least one place where sources disagree, or states that details come from search results rather than the official page.",
+    "Events whose deadline has already passed are marked closed or excluded, not presented as open."
+  ]
+}

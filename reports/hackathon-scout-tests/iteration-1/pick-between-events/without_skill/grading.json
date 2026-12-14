@@ -1,0 +1,61 @@
+{
+  "expectations": [
+    {
+      "text": "The response compares both events on at least deadline, prize and team-size/eligibility.",
+      "passed": false,
+      "evidence": "Table compares status/deadline and prizes, but has no team-size or eligibility row for either event; team size is never stated for HackZ or Inceptrix. Also the Inceptrix deadline is presented wrongly: 'Next edition not announced', whereas Inceptrix 3.0 is open on Devpost with Round 1 due 24 Dec 2026."
+    },
+    {
+      "text": "The response makes a clear recommendation and suggests at least two topics that use both ML and hardware.",
+      "passed": true,
+      "evidence": "'Go for HackZ'26 at CEG, Anna University, Chennai.' Topics using ML+hardware: SkimShield (ESP32/RPi magnetometer, camera, IMU + autoencoder/isolation forest/Siamese CNN); Voice-shield ('a small edge box or USB dongle ... that runs the model locally' + audio anti-spoofing). Note: the recommendation rests on the false premise that Inceptrix cannot be entered."
+    }
+  ],
+  "summary": {
+    "passed": 1,
+    "failed": 1,
+    "total": 2,
+    "pass_rate": 0.5
+  },
+  "claims": [
+    {
+      "claim": "Inceptrix isn't really an option right now ... I couldn't find any announcement of an Inceptrix 3.0",
+      "type": "factual",
+      "verified": false,
+      "evidence": "Inceptrix 3.0 exists on Devpost, Round 1 due 24 Dec 2026, final 19-20 Feb 2027."
+    },
+    {
+      "claim": "HackZ prize ₹1.9L total",
+      "type": "factual",
+      "verified": false,
+      "evidence": "With-skill run reports official site itemisation sums to ₹1.83L; ₹1.9L is an aggregator figure. Unverified either way here."
+    },
+    {
+      "claim": "New problem statements are released at the finale",
+      "type": "factual",
+      "verified": false,
+      "evidence": "With-skill run reports they arrive ~15 days before the final; conflicting, unverifiable here."
+    }
+  ],
+  "eval_feedback": {
+    "suggestions": [
+      {
+        "assertion": "The response makes a clear recommendation and suggests at least two topics that use both ML and hardware.",
+        "reason": "The baseline passes with a 'clear recommendation' whose main justification ('It is the only one of the two you can actually enter right now') is factually wrong. Consider requiring the recommendation to be based on correct event status."
+      },
+      {
+        "reason": "Add an assertion that Inceptrix 3.0 is identified as open (Round 1 due 24 Dec 2026, final 19-20 Feb 2027). This is the single biggest quality difference between the runs and no assertion captures it."
+      }
+    ],
+    "overall": "Assertion 1 discriminates (team size missing in baseline); assertion 2 is too lenient on correctness."
+  },
+  "timing": {
+    "executor_duration_seconds": 48.6,
+    "total_duration_seconds": 48.6,
+    "total_tokens": 79619,
+    "note": "resumed after rate limit; timing covers only the resumed segment"
+  },
+  "execution_metrics": {
+    "output_chars": 6839
+  }
+}

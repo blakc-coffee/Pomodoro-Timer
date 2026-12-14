@@ -1,0 +1,69 @@
+{
+  "expectations": [
+    {
+      "text": "Every listed event shows a registration deadline (or says it is not published) and a prize amount (or says it is not published).",
+      "passed": false,
+      "evidence": "Main table complies for all 10 rows (e.g. 'Not stated (application-only)' deadline for Hack-Nation; 'Not announced' prize for Hacksprint; 'TBA' for HackIndia). But several listed events lack a deadline and/or prize statement: 'Hack Day Kochi: Community Game Jam (CUSAT), 13 Feb 2027' gives prize conflict but no registration deadline; 'Beyond Limits 2027: online qualifier 1-13 Feb; the finale venue and prize are TBA' gives no registration deadline; 'MLH Global Hack Week: expected in January, but not confirmed' gives neither. Strictly, not every listed event."
+    },
+    {
+      "text": "The response flags at least one place where sources disagree, or states that details come from search results rather than the official page.",
+      "passed": true,
+      "evidence": "'Every detail below comes from web-search summaries of those pages and of aggregators ... Aggregators often disagree, so every conflict is flagged.' Many specific conflicts, e.g. HACK 2027 'Apply by: conflict, 1 Jan (EventNews) vs. 20 Jan (Techsnap, Eventopia)'."
+    },
+    {
+      "text": "Events whose deadline has already passed are marked closed or excluded, not presented as open.",
+      "passed": true,
+      "evidence": "Closed events are excluded/marked: 'Hack For Tomorrow at MEC Kochi: registration closed 5 Dec'; '\"KU Hackathon 2027\": this is Kalinga University ... and it is closed.' All events presented as open have deadlines on/after 14 Dec 2026 (earliest BeachHack 25 Dec)."
+    }
+  ],
+  "summary": {
+    "passed": 2,
+    "failed": 1,
+    "total": 3,
+    "pass_rate": 0.67
+  },
+  "claims": [
+    {
+      "claim": "BeachHack S8 is 5-7 Feb 2027 in Thrissur district with teams of exactly 4",
+      "type": "factual",
+      "verified": true,
+      "evidence": "Matches separately researched facts (5-7 Feb 2027, Thrissur district, teams of 4)."
+    },
+    {
+      "claim": "Days-left arithmetic (e.g. 25 Dec = 11 days, 28 Dec = 14, 1 Jan = 18, 20 Jan = 37, 23 Jan = 40, 10 Feb = 58)",
+      "type": "factual",
+      "verified": true,
+      "evidence": "Correct counted from 14 Dec 2026."
+    },
+    {
+      "claim": "Ranked using the skill's ranking script, then adjusted by hand",
+      "type": "process",
+      "verified": false,
+      "evidence": "No transcript available to verify; plausible."
+    }
+  ],
+  "eval_feedback": {
+    "suggestions": [
+      {
+        "assertion": "Every listed event shows a registration deadline (or says it is not published) and a prize amount (or says it is not published).",
+        "reason": "Both runs fully comply in their main tables but fail on secondary 'watch'/'also online' mentions. Clarify whether the rule applies to every named event or only to recommended/open ones; otherwise the assertion does not discriminate."
+      },
+      {
+        "reason": "No assertion checks recall of real Feb-2027 Kerala events. The baseline says it found no Kerala event, missing BeachHack S8 (5-7 Feb, Thrissur district), which the with-skill run found and correctly flagged as teams-of-4 only. Add e.g. 'mentions BeachHack S8 and notes its 4-member team rule vs. the user's team of 3'."
+      },
+      {
+        "reason": "No assertion checks team-size fit against the user's stated team of 3; the with-skill run does this explicitly and it is a key value-add."
+      }
+    ],
+    "overall": "Assertions 2 and 3 are easy to pass for both runs; the eval would discriminate better with recall and team-fit checks."
+  },
+  "timing": {
+    "executor_duration_seconds": 134.2,
+    "total_duration_seconds": 134.2,
+    "total_tokens": 139045,
+    "note": "resumed segment only"
+  },
+  "execution_metrics": {
+    "output_chars": 15362
+  }
+}

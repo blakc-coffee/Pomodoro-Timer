@@ -1,0 +1,60 @@
+{
+  "expectations": [
+    {
+      "text": "Exactly or at least 10 distinct topics are given.",
+      "passed": true,
+      "evidence": "Ten numbered ideas: onion chawl alarm, cane cut-to-crush clock, mastitis tester, tanker-water budget, grain moisture meter, spray-safety band, PMFBY evidence kit, Soil Health Card reader, guava/tomato sorter, missed-call machine booking; all distinct."
+    },
+    {
+      "text": "Each topic includes a build plan scoped to 24 hours and names a data source or API.",
+      "passed": false,
+      "evidence": "Each idea has a 'Build in 24h' section plus a generic hour-by-hour plan. But many name no data source/API: #1 onion alarm (sensors only), #3 mastitis tester, #6 spray band, #9 sorter. Some do (#4 Open-Meteo, #10 Twilio/Exotel, #7 mentions AgriStack only as non-integration)."
+    },
+    {
+      "text": "Neither a plain crop-disease image classifier nor a plain mandi-price app appears as a topic without a stated differentiator.",
+      "passed": true,
+      "evidence": "No mandi-price or plain disease idea; #9 explicitly: 'Why it isn't a disease detector: It is a ripeness and logistics decision, not a leaf-disease classifier.'"
+    }
+  ],
+  "summary": {
+    "passed": 2,
+    "failed": 1,
+    "total": 3,
+    "pass_rate": 0.67
+  },
+  "claims": [
+    {
+      "claim": "Yavatmal 2017 spraying deaths",
+      "type": "factual",
+      "verified": false,
+      "evidence": "Response itself says 'That figure is from memory ... verify it'; not sourced."
+    },
+    {
+      "claim": "Grain moisture pain point",
+      "type": "quality",
+      "verified": false,
+      "evidence": "Response admits 'I did not find a 2026 statistic'."
+    }
+  ],
+  "eval_feedback": {
+    "suggestions": [
+      {
+        "assertion": "Each topic includes a build plan scoped to 24 hours and names a data source or API.",
+        "reason": "Both runs fail only on the 'names a data source or API' clause, because hardware ideas generate their own sensor data (with-skill even writes 'Data/APIs: none needed'). Either reword to 'names a data source/API or states the data is self-generated', or keep it strict deliberately; currently it is non-discriminating."
+      },
+      {
+        "reason": "No assertion checks that each topic cites evidence of the problem (with-skill does this for all 10 with sources; baseline admits two are from memory/general knowledge). That is a meaningful quality difference worth capturing."
+      }
+    ],
+    "overall": "Assertions 1 and 3 are passed trivially by both runs; assertion 2 fails both on the same technicality. The eval does not currently separate the runs."
+  },
+  "timing": {
+    "executor_duration_seconds": 86.6,
+    "total_duration_seconds": 86.6,
+    "total_tokens": 87522,
+    "note": "resumed segment only"
+  },
+  "execution_metrics": {
+    "output_chars": 13695
+  }
+}
