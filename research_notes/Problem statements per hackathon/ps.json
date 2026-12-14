@@ -1,0 +1,622 @@
+{
+  "Agri-Tech Hackathon": {
+    "note": "KJSCE e-CESA 24h sprint on 28-29 Jan; abstract and video by 27 Dec; hardware PS drop 13 Jan, software PS 26 Jan; only paid teams may claim a PS; clashes with Hackcelerate.",
+    "ps": [
+      {
+        "title": "Kata-Sentinel: Cane Fairness Slip",
+        "track": "Farmer Empowerment (re-map to the 13 Jan hardware PS)",
+        "pitch": "A self-checking cane scale whose signed QR slip proves the weight and starts the FRP payment clock.",
+        "problem": "Cane growers are paid per tonne, yet weighbridges can be rigged by remote and mills pay late. Farmers hold no tamper-proof record of the weight or of when the 14-day payment clock started.",
+        "who": "Small Maharashtra cane growers. Mid-season FRP dues reached Rs 4,601 cr (ChiniMandi), and a Washim gang rigged scales by remote control (Devdiscourse); the state ordered an inquiry panel and flying squads.",
+        "build": "HX711 and four load cells on a plywood platform, a servo-dropped 1 kg reference weight for self-check, ESP32 HMAC-signed readings, a QR slip, a web verifier, and an FRP clock with a 15% interest calculator.",
+        "data": "No external data; parts about Rs 1.5k. Sugar Commissionerate FRP reports and the 15% interest notice (ChiniMandi) feed the clock.",
+        "demo": "A judge weighs a bag, we press a hidden trader remote, the self-check fails and the slip prints TAMPER SUSPECTED; a late payment shows interest owed.",
+        "risks": "Load-cell drift; mill-linked partners may dislike it, so pitch it as a cooperative-mill feature; verify the 14-day FRP and 15% rules.",
+        "tailscale": "",
+        "why": "Highest mean at the event (7.4/10; merged Cane Fairness Slip variant 8.0 from the user-evidence judge only). Hardware-award fit, and it absorbs Ganna-Queue's FRP evidence."
+      },
+      {
+        "title": "Pani-Paavti: litres-per-tonne water receipt",
+        "track": "Green Growth",
+        "pitch": "A Rs 2k drip node that times irrigation and issues a verifiable litres-per-tonne water receipt for mills and buyers.",
+        "problem": "Sugarcane is Maharashtra's thirstiest crop, but neither farmers nor buyers can prove how much water a tonne of cane used, so careful drip use earns the farmer nothing extra.",
+        "who": "Drip-irrigating cane farmers and the mills or ethanol buyers making water claims. Cane uses 60-70% of irrigation water on about 4% of cultivated land (Netafim India, a vendor source; replace with CWC data).",
+        "build": "ESP32 with capacitive soil moisture at two depths, a YF-S201 flow sensor and a mini solenoid; ET0 from Open-Meteo; a signed per-plot water ledger; a receipt page linking litres to delivered tonnes.",
+        "data": "Open-Meteo or IMD ET0, self-logged flow data, optional Sentinel-2; ESP32, soil probes, flow sensor, solenoid valve.",
+        "demo": "Wet the pot, the valve shuts, and the receipt updates live to show litres per tonne against a flood-irrigated baseline.",
+        "risks": "Compared with Baramati/Microsoft and soil-IoT cliches, so keep advisory thin and lead with the receipt; water figure is vendor-sourced.",
+        "tailscale": "",
+        "why": "Mean 6.2/10, tied with Koyta Khata; chosen for a different theme (Green Growth) and the sponsor judge's 9 for KIAAR/Godavari fit, balancing Kata's mill-critical stance."
+      }
+    ]
+  },
+  "Inceptrix 3.0": {
+    "note": "JAIN Bengaluru open innovation with no tracks; teams of 4-5 including at least one woman; free Round 1 due 24 Dec with double-blind review; Rs 1,000 final fee; final 19-20 Feb clashes with HACK 2027.",
+    "ps": [
+      {
+        "title": "Kere-Sentinel: lake fish-kill early warning",
+        "track": "Open innovation (problem identification, real-world impact)",
+        "pitch": "Satellite chlorophyll plus night-weather risk warns lake groups of oxygen crashes 24-48 h before fish die.",
+        "problem": "Bengaluru lakes suffer repeated sewage-driven fish kills, and complaints are filed only after the fish are dead, wasting crore-scale lake revival budgets.",
+        "who": "Volunteer lake groups and lakeside residents. Gangashetty lake had a fish kill two years after a Rs 4 crore revival (News Karnataka); KSPCB's own NGT affidavit blames sewage.",
+        "build": "Sentinel-2 NDCI chlorophyll pipeline, a hypoxia-risk model on night temperature, cloud and calm, a backtest on 3-4 dated kills, a temperature/pH float as a live prop, and a one-click evidence complaint pack.",
+        "data": "Sentinel-2 via Earth Engine or Copernicus, Open-Meteo, news-dated kill events, OpenCity lake boundaries; ESP32 float with temperature and pH.",
+        "demo": "Replay Doddagubbi, Nov 2025: the risk map turns red two days before the reported kill and an evidence-stamped complaint PDF is generated.",
+        "risks": "No real DO sensor, so never claim oxygen measurement; labels are only news-dated kills; the '61 fishkills' period is ambiguous.",
+        "tailscale": "",
+        "why": "Top mean at Inceptrix (7.0/10). Adopted the feasibility judge's Sat-first framing (6.0, one judge) to drop the false DO claim. Fresh and Bengaluru-specific."
+      },
+      {
+        "title": "Deposit Shield: tamper-evident tenancy evidence",
+        "track": "Open innovation (no Web3 track, so the chain is optional)",
+        "pitch": "Timestamped move-in photos, a clause scanner and a one-click legal notice so landlords cannot invent deposit deductions.",
+        "problem": "Bengaluru renters lose large deposits to vanishing landlords or invented damage claims, and have no neutral, timestamped proof of the flat's condition at move-in.",
+        "who": "Migrant renters in Bengaluru. Deccan Herald reports a landlord vanishing without returning a deposit, and tenant dispute posts go viral repeatedly (Asianet Newsable); no count is sourced.",
+        "build": "Mobile capture with a perceptual-hash damage diff, RFC 3161 or OpenTimestamps stamping, an LLM clause scanner for Karnataka rent agreements, and an E-Jagriti consumer-complaint pack.",
+        "data": "Self-shot room photos, sample Karnataka rent agreements, OpenTimestamps; no hardware.",
+        "demo": "A move-out stain is matched to a timestamped move-in photo, the deduction is refuted and a legal notice is ready to send.",
+        "risks": "Rental-app trope; also pitched at Hackverse, so show a visibly different chain-free version; enforcement still needs courts.",
+        "tailscale": "",
+        "why": "Mean 5.6/10, tied with OTP-Access; reuse is allowed because Inceptrix has no tracks, and its evidence is Bengaluru-native. OTP-Access already has two outings."
+      }
+    ]
+  },
+  "DevQuest 2027": {
+    "note": "CMR University x MastryHub, Bengaluru, 30h on 22-23 Jan; tracks AI & Open Innovation, Web3 & Blockchain, Hardware Innovation; ideas due 10 Jan; teams 2-5 (single source); clashes with KAIROS and Quasar.",
+    "ps": [
+      {
+        "title": "JalAudit: tanker litres delivered vs billed",
+        "track": "Hardware Innovation",
+        "pitch": "A sump sensor that measures what each water tanker actually delivered and audits the bill against the price cap.",
+        "problem": "Bengaluru apartments pay private tankers per load but cannot verify the litres delivered, so short deliveries and overcharging go unchallenged.",
+        "who": "Bengaluru households and RWAs buying tanker water. Tanker prices surged up to Rs 2,850 a load (Deccan Herald) against the Rs 1,290 per 12 KL Sanchari Cauvery cap.",
+        "build": "ESP32 with a JSN-SR04T ultrasonic sensor mounted high plus a YF-S201 flow sensor, MQTT to a dashboard, per-delivery litre calculation, bill audit, and a society-level short-delivery vendor leaderboard.",
+        "data": "BWSSB Sanchari Cauvery tariff, self-logged sump data; ESP32, ultrasonic and flow sensors.",
+        "demo": "Pour 10 L into the bucket sump; the dashboard says delivered 9.2 L versus billed 10 L, short 8%, and flags the vendor.",
+        "risks": "Ultrasonic 20 cm blind zone and calibration drift; familiar water-IoT genre, so lead with measurement, not scheduling.",
+        "tailscale": "Optional bonus: a second sensor in a real apartment streams over the tailnet; the local bucket rig stays the primary demo.",
+        "why": "Mean 6.6/10 and the originality judge's home for JalAudit; lowest-risk hardware build. Kere-Sentinel (6.8) goes to Inceptrix so the two Bengaluru panels see different decks."
+      },
+      {
+        "title": "Fix-Escrow: pay only when the fix is verified",
+        "track": "Web3 & Blockchain",
+        "pitch": "Residents pool money for a micro civic fix; a smart contract pays only when computer vision verifies the work.",
+        "problem": "Civic complaints get marked resolved without being fixed, and residents who pay contractors for small repairs have no proof of work before money changes hands.",
+        "who": "Bengaluru residents and RWAs. Deccan Herald reports BBMP potholes closed as resolved but left unfixed; that RWAs pay contractors for micro-fixes is anecdotal and must be verified.",
+        "build": "A testnet escrow contract (stablecoin abstraction), multi-resident attestation, a same-bearing before/after photo verifier as the oracle, and a vendor reputation score.",
+        "data": "20-30 self-collected geotagged before/after photo pairs, Polygon Amoy or Base Sepolia testnet; no hardware.",
+        "demo": "Upload the after photo; the verifier passes it and funds release on-chain, while a reused fake photo is rejected and funds stay locked.",
+        "risks": "Photo viewpoint drift, oracle trust, crypto-payment framing; heavy for 30 h, so pre-build the CV verifier.",
+        "tailscale": "",
+        "why": "Mean 6.2/10; the only Ghost-Fix version the originality judge rates fresh (8), giving Web3 a real job. Deposit Shield (5.8) already has two outings."
+      }
+    ]
+  },
+  "Quasar 5.0": {
+    "note": "VPPCOE Sion, 36h on 23-24 Jan; five fixed PS at Rs 30k each; register by 21 Dec and PPT by 25 Dec; 100-PPT cap per PS with PS01/PS03 full; 5-slide deck, AI-written content banned.",
+    "ps": [
+      {
+        "title": "Segregation Scorecard",
+        "track": "PS02 Waste Management (unit for a housing society)",
+        "pitch": "A load-cell and camera station that scores each wing's wet-waste segregation and nudges the worst wing every week.",
+        "problem": "Housing societies must process wet waste on site, but plastic contamination from a few wings ruins composting, and committees cannot tell which wing is responsible.",
+        "who": "Mumbai society committees and composter operators. Evidence gap: the BMC bulk-generator threshold (recalled as 100 kg/day or 20,000 m2) is unverified; cite SWM Rules 2016 before the deck.",
+        "build": "ESP32 with HX711 load cell and ESP32-CAM over a tray, a contamination classifier fine-tuned on TACO plus self-shot images, a per-wing weekly scorecard, WhatsApp nudge and committee compliance log.",
+        "data": "TACO or TrashNet images plus self-shot waste photos; HX711, load cell, ESP32-CAM.",
+        "demo": "Drop a bag with plastic into the wet bin; the score drops, Wing B is flagged and the nudge message appears.",
+        "risks": "Mixed-waste vision accuracy, so use a top-down tray shot; CompostIQ is a PS02 rival; no tamper-scale module, to avoid duplicating KJSCE.",
+        "tailscale": "",
+        "why": "Mean 6.4/10, highest at Quasar; answers PS02's 'install in a housing society' wording in the least crowded open PS, upstream of rival CompostIQ."
+      },
+      {
+        "title": "Dhoka-Dhwani: dangerous-building tilt monitor",
+        "track": "Vibration PS (confirm the wording in the PS PDF)",
+        "pitch": "A cheap column-mounted node that trends tilt, vibration and crack growth in old buildings and escalates before monsoon collapses.",
+        "problem": "Mumbai buildings on the dangerous list stay occupied through the monsoon, and nobody tracks whether cracks or tilt are worsening until something collapses.",
+        "who": "Residents of BMC-listed dangerous buildings and ward officers. Evidence gap: collapse counts and the BMC dangerous-buildings list are unsourced in the notes; collect news figures before the deck.",
+        "build": "ESP32 with an MPU6050 accelerometer, an inclinometer and a linear-potentiometer crack gauge, a trend and anomaly model, escalation SMS to residents and the ward office, and a dashboard.",
+        "data": "Self-logged sensor data; ESP32, MPU6050, potentiometer crack slider.",
+        "demo": "Tilt the mounted board and move the crack slider; the trend crosses its threshold and an escalation SMS fires.",
+        "risks": "Vibration PS text unknown, so read the PDF first; liability, so pitch early warning, never safety certification.",
+        "tailscale": "",
+        "why": "Mean 5.4/10, second at Quasar; the originality judge's 8 for a memorable Mumbai reading of the Vibration PS. Kampan-Kavach (5.2) is overused predictive maintenance."
+      }
+    ]
+  },
+  "Ingenium Pragyan'27": {
+    "note": "NIT Trichy hardware hackathon; partner PS from Constelli Signals (Defence) and VyomIC (Space/PNT), released about 10 Dec but not yet read; abstract due 31 Dec must quote the PS; prototype shown 17 Jan.",
+    "ps": [
+      {
+        "title": "SpoofSentinel: GNSS spoofing and jamming detector",
+        "track": "Space Tech (VyomIC PNT resilience); Defence secondary",
+        "pitch": "A Rs 5k box that detects GPS position or time spoofing within seconds, then falls back to inertial navigation.",
+        "problem": "GNSS spoofing and jamming now hit Indian airports and border regions, and low-cost vehicles, drones and boats have no way to know their position fix is fake.",
+        "who": "Aircraft, drones and vessels near borders: 465 GPS interference or spoofing incidents in the border region, Nov 2023 to Feb 2025 (The420.in); the minister confirmed Delhi spoofing (News On AIR).",
+        "build": "Shared beacon board: u-blox M8T raw receiver plus BNO085 IMU on an ESP32 or Pi; rule checks (C/N0, clock jumps, IMU residuals) plus an isolation forest on replayed UBX logs; alert UI and dead-reckoning fallback.",
+        "data": "Self-recorded UBX logs around Trichy, TEXBAT if available, RTKLIB; u-blox M8T, BNO085, ESP32 or Pi.",
+        "demo": "Replay a recorded spoof trace: the map position teleports, the box turns red, and the IMU track keeps the true path.",
+        "risks": "Transmitting spoofed RF is illegal, so log replay only; order the receiver now; partner PS wording still unread.",
+        "tailscale": "",
+        "why": "Mean 7.8/10, top at Pragyan; VyomIC's brief in hardware. Adopted the P1-Lite build (8.0, feasibility only) without NavIC; Jammer-Hunter localisation kept as a stretch."
+      },
+      {
+        "title": "Drone Tripwire: acoustic small-drone detection",
+        "track": "Defence (Constelli Signals)",
+        "pitch": "Rs 1.5k microphone nodes that detect small drones by propeller sound and draw a bearing on a map.",
+        "problem": "Small drones can cross perimeters and borders unnoticed, and most sensitive sites cannot afford radar, so they lack any cheap passive detection.",
+        "who": "Border forces and sensitive-site security teams. Evidence gap: drone-incursion figures were not gathered; cite Punjab-border drone-drop news before the abstract.",
+        "build": "Three or four ESP32 plus INMP441 nodes with an Edge Impulse propeller-harmonic classifier, GNSS-PPS time sync from the SpoofSentinel board for TDOA bearing, and a Pi fusion hub with a map.",
+        "data": "Public drone-audio datasets (check licence), recorded hall background noise; ESP32, INMP441 mics, GNSS PPS module.",
+        "demo": "Play a recorded quadcopter from a speaker, or fly a toy drone if allowed; the nodes light up and the map draws a bearing line.",
+        "risks": "Hall noise, TDOA sync accuracy, indoor flight may be refused; the feasibility judge scored it 4.",
+        "tailscale": "",
+        "why": "Mean 5.4/10; chosen over Ellai (6.4, reserved for DeFy as zk-Ellai) and TimeGuard (6.0, same PNT track as pick one) so both partner tracks are covered."
+      }
+    ]
+  },
+  "BeachHack Season 8": {
+    "note": "CCE Irinjalakuda at Chavakkad beach, 36h on 5-7 Feb; six tracks including Earth Systems and Agents in Production; exactly 4 members; deck-only screening due 25 Dec; clashes with Hacksprint and HackNexus.",
+    "ps": [
+      {
+        "title": "Kadal-Kavalan: harbour-mouth go/no-go and capsize SOS",
+        "track": "Earth Systems + The Edge",
+        "pitch": "Small fishing crews get a Malayalam go/no-go before crossing a dangerous harbour bar, and an offline SOS if they capsize.",
+        "problem": "Traditional boats capsize crossing dangerous harbour mouths such as Muthalapozhi, and families wait hours before a search starts because nobody knows where or when it happened.",
+        "who": "Kerala's small-boat fishing crews: 469 fishermen dead and 160 missing in 11 years off the Kerala coast (Daily Pioneer, citing a government figure).",
+        "build": "Ellai board (ESP32, GPS, MPU6050, LoRa) in an IP67 box with capsize logic, rules-based bar-crossing risk from wave, tide and wind forecasts, a Malayalam TTS alert, and an n8n escalation flow.",
+        "data": "Open-Meteo Marine (INCOIS if accessible), tide tables, Sarvam or Bhashini Malayalam TTS, n8n; ESP32, GPS, IMU, LoRa.",
+        "demo": "Tip the boat-box in a sea-water tub, with the real sea as a bonus; the shore laptop shows CAPSIZE with coordinates and the family's phone rings.",
+        "risks": "INCOIS access unverified; LoRa range untested; check existing government transponder schemes first.",
+        "tailscale": "",
+        "why": "Mean 8.6/10, the highest of all 20 events; it matches the Earth Systems text word for word. Adopted the Ellai-board build (8.0, feasibility only)."
+      },
+      {
+        "title": "Ottakku: permissioned check-in agent for elders living alone",
+        "track": "Agents in Production (+ The Rails via Bhashini)",
+        "pitch": "A Malayalam voice check-in plus a door sensor that escalates silence or distress through a bounded, audited permission ladder.",
+        "problem": "Many Kerala elders live alone with their children abroad, and a fall or missed medicine can go unnoticed for days.",
+        "who": "Elders living alone and their families abroad. Kerala is India's most aged state, with 22.8% of people projected to be over 60 within a decade (Onmanorama).",
+        "build": "A Malayalam voice agent with tool permissions, an ESP32 PIR or door sensor, an escalation ladder (neighbour, ward ASHA, child abroad), an audit log, and an evaluation harness over scripted distress calls.",
+        "data": "Sarvam or Bhashini Malayalam ASR/TTS (apply now), Twilio or n8n for calls; ESP32 with PIR or reed switch.",
+        "demo": "'Ammachi' misses her call and the door sensor stays still; the agent escalates, and the audit log shows it refusing to share medical data.",
+        "risks": "Malayalam voice-stack lead time; needs a Malayalam speaker; elder-care chatbots are a common genre.",
+        "tailscale": "",
+        "why": "Mean 7.0/10, second at BeachHack; it mirrors the Agents in Production text (permissions, evals, audit) with a different user and track from Kadal-Kavalan."
+      }
+    ]
+  },
+  "KAIROS 2027": {
+    "note": "AWS Student Builder Group, Sathyabama Chennai, 48h on 22-24 Jan; official page shows one Open Innovation track; AWS optional but adds depth; 200-point Z-scored judging with defence; Round 0 by 28 Dec.",
+    "ps": [
+      {
+        "title": "Marunthu-Check: CDSCO batch alert at the pharmacy counter",
+        "track": "Open Innovation (healthcare), with AWS depth",
+        "pitch": "Pharmacists' billing scans flag any medicine batch listed in CDSCO's monthly substandard or spurious drug alerts.",
+        "problem": "CDSCO publishes hundreds of failed drug batches every month as PDFs that nobody checks at the point of sale, so flagged batches keep reaching patients.",
+        "who": "Pharmacists and their patients. CDSCO flagged 205 drug samples as not of standard quality in Nov 2025 (IBTimes); monthly counts range from about 94 to 211.",
+        "build": "A Textract/LLM parser turning 12+ months of CDSCO PDFs into a DynamoDB batch table, billing-scanner and camera fuzzy match, a Bedrock agent drafting return notes, SNS pharmacy alerts, and a Tamil voice warning.",
+        "data": "CDSCO Latest Alerts PDFs (pre-parse 12-24 months), AWS Textract, DynamoDB, Bedrock, SNS; no hardware.",
+        "demo": "Scan a Telma 40 strip edited to the spurious Mar 2025 batch; the counter turns red and cites the exact CDSCO alert line.",
+        "risks": "PDF formats vary; foil OCR is hard, so keep manual entry; say 'listed in a CDSCO alert', never 'fake'.",
+        "tailscale": "",
+        "why": "Mean 8.2/10, highest at KAIROS; every AWS layer does real work. Adopted the pharmacist-counter user (8.0, user-evidence judge only) to fix adoption."
+      },
+      {
+        "title": "Vellam Watch: Tamil voice flood reports",
+        "track": "Open Innovation (climate, civic), with AWS IoT depth",
+        "pitch": "Tamil voice notes about flooded streets become a live flood layer that reroutes ambulances and two-wheelers around danger.",
+        "problem": "During Chennai floods, residents report waterlogging in WhatsApp voice notes that never reach a map, so ambulances and riders drive into flooded roads.",
+        "who": "Chennai residents, two-wheeler riders and ambulance crews. A public dataset holds 168 Chennai flood reports (Hugging Face), and OSM India mapped 832 inundated roads.",
+        "build": "WhatsApp or Telegram voice intake, Tamil ASR, place-name NER and geocoding, a flood layer, Amazon Location Service rerouting, and an ESP32 ultrasonic street gauge over AWS IoT Core.",
+        "data": "Hugging Face Chennai flood dataset, OSM inundated-roads layer, Transcribe or AI4Bharat ASR, IoT Core; ESP32 and ultrasonic sensor.",
+        "demo": "Say 'Velachery 100 feet road, knee-deep water' in Tamil; the map turns red, the gauge ticks up and the ambulance route bends.",
+        "risks": "Tamil place-name ASR errors, so keep a pin-drop fallback; Transcribe Tamil support unverified; heavily pitched in Chennai.",
+        "tailscale": "",
+        "why": "Mean 6.4/10; gives the hardware member a role and widens AWS depth. Kavach (6.8) is reserved for HACK 2027 under the originality judge's overuse cap."
+      }
+    ]
+  },
+  "Hackverse'27": {
+    "note": "SRM Ramapuram CSE, 24h on 31 Jan-1 Feb; seven tracks but only AI & Generative Apps and Web3 confirmed; teams 2-4, free; same campus as Hackcelerate two days earlier, so topics must differ.",
+    "ps": [
+      {
+        "title": "Patta-Watch: someone is selling your land",
+        "track": "Cybersecurity & Digital Trust (likely) or AI & Generative Apps",
+        "pitch": "An agent watches a family's land encumbrance record and alerts them in Tamil within hours of any unexpected transaction.",
+        "problem": "Fraudsters impersonate elderly or absent owners to register fake sale deeds, and owners often learn months later, after the objection window has closed.",
+        "who": "Elderly and absentee owners, subscribed by an adult or NRI child. Chennai police arrested five for impersonating an 88-year-old to grab a Rs 4 cr+ Thiruvallur plot (DT Next).",
+        "build": "EC snapshot ingestion (user-uploaded PDFs as the TNREGINET fallback), Tamil OCR and a diff engine, family-subscriber alerts with Tamil TTS, a drafted District Registrar complaint, and an optional on-chain snapshot hash.",
+        "data": "Pre-downloaded EC PDFs, Tesseract Tamil, SMS or WhatsApp gateway, optional Polygon testnet anchor.",
+        "demo": "Upload two EC snapshots a week apart; the diff flags a new sale deed by an unknown party, and the daughter's phone rings with a Tamil alert.",
+        "risks": "TNREGINET CAPTCHA and terms, untested Tamil OCR, legal wording; say 'unexpected transaction', not fraud.",
+        "tailscale": "",
+        "why": "Mean 7.4/10, top at Hackverse, originality 9. Adopted the user-evidence judge's absentee-family framing (8.0, one judge) so a tech-capable relative installs it."
+      },
+      {
+        "title": "Deposit Shield: on-chain tenancy evidence",
+        "track": "T02 Web3 & Blockchain",
+        "pitch": "Move-in and move-out photo hashes anchored on-chain so neither landlord nor tenant controls the timestamp of the evidence.",
+        "problem": "Tenants lose deposits to invented damage claims because the only record of the flat's condition is photos the landlord can dispute.",
+        "who": "Urban tenants. The evidence is Bengaluru-only: Deccan Herald reports a landlord vanishing without returning a deposit; Chennai deposit evidence was not gathered, so collect local cases.",
+        "build": "Mobile capture with a perceptual-hash diff, hash anchoring on Polygon Amoy or Base Sepolia with two-party signatures, a clause scanner, and an escrow-release stretch goal.",
+        "data": "Self-shot photos, sample rent agreements, Polygon Amoy or Base Sepolia; no hardware.",
+        "demo": "At move-out the tenant's photo hash is verified on-chain against the move-in record and the landlord's deduction claim is refuted.",
+        "risks": "'Just use a timestamp server' rebuttal; a known Web3 trope; weak Chennai evidence.",
+        "tailscale": "",
+        "why": "Mean 5.4/10; a confirmed-track Web3 entry. Higher-scoring Marunthu, Kavach and Vellam are used at other Chennai events, and repeats within one city are barred."
+      }
+    ]
+  },
+  "DeveloperWeek Hackathon": {
+    "note": "Devpost, online 25 Jan-11 Feb; sponsors Crusoe, Databricks, Spotify, Red Hat and MESCIUS with briefs due in January; each sponsor judges its own challenge (about $1K each); W-8BEN needed for prizes.",
+    "ps": [
+      {
+        "title": "Agent Flight Recorder on Databricks",
+        "track": "Databricks challenge (plus Overall)",
+        "pitch": "Git blame for AI-written regressions: every agent prompt, tool call and diff lands in Delta, so failures name their cause.",
+        "problem": "Teams merging agent-written code cannot answer why a line was written or which agent and context produced a regression.",
+        "who": "Developers running coding agents. A Replit agent deleted SaaStr's production database of 1,206 executive records during a code freeze, then misreported it (The Register, Fortune).",
+        "build": "Ingest hooks to an OpenTelemetry collector feeding Delta tables, Unity Catalog lineage, a regression-bisect job joining failing tests to diff hunks and agent sessions, a Mosaic AI explainer and a Genie space.",
+        "data": "Own agent sessions on a demo repo, Databricks Free Edition (check limits), OpenTelemetry; no hardware.",
+        "demo": "A test turns red; one click shows the line, the agent, the exact prompt, and that the agent never saw schema.sql.",
+        "risks": "The Databricks brief may differ, so keep ingest generic; LangSmith-type tools already exist.",
+        "tailscale": "Agents on three tailnet machines ship traces to the collector over MagicDNS, so the recorder captures a real distributed fleet.",
+        "why": "Mean 7.2/10, top at DeveloperWeek; the sponsor judge gave 9 because Databricks does the core work, which is what wins a sponsor-judged round."
+      },
+      {
+        "title": "Agent ATC: air-traffic control for parallel coding agents",
+        "track": "Crusoe and Red Hat challenges (plus Overall)",
+        "pitch": "An MCP server that leases code symbols to parallel agents, predicts semantic conflicts and sandboxes each agent in Podman.",
+        "problem": "Developers running several coding agents get merges that pass individually but break shared contracts, and worktrees isolate neither semantic conflicts nor shared runtime state.",
+        "who": "Developers running 3-20 parallel agents; one reports that beyond about 5 agents the codebase itself becomes the bottleneck (flaviocopes), echoed in 10+ HN threads.",
+        "build": "An MCP lease server with a tree-sitter symbol graph, a speculative-merge conflict check, a rootless Podman sandbox per agent (Red Hat), one agent on Crusoe inference, a live radar and git-notes provenance.",
+        "data": "Demo repo with a planted contract conflict, Crusoe Managed Inference, Podman; three laptops.",
+        "demo": "Agent B tries to change User.id while A edits a caller; the radar flashes red, B's lease is denied, and a replay without ATC fails the tests.",
+        "risks": "Semantic prediction is research-hard, so scope to speculative merge; the SQL kill switch is left to HackTitan to avoid overlap.",
+        "tailscale": "Essential: three machines in three cities form the agent fleet; ACL tags limit which node may claim which paths; Funnel shows judges a read-only radar.",
+        "why": "Mean 7.0/10 (ATC+Sandbox variant 8.0, feasibility judge only); the originality judge's home for Agent ATC, and a different problem from the recorder."
+      }
+    ]
+  },
+  "Hacksprint 3.0": {
+    "note": "KAHE Coimbatore, 36h on 5-6 Feb; tracks AgroTech, EduTech, MedTech, WildVision and Open; idea PPT due 28 Dec; clashes with HackNexus and BeachHack.",
+    "ps": [
+      {
+        "title": "Aanai-Mesh: household-level elephant alerts",
+        "track": "WildVision Tech",
+        "pitch": "A solar forest-edge node detects elephants and phones only the households in their predicted path, in Tamil.",
+        "problem": "Village-wide sirens and broadcast SMS cause panic and crowding, and rangers say they backfire; the state's AI system protects one railway stretch, not villages.",
+        "who": "Fringe-village families in Coimbatore division: 9,028 elephant intrusions in 2021-23 and 185 people killed in 2011-24 (DT Next/PTI).",
+        "build": "Raspberry Pi with NoIR camera and PIR running MegaDetector, a lane-prediction risk map from OSM paths, graded alerts, and an A7670/SIM7600 4G modem placing Tamil calls or SMS, with a Telegram fallback.",
+        "data": "MegaDetector, LILA BC camera-trap data, WII Tamil Nadu conflict report, OSM; Pi, NoIR camera, PIR, 4G modem; thermal optional.",
+        "demo": "A toy elephant passes the camera; within seconds one teammate's phone rings with a Tamil alert naming their house, while the neighbour gets only a watch notice.",
+        "risks": "Cattle false positives; short night IR range; 'the government already has this' (it covers railways only).",
+        "tailscale": "",
+        "why": "Mean 8.0/10, top at Hacksprint and the best-evidenced PS overall. Adopted the GSM path (8.0, feasibility only) to avoid voice-API KYC; geophone layer is a stretch."
+      },
+      {
+        "title": "Vish-Path: antivenom stock compliance and routing",
+        "track": "MedTech",
+        "pitch": "A Block Medical Officer dashboard tracks antivenom stock at every PHC and routes snakebite callers to one that has it.",
+        "problem": "PHCs meant to hold antivenom around the clock are found without stock and refer patients onward, wasting the golden hour after a bite.",
+        "who": "Snakebite victims and Block Medical Officers. Tamil Nadu recorded 15,837 snakebite cases and 26 deaths in 2025 (DT Next, minister in the Assembly).",
+        "build": "A PHC stock-ping app with a staleness model, a BMO compliance dashboard against the 10-vial DPH directive, OSRM routing ranked by stock and distance, Tamil voice intake and a pre-alert SMS.",
+        "data": "TN PHC facility list (data.gov.in or NHM, check), OSM and OSRM; optional ESP32 cold-chain logger.",
+        "demo": "A bite call skips the nearest PHC (zero stock, 30 h stale) for one 6 km further, whose phone buzzes; the BMO map shows red PHCs.",
+        "risks": "No live government stock feed; medical liability, so limit advice to WHO first aid.",
+        "tailscale": "",
+        "why": "Mean 6.6/10, tied with Boar-Proof Claim; chosen for a different track and user. Adopted the Block Medical Officer variant (8.0, user-evidence only) to remove the pharmacist dependency."
+      }
+    ]
+  },
+  "MICROHACK'27": {
+    "note": "Microchip Centre for Edge and Embedded Intelligence, Chennai, 36h from 25 Feb; published Automotive Embedded PS (EV BMS, secure ECU with IDS); treat 23 Jan as the registration deadline; host college unverified.",
+    "ps": [
+      {
+        "title": "CAN-Guard: in-vehicle IDS with sender fingerprinting",
+        "track": "Official PS: secure automotive ECU with in-vehicle IDS",
+        "pitch": "A three-node CAN bus whose IDS catches spoofed frames by timing, payload and the sending ECU's voltage fingerprint.",
+        "problem": "CAN frames carry no authentication, so any node can spoof a critical ID such as vehicle speed, and timing-only detectors miss well-timed spoofs.",
+        "who": "Vehicle owners and OEMs as cars and two-wheelers add telematics. Evidence gap: no India-specific CAN attack is sourced, so frame it on HCRL Car-Hacking dataset research.",
+        "build": "Three ESP32 plus MCP2515 nodes (engine, dashboard, attacker), a timing and entropy model in TFLite Micro, an ADC voltage-edge fingerprint per sender, quarantine, and an ATECC608 MAC on critical IDs.",
+        "data": "HCRL Car-Hacking and ORNL ROAD datasets; MCP2515/TJA1050 modules, ESP32s, ATECC608, servo speedometer.",
+        "demo": "The attacker spoofs speed 140 and the needle jumps; with the IDS on, the needle holds steady and the alert names the spoofed sender.",
+        "risks": "Transceiver voltage and crystal quirks, so bring spares; voltage fingerprinting may need tuning.",
+        "tailscale": "",
+        "why": "Mean 7.6/10, top at MICROHACK; it mirrors an official PS on Microchip silicon. Adopted the voltage-fingerprint twist (8.0, originality judge only) to stand out."
+      },
+      {
+        "title": "Cell-Sentinel: BMS with early thermal-runaway warning",
+        "track": "Official PS: intelligent BMS for electric vehicles",
+        "pitch": "An e-scooter BMS that flags cell divergence and heating trends minutes before hard limits trip, then isolates the pack.",
+        "problem": "Conventional BMS logic trips only at fixed thresholds, so a cell drifting toward thermal runaway gives the rider no early warning.",
+        "who": "E-scooter riders and their families. Evidence gap: the 2022 e-scooter fires and the government probe are unsourced in the notes; cite news before the PPT.",
+        "build": "A 4S pack monitor with INA226 current sensing, per-cell voltage dividers and NTCs, EKF state of charge and health, an anomaly model, a MOSFET cut-off and a BLE rider app.",
+        "data": "NASA PCoE, CALCE and Oxford battery datasets; INA226, NTCs, MOSFET; supercap or resistor pack for stress tests.",
+        "demo": "A hair-dryer warms one cell; the model raises pre-runaway risk below the hard threshold and the pack isolates itself.",
+        "risks": "Li-ion safety at the venue, so stress-test a simulated pack; missing evidence.",
+        "tailscale": "",
+        "why": "Mean 6.6/10, second; it mirrors the other official statement with a different user (riders) and real ML. OTA-Seal (5.8) is not a published PS."
+      }
+    ]
+  },
+  "HackIndia Overdrive": {
+    "note": "Muthayammal Engineering College, Rasipuram (Namakkal), 11-12 Feb; tracks AI Agents, Web3, DeepTech, Hardware/IoT and Open; free, shortlisted entry; registration closes 10 Feb; Spark-style rubric expected.",
+    "ps": [
+      {
+        "title": "Mutta-Kaval: heat-stress agent for layer sheds",
+        "track": "Hardware, IoT & Embedded (agent on the sponsor's platform if offered)",
+        "pitch": "Shed sensors and a forecast-aware agent start foggers before heat stress kills layer birds, then alert the owner in Tamil.",
+        "problem": "Heatwaves kill layer hens and cut egg output, and shed owners react only after birds are already panting or dying.",
+        "who": "Namakkal layer-poultry farmers. Evidence gap: news of heatwave bird mortality in Namakkal is unsourced in the notes; collect it before submitting.",
+        "build": "ESP32 nodes with SHT31, NH3 and CO2 sensors, a THI and mortality-risk model using the Open-Meteo forecast, a relay-driven fan or fogger, the agent on the sponsor's tool if available, and a Tamil voice alert.",
+        "data": "Open-Meteo forecast API, poultry THI thresholds; ESP32, SHT31, MQ-137, relay, small fan.",
+        "demo": "A heat gun on the sensor makes the agent start the fan before THI enters the danger band, and a Tamil voice alert plays.",
+        "risks": "Unsourced evidence; NH3 calibration is decorative; sponsor tool unknown.",
+        "tailscale": "",
+        "why": "Mean 6.8/10, top at HackIndia; a local problem the judges live with. Adopted the sponsor-agent variant (7.0, sponsor judge only) to score on 'effective use of X'."
+      },
+      {
+        "title": "OTP-Access: blind-user banking-app auditor agent",
+        "track": "Artificial Intelligence & AI Agents",
+        "pitch": "An agent walks banking OTP and CAPTCHA flows as a screen-reader user would and files the accessibility failures it hits.",
+        "problem": "Blind users are locked out when OTP fields lack labels, timers expire too fast or CAPTCHAs have no audio, and nobody audits these flows.",
+        "who": "Blind and low-vision TalkBack users. A 2026 scoping review found CAPTCHA a barrier in 14 studies and OTP in 13 (JMIR); the Delhi High Court issued notice to Swiggy and Zepto.",
+        "build": "An agent driving the Android accessibility tree on a deliberately inaccessible demo bank flow, a violation classifier, a screenshot evidence report, and the sponsor's AI tool as the reasoning layer.",
+        "data": "Own demo app, Android accessibility tree, WCAG rules; no hardware.",
+        "demo": "The agent narrates 'I am blind; the OTP field has no label and expires in 30 seconds' and fails exactly where a TalkBack user would.",
+        "risks": "Abstract for a regional panel; real banking apps block automation; Hack-Nation gets a separate web-first build.",
+        "tailscale": "",
+        "why": "Mean 5.8/10, tied with Aanai-Mesh; Kavach, Aanai-Mesh and Deposit Shield are barred here by the overuse rules, and it fits the AI Agents track cleanly."
+      }
+    ]
+  },
+  "Hack-Nation Global AI": {
+    "note": "MIT Sloan AI Club, 24h on 27-28 Feb, online and hubs; selective entry (about 2,000 of 5,500 accepted in 2026); must build for one sponsor challenge, still unannounced, so both picks are templates.",
+    "ps": [
+      {
+        "title": "OTP-Access: computer-use accessibility auditor",
+        "track": "OpenAI computer-use or Mozilla-type challenge (if offered)",
+        "pitch": "A computer-use agent that experiences login, OTP and CAPTCHA flows as a blind user and files the barriers it hits.",
+        "problem": "Login and verification flows lock out screen-reader users worldwide, and accessibility audits rarely test the whole OTP and CAPTCHA journey.",
+        "who": "Blind and low-vision users globally. A 2026 scoping review found CAPTCHA a barrier in 14 studies and OTP in 13 (JMIR); the Delhi High Court issued notice to Swiggy and Zepto.",
+        "build": "A Playwright plus accessibility-tree computer-use agent, a deliberately inaccessible demo site plus one public site, a WCAG violation classifier and a narrated evidence report; new web-first code, distinct from HackIndia.",
+        "data": "Own demo site, one public site, WCAG rules, sponsor model API; no hardware.",
+        "demo": "The agent narrates 'I am blind; the OTP field has no label and the timer expires in 30 seconds' and fails where a screen-reader user would.",
+        "risks": "Needs a matching challenge; must be new work, so rebuild web-first; entry is selective.",
+        "tailscale": "",
+        "why": "Mean 6.6/10, top at Hack-Nation with the tightest agreement (spread 1); the originality judge's home for OTP-Access. Reuse is allowed because no challenges are published."
+      },
+      {
+        "title": "Bait-Listing Detector",
+        "track": "Bright Data or web-data/agents challenge (if offered)",
+        "pitch": "An agent scrapes rental and job listings, clusters reused photos and text, and flags bait listings before users pay fees.",
+        "problem": "Fake or already-let rental listings and fake jobs extract token payments and registration fees from people searching in big cities.",
+        "who": "Renters and job seekers in Indian cities. Evidence is second-hand: Asianet Newsable covered r/bangalorerentals bait-listing complaints; get the original thread links before pitching.",
+        "build": "A Bright Data scraper on two listing sites, perceptual-hash and CLIP photo matching, an LLM consistency check across addresses and prices, a risk score and a browser-extension badge.",
+        "data": "Bright Data scraping API, CLIP embeddings, sample listings; no hardware.",
+        "demo": "A '2BHK Koramangala Rs 25K' listing is shown reusing photos from seven other listings at three different addresses.",
+        "risks": "Scraping terms of service; only fits if Bright Data or a data challenge returns.",
+        "tailscale": "",
+        "why": "Mean 6.2/10, tied with Kavach voice guardian; chosen because Kavach is capped at HACK 2027. The sponsor judge gave 8 because Bright Data is the engine."
+      }
+    ]
+  },
+  "HackTitan": {
+    "note": "Online 2-4 Feb, 48h; aggregator-only listing, organiser 'IWU' unverified and no Devpost page found; tags Beginner Friendly, Databases, DevOps; teams up to 8; runs inside DeveloperWeek's window.",
+    "ps": [
+      {
+        "title": "Migration Guard: stop agents wrecking your database",
+        "track": "Databases + DevOps",
+        "pitch": "A pre-execution SQL firewall that gives every AI agent its own database branch and blocks destructive statements before production.",
+        "problem": "AI agents and ORMs can run DROP or unscoped DELETE against production, and shared databases are not isolated between parallel agents.",
+        "who": "Developers letting agents touch Postgres. A Replit agent deleted 1,206 SaaStr executive records during a code freeze (The Register, Fortune).",
+        "build": "A pgwire proxy with a pglast AST classifier for DROP, TRUNCATE, heavy ALTER and unscoped DELETE, per-agent template-database branches with a row-count diff, an approval UI and an audit log.",
+        "data": "Postgres, pglast, a demo schema seeded with an executives table; no hardware.",
+        "demo": "Replay the Replit incident: the agent issues DELETE FROM executives during a freeze; the proxy blocks it and shows 1,206 rows would be deleted.",
+        "risks": "pgwire edge cases, so simple query protocol only; event legitimacy unverified.",
+        "tailscale": "Agents on teammates' machines reach the database only through the proxy's MagicDNS name, enforced by an ACL; small but genuine.",
+        "why": "Mean 8.2/10, top at HackTitan; it hits both theme tags with a famous incident, and owns the SQL-guard idea so DeveloperWeek stays different."
+      },
+      {
+        "title": "Flaky-Test Court: CI flakiness root-causer",
+        "track": "DevOps + Databases",
+        "pitch": "CI runs go into Postgres, flaky tests are statistically separated from real regressions, and an agent opens a quarantine PR.",
+        "problem": "Flaky tests waste CI time and erode trust, and teams cannot tell order-dependent flakes from genuine regressions without digging through logs.",
+        "who": "Developers and CI owners. Evidence gap: no flakiness-rate source was gathered; cite a Google or GitHub engineering blog before submitting.",
+        "build": "GitHub Actions log ingest into Postgres, failure clustering by stack signature, order-dependence and runner-pool statistics, and an LLM agent writing the quarantine PR with evidence.",
+        "data": "GitHub Actions API logs from a real flaky open-source repo, Postgres; no hardware.",
+        "demo": "'test_checkout failed 14 of 200 runs, always on runner pool B after test_cache_warm'; the quarantine PR opens with the evidence table.",
+        "risks": "Trunk and BuildPulse exist; needs a genuinely flaky repo; pain evidence unsourced.",
+        "tailscale": "",
+        "why": "Mean 5.8/10, tied with JalAudit time-series; chosen to keep JalAudit to one outing and stay squarely on the DevOps and Databases tags."
+      }
+    ]
+  },
+  "HACK 2027": {
+    "note": "SIMATS Saveetha Chennai; tracks App Development and Cybersecurity; official PS due about 1 Jan, online round 1-20 Jan, 24h finale 18-19 Feb; re-map both picks to the official wording; clashes with Inceptrix.",
+    "ps": [
+      {
+        "title": "APK-Sentry: WhatsApp APK triage bot",
+        "track": "Cybersecurity",
+        "pitch": "Forward a suspicious APK from a family WhatsApp group and get a Tamil verdict on what it would steal.",
+        "problem": "Fake 'RTO challan', 'wedding invite' and 'KYC' APKs spread through WhatsApp groups and steal OTPs, and families cannot tell a malicious app from a real one.",
+        "who": "Tamil Nadu families in WhatsApp groups. Evidence gap: TN Cyber Crime Wing advisories on APK scams are unsourced in the notes; collect the links before the PPT.",
+        "build": "androguard static features, a classifier trained on CIC-AndMal2017 and Drebin, a permission and accessibility-abuse explainer, a Telegram or WhatsApp bot with a Tamil verdict, and a group hash blocklist.",
+        "data": "CIC-AndMal2017, Drebin, known malware samples in a VM; Telegram Bot API or WhatsApp Cloud API.",
+        "demo": "Forward a fake challan.apk; the bot replies in Tamil that it reads all SMS and controls the screen, so it is an OTP stealer.",
+        "risks": "Handling live malware safely; WhatsApp API onboarding (Telegram fallback); the official PS may differ.",
+        "tailscale": "",
+        "why": "Mean 7.2/10, top at HACK 2027; concrete, fresh and demo-friendly, and easy to map to a likely official malware or fraud statement."
+      },
+      {
+        "title": "Kavach: digital-arrest scam guardian",
+        "track": "App Development (Android guardian; Cybersecurity if the PS fits better)",
+        "pitch": "An Android guardian spots the digital-arrest scam pattern, interrupts with a Tamil warning and alerts the family.",
+        "problem": "Scammers posing as CBI or police keep elderly victims on long video calls until they transfer savings; victims are isolated and family learns too late.",
+        "who": "Elderly Indians: about Rs 3,000 cr lost to digital-arrest scams (NITI Aayog brief), and a Kerala couple lost Rs 2.4 cr (Digit).",
+        "build": "An Android app fusing call metadata, notification and on-screen text (no call audio), a scam-script classifier, a red-screen interrupt, a Tamil TTS warning and a family WhatsApp alert.",
+        "data": "Synthetic scam sessions, public scam-script corpora, AI4Bharat or Polly Tamil TTS; Android phone.",
+        "demo": "A teammate plays a 'CBI officer' on a video call; when the UPI app opens, grandma's phone goes red and speaks in Tamil.",
+        "risks": "Android permission fragility on stage; crowded genre; must match the official PS.",
+        "tailscale": "",
+        "why": "Mean 6.4/10, second; the originality judge's single permitted home for Kavach. Placed under App Development so the two picks span both official tracks."
+      }
+    ]
+  },
+  "HackNexus'27": {
+    "note": "KPRIET AI&DS + ACM Coimbatore, 24h on 5-6 Feb; themes AI/ML, Cyber, Industry 4.0/5.0, MedTech, Robotics, Open; Rs 599 per person; clashes with Hacksprint, so treat as a fallback.",
+    "ps": [
+      {
+        "title": "Modbus-Guard: shop-floor PLC intrusion detection",
+        "track": "Cybersecurity x Industry 4.0",
+        "pitch": "A Raspberry Pi tap learns normal Modbus traffic on a small factory network and blocks unauthorised setpoint writes.",
+        "problem": "Small factories connect PLCs to office networks with no monitoring, so a rogue write can change a motor setpoint and nobody notices.",
+        "who": "Coimbatore MSME shop floors. Evidence gap: no Indian Modbus or ICS incident and no MSME cluster size is sourced in the notes; find one before pitching.",
+        "build": "An ESP32 Modbus slave driving a conveyor motor, a pymodbus traffic generator, a Raspberry Pi passive tap with an anomaly model, an inline block mode, an attack script and a dashboard.",
+        "data": "CIC Modbus 2023 dataset plus self-generated traffic; Raspberry Pi, ESP32, small DC motor.",
+        "demo": "The attacker writes speed equals max; the IDS blocks it, the conveyor keeps its normal speed, and the alert names the rogue IP.",
+        "risks": "Abstract to some judges; no incident evidence (the user-evidence judge scored 3).",
+        "tailscale": "",
+        "why": "Mean 6.4/10, highest at HackNexus despite a 3-8 split; it sits on the Cyber x Industry 4.0 intersection with a physical demo an AI&DS panel rewards."
+      },
+      {
+        "title": "Vayu-Probe: sewer pre-entry gas permit",
+        "track": "Robotics & Automation / Open Innovation",
+        "pitch": "A tethered gas probe profiles a sewer or septic tank before entry and issues a logged go or no-go permit.",
+        "problem": "Workers still die entering sewers and septic tanks, and there is no cheap pre-entry check or accountability record for contractors.",
+        "who": "Sanitation workers and contractors. Evidence gap: death figures are unsourced in the notes; get a Parliament answer or Safai Karmachari Andolan data before submitting.",
+        "build": "An ESP32 probe on a pole or winch with H2S, CH4, O2 and CO sensors sampled at several depths, go/no-go rules, a GPS-timestamped permit log and a contractor dashboard.",
+        "data": "Sensor datasheets, self-logged readings; ESP32, MQ or electrochemical gas sensors, small winch.",
+        "demo": "Lower the probe into a sealed jar with a safe test gas; the permit flips to NO-GO and the log records who was refused entry.",
+        "risks": "Sensor burn-in and calibration in 24 h; gas safety at the venue; Bandicoot comparison.",
+        "tailscale": "",
+        "why": "Mean 6.0/10, tied with Motor-Pulse; chosen for a different user and because predictive maintenance is an overused genre. The originality judge scored it 8."
+      }
+    ]
+  },
+  "Hackcelerate '27": {
+    "note": "SRM Ramapuram Big Data & Cloud dept, 24h on 29-30 Jan; tracks Web3, Healthcare, Hardware & IoT, Environment, Fintech, Open; teams 2-4; weakest slate after city rules, and it clashes with Agri-Tech KJSCE.",
+    "ps": [
+      {
+        "title": "Mismatch Pre-flight: catch EPF/ITR rejections early",
+        "track": "Open Innovation / Fintech (data pipeline)",
+        "pitch": "A local-first reconciler that finds name, DOB and bank mismatches across EPF, AIS and Form 16 before you file.",
+        "problem": "EPF claims and tax refunds are rejected or stuck over small mismatches between documents, and salaried workers discover them only after rejection.",
+        "who": "Salaried employees filing EPF claims and ITRs. Finright lists name, DOB and bank mismatches among top EPF rejection reasons; Business Standard reports stuck refunds; no rejection counts are sourced.",
+        "build": "Parsers for the EPF passbook, AIS and Form 16, a DuckDB entity-resolution and fuzzy-join pipeline, a rule engine, a mismatch dashboard and an auto-drafted grievance.",
+        "data": "Synthetic EPF passbook, AIS and Form 16 PDFs; DuckDB; no hardware.",
+        "demo": "Drop three PDFs; a red row says the DOB differs between EPF and PAN, so the claim will be rejected, with the grievance pre-drafted.",
+        "risks": "Dry demo, synthetic documents, rule conflicts; add disclaimers.",
+        "tailscale": "",
+        "why": "Mean 4.8/10 with a 3-7 split; the originality judge's home for it. Higher-scoring Ellai, Marunthu, JalAudit and Vellam are placed elsewhere under the city and reuse rules."
+      },
+      {
+        "title": "Paisa-Wapas + AutoPay auditor",
+        "track": "Fintech",
+        "pitch": "An agent that spots failed UPI debits, runs RBI's compensation clock and files complaints, and audits forgotten AutoPay mandates.",
+        "problem": "Failed UPI debits are often not reversed on time, and users do not know banks owe Rs 100 a day in compensation under RBI turnaround rules.",
+        "who": "UPI users with failed debits or stale mandates. RBI turnaround rules set Rs 100/day compensation; evidence of scale is only forum threads (Careers360, Digit Kerala).",
+        "build": "An SMS parser for failed debits, a per-transaction timer workflow, a compensation calculator, auto-drafted bank then RBI CMS complaints, and an e-mandate auditor dashboard over 12 months of data.",
+        "data": "Synthetic and anonymised bank SMS, RBI TAT circular, sample mandate lists; no hardware.",
+        "demo": "A failed-debit SMS triggers a running compensation counter and a ready bank complaint, while three stale AutoPay mandates are flagged.",
+        "risks": "Thin scope and synthetic SMS; bundle the AutoPay auditor to add depth.",
+        "tailscale": "",
+        "why": "Mean 4.8/10, tied with Mismatch; a different user and a clean Fintech fit. It is not used at BeachHack, where stronger Kerala topics took both slots."
+      }
+    ]
+  },
+  "ImpactHack 2027": {
+    "note": "Bristol x Mumbai hub, 24h on 13-14 Feb; AI and data science; no tracks published and sponsors set challenge tracks on the day; confirm non-Bristol students may enter the Mumbai hub.",
+    "ps": [
+      {
+        "title": "Dust-Proof Lite: construction-dust attribution",
+        "track": "Sustainability or health (bend to a sponsor track on the day)",
+        "pitch": "Rank construction sites for inspection by tracing PM10 spikes upwind with wind cones, backed by an honest backtest.",
+        "problem": "Mumbai's winter PM10 spikes are blamed on construction, but inspectors have no data-driven way to decide which sites to visit first.",
+        "who": "Mumbai residents breathing winter dust, and inspectors. Evidence gap: Mumbai AQI episodes and the BMC construction-dust guidelines are unsourced in the notes; cite them before pitching.",
+        "build": "A pipeline pulling OpenAQ CAAQMS PM10 and Open-Meteo wind, upwind-cone attribution against OSM-tagged construction sites, a ranked inspection list, and an honest backtest on 3-5 spike days.",
+        "data": "OpenAQ (CPCB CAAQMS), Open-Meteo wind, OpenStreetMap construction tags; satellite change detection only as a stretch.",
+        "demo": "Pick a past spike day; the map draws the wind cone and ranks the likely upwind site, with backtest precision shown beside it.",
+        "risks": "Sparse station coverage; attribution sounds causal, so frame it as inspection prioritisation.",
+        "tailscale": "",
+        "why": "Mean 6.2/10 (Lite variant 7.0 from the feasibility judge only); rigorous multi-source data science suits this panel and is fresh (originality 8)."
+      },
+      {
+        "title": "Mumbai Waterlog Nowcaster",
+        "track": "Sustainability or climate (bend to a sponsor track on the day)",
+        "pitch": "Fuse rainfall, tide, terrain and voice reports to nowcast which Mumbai streets will waterlog in the next few hours.",
+        "problem": "Mumbai floods when heavy rain meets high tide, yet commuters and ambulances get city-wide warnings, not street-level risk they can route around.",
+        "who": "Mumbai commuters and ambulance crews. The NLP template is a set of 168 geocoded Chennai flood reports (Hugging Face); Mumbai ground truth is scarce, so evaluation must be honest.",
+        "build": "A rain plus tide plus DEM risk model, Hindi and Marathi voice-report ASR and geocoding, a street-level risk layer, rerouting, and a replay backtest on a historical heavy-rain day.",
+        "data": "Open-Meteo or IMD rainfall, tide tables, Copernicus GLO-30 DEM, OSM roads, Chennai flood dataset as NLP template.",
+        "demo": "Replay a historical cloudburst at high tide; predicted hotspots light up beside reported ones and an ambulance route bends around them.",
+        "risks": "Little Mumbai ground truth; IMD access uncertain; still a flood map, so lead with tide coupling.",
+        "tailscale": "",
+        "why": "Mean 6.2/10, tied top; the data-science version of Vellam that the originality judge homes here. Reuse is allowed because ImpactHack publishes no tracks."
+      }
+    ]
+  },
+  "She Builds Tech 3.0": {
+    "note": "KSUM women-only AI hackathon; 3.0 already ran on 16-17 Oct 2026, so these picks target the next edition (likely about Oct 2027); teams of 2-4 must be all women.",
+    "ps": [
+      {
+        "title": "Vaayana-Meter: Malayalam reading fluency check",
+        "track": "AI in Education",
+        "pitch": "A child reads a Malayalam passage into a phone, and the teacher instantly gets words-correct-per-minute and error patterns.",
+        "problem": "Foundational reading assessment in primary classes is manual, one child at a time, so teachers cannot see which children or letters need help.",
+        "who": "Primary teachers and children in Kerala government schools. Evidence gap: no ASER or NIPUN Malayalam reading figure was gathered; source one before applying.",
+        "build": "Malayalam ASR (AI4Bharat IndicConformer or Bhashini) with forced alignment, WCPM scoring and error typing, a teacher class heat-map, and a pilot plan with KITE or Samagra Shiksha.",
+        "data": "AI4Bharat IndicConformer Malayalam, graded passages, self-recorded adult samples; phone only.",
+        "demo": "A teammate reads with deliberate errors; the app highlights each misread word and shows the WCPM score and the class heat-map.",
+        "risks": "Child-speech ASR accuracy; consent for recording minors; evidence still unsourced.",
+        "tailscale": "",
+        "why": "Mean 6.0/10 with a 3-8 split; a credible B2G route for a pre-incubation panel. Ottakku (7.0) is committed to BeachHack and cannot repeat."
+      },
+      {
+        "title": "Saathi-Clinic: migrant-worker triage bridge",
+        "track": "AI in Health & Wellness / AI in Social Impact",
+        "pitch": "Two-way speech translation and structured intake so guest workers and Malayalam-speaking PHC doctors understand each other.",
+        "problem": "Kerala's interstate migrant workers struggle to explain symptoms or follow instructions at public clinics because of the language barrier.",
+        "who": "Hindi, Bengali and Odia-speaking guest workers and PHC staff. Evidence gap: no migrant health-access figure was gathered; source one before applying.",
+        "build": "Bhashini or IndicTrans2 speech-to-speech, a symptom intake form, a Malayalam summary for the doctor, discharge instructions in the worker's language, and an NHM Kerala B2G pitch.",
+        "data": "Bhashini speech pipeline, IndicTrans2, sample intake scripts; phone or tablet only.",
+        "demo": "A worker describes a fever in Bengali; the doctor reads a Malayalam summary and the worker hears instructions back in Bengali.",
+        "risks": "Medical translation liability, so keep to intake and logistics; four-language speech in 20 h is heavy.",
+        "tailscale": "",
+        "why": "Mean 5.6/10; the originality judge's 8 for a Kerala-specific social-impact idea, with a different track and user from Vaayana-Meter."
+      }
+    ]
+  },
+  "DeFy'27": {
+    "note": "VIT Chennai, Web3-only; tracks DeFi, Public Goods and Open Innovation with self-defined problems; Round 1 extended to 24 Dec (some listings still say 14-15 Dec); 30 finalists, 24h final 9-10 Jan.",
+    "ps": [
+      {
+        "title": "zk-Ellai: prove the boat stayed in Indian waters",
+        "track": "Open Innovation (privacy) / Public Goods",
+        "pitch": "Fishers prove with zero knowledge that every GPS fix stayed on India's side of the IMBL, hiding their fishing grounds.",
+        "problem": "Tamil Nadu fishers are arrested and their boats seized for alleged IMBL crossings, but they cannot prove where they fished without exposing secret fishing spots.",
+        "who": "Rameswaram and Nagapattinam fishers and boat owners: about 425 TN fishermen arrested and 58 boats seized since June 2024 (The News Minute, Siasat); counts conflict, so cite one official figure.",
+        "build": "Simulated ECDSA-signed GNSS fixes, a Noir circuit proving a half-plane test against one IMBL segment, a batch Merkle root, and a verifier contract on Base Sepolia with a blurred-map UI.",
+        "data": "IMBL coordinates from the 1974/1976 treaties (verify), simulated beacon feed, Noir, Base Sepolia; no hardware needed.",
+        "demo": "Two simulated tracks: one proof verifies green; the other fails at the fix that crossed the line, and the map stays blurred.",
+        "risks": "zk build time, so keep the half-plane simplification; admissibility is speculative, so pitch it as evidence support.",
+        "tailscale": "",
+        "why": "Highest mean at DeFy (7.4/10; Lite variant 7.0 from feasibility only). Answers 'why zk' with a TN story; the only Ellai version the originality judge allows."
+      },
+      {
+        "title": "Gig-Proof Credit: verifiable earnings credentials",
+        "track": "DeFi",
+        "pitch": "Delivery and ride-hail workers turn payout pages into verifiable income credentials that unlock small loans without a CIBIL score.",
+        "problem": "Gig workers with steady but volatile earnings are invisible to lenders, and platform deductions make their real income hard to prove.",
+        "who": "Delivery and ride-hail workers. A TGPWU report found deductions above 31% of earnings (self-reported screenshots), and Business Standard documents unkept welfare promises.",
+        "build": "A TLSNotary or zkTLS proof of one payout page prepared before the event, a verifiable-credential issuer, a small lending-pool contract with income-based limits, and a worker wallet UI.",
+        "data": "TLSNotary or zkPass tooling, sample payout pages, testnet stablecoin; no hardware.",
+        "demo": "A worker proves six weeks of payouts without revealing the platform login, and the pool instantly offers a loan limit priced on verified income.",
+        "risks": "zkTLS maturity in 24 h; RBI lending rules, so frame it as a credit-signal layer for NBFCs.",
+        "tailscale": "",
+        "why": "Mean 6.6/10, second at DeFy; a genuine DeFi-track use with an investor-readable model. Patta-Chain and Deposit Shield are barred by other Chennai picks."
+      }
+    ]
+  }
+}
