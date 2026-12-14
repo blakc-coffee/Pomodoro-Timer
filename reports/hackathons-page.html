@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>January 2027 hackathons</title>
+<meta name="claude:search" content="A guide to in-person and online hackathons in January and February 2027, with ten scored project topics and a deadline-ordered submission plan across Tamil Nadu, Kerala, Bengaluru and Mumbai. It shows a month timeline of event dates, a prize pool comparison, and detailed cards with venue, dates, deadlines, fees, team size, tracks, rounds and registration links. Filter by region or open registration. Like a hackathon calendar or event tracker.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#0b0b0b,#f2f2f2);--mut:light-dark(#5c5c5c,#a3a3a3);--line:light-dark(#dcdcdc,#2c2c2c);--zone:light-dark(#f3f3f3,#181818);--red:#e4002b;--redsoft:light-dark(#fde5ea,#3a0d16)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+header.band{border-top:10px solid var(--red);padding-bottom:20px}
+h1{font-stretch:112%;font-weight:800;font-size:clamp(34px,5.4vw,52px);line-height:1.05;margin:0 0 12px;letter-spacing:-.01em}
+h2{font-stretch:112%;font-weight:800;font-size:clamp(24px,3vw,32px);line-height:1.1;margin:0 0 6px}
+.lede{max-width:68ch;color:var(--mut);margin:0}
+.lede b{color:var(--ink)}
+.stats{display:flex;flex-wrap:wrap;gap:12px 40px;margin-top:22px}
+.stats div{display:flex;flex-direction:column}
+.stats strong{font-stretch:112%;font-weight:800;font-size:clamp(30px,4vw,44px);line-height:1}
+.stats span{color:var(--mut);font-size:14px}
+.stats .r strong{color:var(--red)}
+/* timeline */
+.tl{margin-top:8px}
+.days,.row{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:12px;align-items:center}
+.days .g{display:grid;grid-template-columns:repeat(59,minmax(0,1fr));white-space:nowrap;font-size:13px;color:var(--mut)}
+.days .g span{text-align:center}
+.days .g span:not(.k){visibility:hidden}
+.row{border-top:1px solid var(--line);padding-block:7px}
+.row .n{font-weight:700;font-size:15px;line-height:1.2}
+.row .n small{display:block;font-weight:400;color:var(--mut);font-size:13px}
+.track{position:relative;height:30px;background:linear-gradient(90deg,transparent calc(100%*31/59 - 1px),var(--line) calc(100%*31/59 - 1px) calc(100%*31/59),transparent calc(100%*31/59))}
+.bar{position:absolute;top:3px;bottom:3px;background:var(--red);color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;padding-inline:6px;white-space:nowrap;overflow:visible;min-width:10px}
+.bar.off{background:var(--mut)}
+.bar.soon{background:var(--ink);color:var(--bg)}
+.bar em{font-style:normal;position:absolute;left:calc(100% + 6px);color:var(--ink)}
+.bar.flip em{left:auto;right:calc(100% + 6px)}
+.today{font-size:13px;color:var(--mut);margin-top:10px}
+/* prizes */
+.zone{background:var(--zone)}
+.pz{display:grid;gap:8px;margin-top:18px}
+.pr{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:12px;align-items:center}
+.pr .n{font-weight:700;font-size:15px}
+.pr .b{height:28px;background:var(--red);display:flex;align-items:center;justify-content:flex-end;padding-inline:8px;color:#fff;font-weight:800;font-size:14px;font-stretch:112%}
+.pr .b.off{background:var(--mut)}
+.pr .b.out{justify-content:flex-start;color:var(--ink);background:transparent;padding:0}
+.pr .b.out i{display:inline-block;height:28px;background:var(--red);margin-right:8px}
+.note{font-size:13px;color:var(--mut);margin-top:12px;max-width:80ch}
+/* controls */
+.bar-c{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:18px 0 8px}
+button.c{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;border-radius:0}
+button.c[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+button.c:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+select{font:inherit;font-size:16px;min-height:44px;padding:0 10px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);border-radius:0}
+label.s{margin-left:auto;display:flex;gap:8px;align-items:center;font-size:15px}
+/* cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:20px;margin-top:12px}
+article{border-top:6px solid var(--ink);padding-top:14px;display:flex;flex-direction:column;gap:12px}
+article.open{border-top-color:var(--red)}
+article.closed{opacity:.72}
+.top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+article h3{font-stretch:112%;font-weight:800;font-size:24px;line-height:1.1;margin:0}
+.where{color:var(--mut);font-size:15px;margin-top:4px}
+.pill{flex:none;font-size:13px;font-weight:700;padding:4px 8px;border:2px solid currentColor;white-space:nowrap}
+.pill.open{color:var(--red)}
+.pill.closed,.pill.soon,.pill.check{color:var(--mut)}
+.prize{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.prize strong{font-stretch:112%;font-weight:800;font-size:36px;line-height:1;color:var(--red)}
+article.closed .prize strong,article.check .prize strong{color:var(--mut)}
+.prize span{font-size:14px;color:var(--mut)}
+dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;margin:0;font-size:15px;padding-block:10px;border-block:1px solid var(--line)}
+dt{color:var(--mut)}
+dd{margin:0}
+dd .dl{font-weight:700}
+dd .dl.urgent{color:var(--red)}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{font-size:13px;background:var(--zone);padding:4px 8px}
+.sub{font-weight:700;font-size:14px;margin-bottom:6px}
+ol,ul{margin:0;padding-left:20px;font-size:15px}
+li{margin-bottom:3px}
+.warn{font-size:14px;background:var(--redsoft);padding:8px 10px}
+.warn b{color:var(--red)}
+a.go{margin-top:auto;display:flex;align-items:center;justify-content:center;min-height:44px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:700}
+article.open a.go{background:var(--red);color:#fff}
+.empty{color:var(--mut);padding:20px 0}
+footer{font-size:14px;color:var(--mut)}
+footer a{color:inherit}
+footer ul{columns:2 280px;font-size:13px;padding-left:18px}
+@media(max-width:600px){.days,.row{grid-template-columns:minmax(0,1fr)}.days>div:first-child{display:none}.pr{grid-template-columns:minmax(0,1fr);gap:4px}label.s{margin-left:0}}
+.tp{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:20px;margin-top:16px}
+.tp article{border-top-color:var(--ink)}
+.tp .sc{display:flex;align-items:baseline;gap:8px}
+.tp .sc strong{font-stretch:112%;font-weight:800;font-size:30px;color:var(--red);line-height:1}
+.tp p{margin:0;font-size:15px}
+.tp .k{font-weight:700}
+.mesh{font-size:14px;padding:6px 10px;border-left:4px solid var(--red);background:var(--zone)}
+.plan{display:grid;gap:0;margin-top:16px}
+.plan div{display:grid;grid-template-columns:minmax(0,110px) minmax(0,1fr) minmax(0,1.4fr);gap:12px;padding:10px 0;border-top:1px solid var(--line);font-size:15px}
+.plan b{color:var(--red)}
+@media(max-width:600px){.plan div{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:no-preference){a.go,button.c{transition:background .15s}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+<h1>Hackathons you can still enter, Jan–Feb 2027</h1>
+<p class="lede">In-person hackathons in <b>Tamil Nadu, Kerala, Bengaluru and Mumbai</b>, plus online ones open to Indian teams, checked on 14 Dec 2026. Details come from Unstop, Devfolio, Internshala and listing sites. Where sources disagree, the card says so. Confirm on the registration page before you apply.</p>
+<div class="stats" id="stats"></div>
+</div></header>
+
+<section class="band" id="month" style="padding-top:12px"><div class="wrap">
+<h2>Event days in January and February</h2>
+<div class="tl" id="tl"></div>
+<p class="today">Red: open to register. Black: registration not open yet. Grey: closed or unclear. The note after each bar is the apply-by date.</p>
+</div></section>
+
+<section class="band zone" id="prizes"><div class="wrap">
+<h2>Agri-Tech in Mumbai has the biggest prize pool</h2>
+<p class="lede">Advertised total prize pool for each in-person event, largest first. Online prizes are in dollars and listed on their cards.</p>
+<div class="pz" id="pz"></div>
+<p class="note">Agri-Tech: ₹3.5L on its own site, ₹2L on Unstop. DeFy'27: one listing says ₹40K. Mumbai Builds: ₹50K–1L, shown at the low end. BeachHack: ₹1L is the Open-track cash; about ₹9L in total with credits. Technova: ₹30K on its own site, while Unstop lists only "prizes and certificates". Events with no published amount are left out.</p>
+</div></section>
+
+<section class="band" id="events"><div class="wrap">
+<h2>Every event in detail</h2>
+<div class="bar-c" role="group" aria-label="Filter by region">
+<button class="c" data-r="all" aria-pressed="true">All</button>
+<button class="c" data-r="Tamil Nadu" aria-pressed="false">Tamil Nadu</button>
+<button class="c" data-r="Bengaluru" aria-pressed="false">Bengaluru</button>
+<button class="c" data-r="Mumbai" aria-pressed="false">Mumbai</button>
+<button class="c" data-r="Kerala" aria-pressed="false">Kerala</button>
+<button class="c" data-r="Online" aria-pressed="false">Online</button>
+<button class="c" id="openOnly" aria-pressed="false">Open only</button>
+<label class="s" for="sort">Sort
+<select id="sort"><option value="dl">Deadline soonest</option><option value="date">Event date</option><option value="prize">Prize pool</option></select></label>
+</div>
+<div class="cards" id="cards"></div>
+</div></section>
+
+<section class="band zone" id="topics"><div class="wrap">
+<h2>Ten topics to build, scored out of 25</h2>
+<p class="lede">Each one sits on top of a broken system Indian judges know, instead of being yet another chatbot. Scores cover judge appeal, 48-hour feasibility, data, sponsor fit and originality. The scores are close, so let the deadlines decide which one to pursue.</p>
+<div class="tp" id="tp"></div>
+<h2 style="margin-top:40px">What to submit, in deadline order</h2>
+<p class="lede">Send many free idea rounds now, then attend one final per clash: 22–24 Jan, 28–30 Jan and 5–7 Feb.</p>
+<div class="plan" id="plan"></div>
+</div></section>
+
+<footer class="band zone"><div class="wrap">
+<p><b>How to read this.</b> "Days left" counts from today on your device. Team size, prize split and dates often change after launch, so the registration link on each card is the final word. Sources used:</p>
+<ul id="src"></ul>
+</div></footer>
+
+<script>
+{
+const E=[
+{id:'defy',name:"DeFy'27",region:'Tamil Nadu',city:'Chennai',venue:'VIT Chennai campus, Kelambakkam–Vandalur Road',org:'Vellore Institute of Technology, Chennai',s:[2027,1,9],e:[2027,1,10],dur:'24 hours (finale)',mode:'Online idea round, then offline finale',dl:'2026-12-15',dlText:'Round 1 idea answers on Unstop by 15 Dec, 11:59 PM IST',fee:'Free',team:'4–6 members; every member must join the team on Unstop',elig:'Student teams',prize:100000,prizeText:'₹1,00,000',prizeSub:'total pool',teams:'Top 30 teams reach the finale (10 per track)',tracks:['Web3 & blockchain','3 tracks (names not published yet)','Build the product and the business behind it'],rounds:['Round 1: answer idea questions on Unstop (by 15 Dec)','Shortlist: 30 teams invited','Finale: 24-hour build at VIT Chennai, 9–10 Jan'],warn:'One listing shows ₹40,000 instead of ₹1,00,000. The deadline is <b>tomorrow</b>, so apply today if you want in.',link:'https://unstop.com/hackathons/defy27-vellore-institute-of-technology-vit-chennai-1806122',lk:'Register on Unstop'},
+{id:'kairos',name:'KAIROS 2027',region:'Tamil Nadu',city:'Chennai',venue:'Sathyabama Indoor Stadium, Sathyabama Institute of Science and Technology',org:'AWS Student Builder Group, Sathyabama',s:[2027,1,22],e:[2027,1,24],dur:'48 hours',mode:'Online screening, then offline finale',dl:'2026-12-28',dlText:'Round 0 registration by 28 Dec 2026',fee:'Free for Round 0 and Round 1',team:'3–6 members (Internshala and the official site say 3–5)',elig:'Students',prize:100000,prizeText:'₹1,00,000',prizeSub:'pool, Open Innovation software + hardware',teams:'Top 75 teams shortlisted for the offline finale',tracks:['Agentic AI & GenAI','Cloud-native computing','Edge IoT & clean energy','FinTech & cryptography','Open Innovation'],rounds:['Round 0: register (by 28 Dec)','Online screening: project abstract, cloud architecture diagram and working GitHub prototype','Finale: top 75 teams, 48 hours at Sathyabama, 22–24 Jan'],warn:'Some listings still say the prize is "to be announced". A draft plan mentions ₹1,75,000, but it is not confirmed.',link:'https://unstop.com/hackathons/kairos-2027-kairos-2027-sathyabama-institute-of-science-and-technology-chennai-tamil-nadu-1832179',lk:'Register on Unstop'},
+{id:'hackcel',name:"Hackcelerate '27",region:'Tamil Nadu',city:'Chennai',venue:'SRM Institute of Science and Technology, Ramapuram campus',org:'SRM Ramapuram',s:[2027,1,29],e:[2027,1,30],dur:'24 hours',mode:'Offline, national level',dl:null,st:'soon',dlText:'Registration not open yet; it will run on Devfolio',fee:'Free',team:'2–4 members',elig:'Students, national level',prize:100000,prizeText:'₹1,00,000+',prizeSub:'announced pool (2026 edition: ₹50K to 1st)',teams:'Not published',tracks:['Web3','Healthcare','Hardware & IoT','Environment & sustainability','Fintech','Open Innovation'],rounds:['Registration opens on Devfolio (date not announced)','24-hour build at SRM Ramapuram, 29–30 Jan'],warn:'The track list comes from a third-party listing and is not confirmed.',link:'https://www.hackcelerate.org/',lk:'Official site'},
+{id:'hackverse',name:"Hackverse'27",region:'Tamil Nadu',city:'Chennai',venue:'SRM Ramapuram campus',org:'Dept. of CSE, SRM Ramapuram',s:[2027,1,31],e:[2027,2,1],dur:'24 hours',mode:'Offline',dl:'2027-01-25',dlText:'Registration closes 25 Jan 2027',fee:'Free',team:'2–4 members',elig:'Students',prize:100000,prizeText:'₹1,00,000+',prizeSub:'pool',teams:'Not published',tracks:['7 tracks (names on the official site)'],rounds:['24-hour build, 31 Jan – 1 Feb'],warn:'Not the same event as Hackcelerate. Texus 2027 on Devfolio, from the same department on the same dates, is probably this event under another name.',link:'https://hackverse2027.vercel.app/',lk:'Official site'},
+{id:'nexus',name:"HackNexus'27",region:'Tamil Nadu',city:'Coimbatore',venue:'KPR Institute of Engineering and Technology (KPRIET), Arasur',org:'Dept. of AI & Data Science with the ACM Student Chapter, KPRIET',s:[2027,2,5],e:[2027,2,6],dur:'24 hours, national level',mode:'Offline',dl:'2027-01-27',dlText:'Apply by 27 Jan 2027',fee:'₹599 per person (Unstop)',team:'2–4 members',elig:'Students',prize:22500,prizeText:'₹20K–22.5K',prizeSub:'pool + internship offer for top work',teams:'Not published',tracks:['AI & ML','Cybersecurity','Industry 4.0 & 5.0','MedTech','Robotics & automation','Open Innovation'],rounds:['Register on Unstop','24-hour build at KPRIET'],warn:'The event is on 5–6 Feb; 27 Jan is the deadline. ₹599 per person is a lot for a ₹20K pool.',link:'https://unstop.com/hackathons/hacknexus27-kpr-institution-of-engineering-and-technology-1825823',lk:'Register on Unstop'},
+{id:'devquest',name:'DevQuest 2027',region:'Bengaluru',city:'Bengaluru',venue:'CMR University campus',org:'CMR University',s:[2027,1,22],e:[2027,1,23],dur:'30 hours',mode:'Online idea round, then in-person build',dl:'2027-01-10',dlText:'Idea submission by 10 Jan 2027',fee:'Free',team:'Not confirmed; check the registration page',elig:'Students',prize:200000,prizeText:'₹2,00,000',prizeSub:'total pool',teams:'Shortlisted teams (number not published)',tracks:['AI & Open Innovation','Web3 & blockchain','Hardware innovation (bring your own hardware)'],rounds:['Round 1: online idea submission (by 10 Jan)','Shortlist announced','Finale: 30-hour build at CMR University, 22–23 Jan'],warn:'',link:'https://reskilll.com/discover',lk:'Find it on Reskilll'},
+{id:'hwb',name:'Hack With Bangalore 5.0',region:'Bengaluru',city:'Bengaluru',venue:'Not published',org:'Not published',s:[2027,1,5],e:[2027,1,5],dur:'Not published',mode:'In person',dl:null,st:'check',dlText:'Not published',fee:'Not published',team:'Not published',elig:'Not published',prize:0,prizeText:'Not published',prizeSub:'',teams:'Not published',tracks:[],rounds:['In-person event on 5 Jan'],warn:'Only one listing site shows this event, with no venue or prize. It is 3 weeks away, so check it before you plan around it.',link:'https://techsnap.in/hackathons/city/bangalore',lk:'Listing on Techsnap'},
+{id:'ghci',name:'GHCI 27 Hackathon',region:'Bengaluru',city:'Bengaluru',venue:'Grace Hopper Celebration India, Whitefield',org:'AnitaB.org India',s:[2027,1,20],e:[2027,1,20],dur:'Grand finale day',mode:'Online rounds, offline finale',dl:'2026-12-10',dlText:'Closed on 10 Dec 2026',fee:'—',team:'—',elig:'Human-centered AI theme',prize:0,prizeText:'—',prizeSub:'',teams:'—',tracks:['Human-centered AI'],rounds:['Finale at GHCI, 20 Jan'],warn:'Registration has closed. It is listed so you know it is not an option this year.',link:'https://internshala.com/competitions/ghci-27-hackathon-human-centered-ai/',lk:'Listing on Internshala'},
+{id:'agri',name:'Agri-Tech Hackathon 2027',region:'Mumbai',city:'Mumbai',venue:'K. J. Somaiya School of Engineering, Vidyavihar',org:'e-CESA (Electronics & Computer Engineering Students’ Association)',s:[2027,1,28],e:[2027,1,29],dur:'24 hours',mode:'Online abstract round, then offline sprint',dl:'2026-12-27',dlText:'Round 1 abstract + video by 27 Dec 2026',fee:'Free',team:'3–4 members',elig:'Open to all streams',prize:350000,prizeText:'₹3,50,000',prizeSub:'total prizes',teams:'Shortlisted from Round 1 (number not published)',tracks:['5 agriculture themes','Hardware and software builds allowed','Past themes: precision farming, AI crop monitoring, smart supply chains, farmer-first tools, biofuel'],rounds:['Round 1: abstract + short unlisted video pitch aimed at farmers (5 Nov – 27 Dec)','Shortlisted teams go straight to Round 2, no extra registration','Round 2: 24-hour sprint at KJ Somaiya, 28–29 Jan'],warn:'Unstop lists ₹2,00,000 instead of ₹3,50,000. The 2027 theme names are not published; the ones above are from 2025.',link:'https://unstop.com/hackathons/agri-tech-hackathon-2027-24-hours-to-hack-the-harvest-k-j-somaiya-college-of-engineering-kjsce-vidyavihar-1792152',lk:'Register on Unstop'},
+{id:'quasar',name:'Quasar 5.0',region:'Mumbai',city:'Mumbai (Sion)',venue:"Vasantdada Patil Pratishthan's College of Engineering & Visual Arts (VPPCOE & VA)",org:'VPPCOE & VA',s:[2027,1,23],e:[2027,1,24],dur:'36 hours (23 Jan 8 AM – 24 Jan midnight)',mode:'Offline, international',dl:'2026-12-21',dlText:'31 Dec per newer listings; 21 Dec per others',fee:'Free',team:'2–4 members; inter-college teams allowed',elig:'Inter-college and inter-organisation teams',prize:150000,prizeText:'₹1,50,000',prizeSub:'pool; possibly ₹30K per problem statement',teams:'Not published',tracks:['5 problem statements'],rounds:['Register on Unstop','36-hour build at VPPCOE, Sion, 23–24 Jan'],warn:'Deadline listings conflict (9 Nov, 21 Dec, 31 Dec). Assume <b>21 Dec</b> to be safe. One listing says the event starts 1 Jan, but most say 23 Jan.',link:'https://unstop.com/hackathons/quasar-50-36-hour-international-hackathon-vasantdada-patil-pratishthans-college-of-engineering-and-visual-art-1772406',lk:'Register on Unstop'},
+{id:'technova',name:'Technova 2027',region:'Mumbai',city:'Mumbai (Mazgaon)',venue:'Burhani College campus, Mazgaon',org:'Burhani College',s:[2027,1,9],e:[2027,1,9],noBar:true,st:'check',dur:'8 hours',mode:'Offline, startup-first, retro arcade theme',dl:'2027-01-06',dlText:'Unstop listing closes 6 Jan 2027',fee:'Not stated',team:'2–4 members; cross-college teams allowed',elig:'College students; bring a government ID and college ID',prize:30000,prizeText:'₹30,000',prizeSub:'cash pool, top 3 teams + certificates',teams:'Not published',tracks:['Startup-first product build'],rounds:['Register on Unstop (by 6 Jan)','8-hour hackathon at Burhani College, 9 Jan'],warn:'The date is unclear: listings give 9 Jan 2027, 12–13 Mar 2027 and even 31 Oct 2026. Unstop shows no cash figure.',link:'https://unstop.com/hackathons/technova-2027-burhani-college-mumbai-1786992',lk:'Register on Unstop'},
+{id:'mbuilds',name:'Mumbai Builds 2027',region:'Mumbai',city:'Mumbai',venue:'Finale venue in Mumbai (not published)',org:'Listed on Internshala',s:[2027,1,12],e:[2027,1,12],noBar:true,dur:'36 hours (hybrid finale)',mode:'Online qualifier, hybrid finale',dl:'2027-01-12',st:'check',dlText:'Registration + Round 1 submission by 12 Jan 2027',fee:'Not stated',team:'Exactly 4 members; inter-college allowed',elig:'Undergrads at colleges in Mumbai, Thane, Palghar or Raigad only; college ID needed at the finale',prize:50000,prizeText:'₹50K – 1L',prizeSub:'pool; 1st/2nd/3rd split not announced',teams:'Not published',tracks:[],rounds:['Round 1: online submission (by 12 Jan)','Grand finale in Mumbai, 7 Feb 2027'],warn:'The Internshala page also shows a <b>Closed</b> label, and a second search found no other listing. Probably not an option.',link:'https://internshala.com/competitions/mumbai-builds-2027-hackathon/',lk:'Listing on Internshala'},
+{id:'hft',name:'Hack For Tomorrow',region:'Kerala',city:'Kochi',venue:'Govt. Model Engineering College, Thrikkakara',org:'Excel, the MEC tech fest',s:[2027,1,2],e:[2027,1,3],dur:'24 hours',mode:'Offline',dl:'2026-12-05',dlText:'Closed on 5 Dec 2026',fee:'—',team:'2–4 members',elig:'Students',prize:30000,prizeText:'₹30,000',prizeSub:'pool',teams:'—',tracks:[],rounds:['24-hour build at MEC, 2–3 Jan'],warn:'Registration has closed. It is the only well-documented Kerala hackathon in January.',link:'https://hft.excelmec.org/',lk:'Official site'},
+{id:'grok',name:'Grok Bot x Cursor Hackathon',region:'Kerala',city:'Kochi',venue:'Varikoli',org:'SpaceXSI community',s:[2027,1,6],e:[2027,1,6],dur:'4 hours (11 AM – 3 PM)',mode:'In-person community meetup',dl:null,st:'check',dlText:'Not published',fee:'Free',team:'Not published',elig:'Not published',prize:0,prizeText:'Not published',prizeSub:'',teams:'Not published',tracks:[],rounds:[],warn:'A short community meetup, not a full hackathon. No prize. Nothing was found for Trivandrum.',link:'https://allai.events/event/grok-bot-x-cursor-hackathon-kochi',lk:'Listing on allai.events'},
+{id:'hackz',name:"HackZ'26",region:'Tamil Nadu',city:'Chennai',venue:'College of Engineering Guindy (CEG), Anna University',org:'CSEA, CEG',s:[2027,1,29],e:[2027,1,30],dur:'24 hours (finale)',mode:'Online Round 1, then offline finale',dl:'2026-12-15',dlText:'Round 1 by 15 Dec 2026',fee:'Not stated',team:'2–4 members',elig:'College students',prize:183000,prizeText:'₹1,83,000',prizeSub:'1st ₹75K · 2nd ₹50K · 3rd ₹25K · women ₹15K · tracks ₹18K',teams:'Top 20 teams reach the finale',tracks:[],rounds:['Round 1: online submission (by 15 Dec)','Top 20 teams shortlisted','24-hour finale at CEG, 29–30 Jan'],warn:'Some listings say ₹1,90,000. Only 20 finalist teams, so the odds of winning something are good. The deadline is <b>tomorrow</b>.',link:'https://unstop.com/hackathons/hackz26-computer-science-and-engineering-association-csea-ceg-anna-university-1776729',lk:'Register on Unstop'},
+{id:'pragyan',name:"Ingenium Pragyan'27",region:'Tamil Nadu',city:'Tiruchirappalli',venue:'NIT Trichy (Pragyan 2027 tech fest)',org:'Pragyan, NIT Trichy',s:[2027,1,17],e:[2027,1,17],dur:'Prototype showcase day',mode:'Abstract round, then offline prototype demo',dl:'2026-12-31',dlText:'Abstract by 31 Dec 2026, 11:59 PM',fee:'Not stated',team:'Not stated',elig:'College students',prize:150000,prizeText:'₹1,50,000',prizeSub:'prizes worth',teams:'Shortlisted from abstracts',tracks:['Hardware hackathon: bring a working prototype'],rounds:['Round 1: abstract (by 31 Dec)','Shortlisted teams demo a finished prototype at Pragyan, 17 Jan'],warn:'This is a hardware event: you build the prototype before you arrive. Pragyan 2026 was in February, and only Unstop gives the 17 Jan date.',link:'https://unstop.com/hackathons/ingenium-pragyan27-hardware-hackathon-national-institute-of-technology-nit-tiruchirappalli-1847928',lk:'Register on Unstop'},
+{id:'hacksprint',name:'Hacksprint 3.0',region:'Tamil Nadu',city:'Coimbatore',venue:'Karpagam Academy of Higher Education (KAHE)',org:'CSE Dept, KAHE with the Metaverse Association',s:[2027,2,5],e:[2027,2,6],dur:'36 hours',mode:'Online idea PPT, then offline finale',dl:'2026-12-28',dlText:'Idea PPT by 28 Dec 2026',fee:'Free to apply; a finale fee is possible (sources differ)',team:'2–5 members',elig:'College students',prize:0,prizeText:'Not announced',prizeSub:'',teams:'Not published',tracks:['AgroTech','EduTech','MedTech','WildVision Tech','Open Innovation'],rounds:['Round 1: online idea PPT (by 28 Dec)','36-hour finale at KAHE, 5–6 Feb'],warn:'One listing gives 29 Jan as the date. Check the official site.',link:'https://www.hacksprint.tech/',lk:'Official site'},
+{id:'overdrive',name:'HackIndia Chennai Overdrive',region:'Tamil Nadu',city:'Namakkal (not Chennai)',venue:'Muthayammal Engineering College, Rasipuram',org:'HackIndia',s:[2027,2,11],e:[2027,2,12],dur:'Not stated',mode:'Online shortlist, then offline',dl:'2027-02-10',dlText:'Closes 10 Feb 2027, 9 AM; 1,000 spots',fee:'Free',team:'2–4 members',elig:'Students',prize:0,prizeText:'Not announced',prizeSub:'',teams:'Shortlisted teams invited offline',tracks:['AI & AI agents','Blockchain / Web3','DeepTech','Hardware / IoT','Open Innovation'],rounds:['Register (by 10 Feb)','Shortlisted teams build on campus, 11–12 Feb'],warn:'Despite the name, the venue is about 350 km from Chennai. One listing calls it virtual.',link:'https://hackindia.org/2027/hackindia-chennai-overdrive-2027',lk:'Register on HackIndia'},
+{id:'simats',name:'HACK 2027',region:'Tamil Nadu',city:'Chennai',venue:'SIMATS Engineering, Saveetha Institute',org:'SIMATS / Saveetha',s:[2027,2,18],e:[2027,2,19],dur:'24 hours',mode:'Online PPT screening, then offline',dl:'2027-01-01',dlText:'1 Jan or 20 Jan 2027 (sources differ); shortlist 25 Jan',fee:'Round 1 free; ₹199 per person for the offline round',team:'2–4 members (official site says 3–4)',elig:'Students, national level',prize:20000,prizeText:'₹20,000+',prizeSub:'for the top 3',teams:'About 75 teams shortlisted',tracks:[],rounds:['Round 1: online idea PPT (by 1 or 20 Jan)','Shortlist of about 75 teams announced 25 Jan','24-hour build at SIMATS, 18–19 Feb'],warn:'Small prize for a paid final round. Plan for the 1 Jan deadline to be safe.',link:'https://unstop.com/hackathons/hack-2027-saveetha-university-1823379',lk:'Register on Unstop'},
+{id:'inceptrix',name:'Inceptrix 3.0',region:'Bengaluru',city:'Bengaluru',venue:'JAIN (Deemed-to-be University), Faculty of Engineering & Technology',org:'FET Tech Council, JAIN University',s:[2027,2,19],e:[2027,2,20],dur:'On-site final',mode:'Online Round 1, then on-site final',dl:'2026-12-24',dlText:'Round 1 (idea, architecture, prototype) by 24 Dec, 5 PM IST',fee:'Free to apply; ₹1,000 per shortlisted team',team:'4–5 members',elig:'College students only',prize:250000,prizeText:'₹2,50,000',prizeSub:'1st ₹1.25L · 2nd ₹75K · 3rd ₹50K',teams:'Finalists announced 10 Jan',tracks:['Theme: "Intelligence Unbound"'],rounds:['Round 1: idea, architecture and prototype on Devpost (by 24 Dec)','Finalists announced 10 Jan; confirm 11–20 Jan','On-site final at JAIN, 19–20 Feb'],warn:'',link:'https://inceptrix-hackathon.devpost.com/',lk:'Register on Devpost'},
+{id:'vibe',name:'AI Vibecoding Hackathon',region:'Bengaluru',city:'Bengaluru',venue:'Not confirmed',org:'Listed as Endangered Developer Foundation with Cohortea (sources differ)',s:[2027,2,21],e:[2027,2,22],dur:'2 days',mode:'In person',dl:null,st:'check',dlText:'Not published',fee:'Free',team:'Not stated',elig:'Not stated',prize:0,prizeText:'Unclear',prizeSub:'pages mention both ₹5L and ₹8L',teams:'Not published',tracks:['AI-assisted "vibe coding"'],rounds:[],warn:'The organiser, dates (21–22 or 21–25 Feb) and prize all conflict. Be careful with this one.',link:'https://luma.com/exx7cd47',lk:'Listing on Luma'},
+{id:'beachhack',name:'BeachHack Season 8',region:'Kerala',city:'Chavakkad, Thrissur',venue:'Nidhi Cottage Homestay, Blangad beach',org:'Christ College of Engineering, Irinjalakuda',s:[2027,2,5],e:[2027,2,7],dur:'36 hours',mode:'Offline, beachside',dl:'2026-12-25',dlText:'Register by 25 Dec 2026, 11:59 PM',fee:'Free',team:'4 members',elig:'Students from any Indian college (Open track)',prize:100000,prizeText:'₹1,00,000',prizeSub:'Open track cash; about ₹9L total incl. ₹7.5L credits',teams:'Not published',tracks:['BeachHack Open (all colleges): ₹1L','HackForChrist (CCE students only): ₹50K'],rounds:['Register on Unstop (by 25 Dec)','36-hour beachside hackathon, 5–7 Feb'],warn:'The best Kerala option for January–February. One aggregator lists travel support, but that is not confirmed.',link:'https://unstop.com/hackathons/beachhack-season-8-christ-college-of-engineering-irinjalakuda-1759192',lk:'Register on Unstop'},
+{id:'shebuilds',name:'She Builds Tech 3.0',region:'Kerala',city:'Kerala',venue:'Not announced',org:'Kerala Startup Mission (KSUM)',s:[2027,1,15],e:[2027,1,15],noBar:true,dur:'20-hour hackathon inside a Jan–Mar programme',mode:'Programme + offline hackathon',dl:null,dlText:'Applications open now; hackathon date not announced',fee:'Free',team:'2–4 members',elig:'Women students only',prize:0,prizeText:'Pre-incubation',prizeSub:'20 winning teams get 2 months at KSUM',teams:'20 winning teams',tracks:['AI'],rounds:['Apply now','Programme runs Jan–Mar 2027, including a 20-hour hackathon'],warn:'Only for teams of women students.',link:'https://shebuildstech.startupmission.in/',lk:'Official site'},
+{id:'impact',name:'ImpactHack 2027',region:'Mumbai',city:'Mumbai',venue:'University of Bristol Mumbai Enterprise Campus',org:'The Hack Collective (Bristol students)',s:[2027,2,13],e:[2027,2,14],dur:'24 hours',mode:'Global hackathon with Bristol and Mumbai hubs',dl:null,st:'check',dlText:'Not published',fee:'Not stated',team:'Not stated',elig:'Students',prize:0,prizeText:'Not published',prizeSub:'',teams:'About 350–500 students across both hubs',tracks:['AI and data science for impact'],rounds:['24-hour build, 13–14 Feb'],warn:'Few details are public yet.',link:'https://impact-hack.com/',lk:'Official site'},
+{id:'devweek',name:'DeveloperWeek 2027 Hackathon',region:'Online',city:'Online',venue:'Devpost (one source says the finale is in Santa Clara)',org:'DeveloperWeek',s:[2027,1,25],e:[2027,2,11],dur:'About 2.5 weeks',mode:'Online',dl:'2027-02-11',dlText:'Submissions close 11 Feb 2027',fee:'Free',team:'Check the official rules',elig:'Adults; India appears eligible (rules not verified)',prize:510000,prizeText:'$6K–12.5K',prizeSub:'$1,000 per sponsor challenge',teams:'571 registered so far',tracks:['Crusoe','Databricks','Spotify','Red Hat (2 winners)','MESCIUS'],rounds:['Build online, 25 Jan – 11 Feb','Round 1 judging: progress, concept, feasibility','Round 2: each sponsor picks its own winner'],warn:'Each sponsor judges its own $1K challenge, so the competition per challenge is smaller than the 571 total. US prizes need a W-8BEN form, or 30% is withheld.',link:'https://developerweek-2027-hackathon.devpost.com/',lk:'Register on Devpost'},
+{id:'aether',name:"Aether '27",region:'Online',city:'Online',venue:'HackIndia',org:'HackIndia',s:[2027,1,4],e:[2027,1,29],dur:'About 3.5 weeks',mode:'Online, vibe coding',dl:null,dlText:'Open now',fee:'Free',team:'1–6 members',elig:'Open',prize:0,prizeText:'Not published',prizeSub:'',teams:'Not published',tracks:['AI-assisted "vibe coding"'],rounds:['Build online, 4–29 Jan'],warn:'',link:'https://hackindia.org/2027/aether-27-indias-biggest-vibe-coding-hackathon',lk:'Register on HackIndia'},
+{id:'hacknation',name:'Hack-Nation Global AI Hackathon 8',region:'Online',city:'Online + hubs',venue:'Online, with in-person hubs',org:'Hack-Nation',s:[2027,2,27],e:[2027,2,28],dur:'2 days',mode:'Online + hubs',dl:null,dlText:'Not published',fee:'Not stated',team:'Not stated',elig:'Global',prize:2550000,prizeText:'$30K+',prizeSub:'cash and credits, split not announced',teams:'Not published',tracks:['AI'],rounds:['Build, 27–28 Feb'],warn:'The cash share of the $30K is not known.',link:'https://www.google.com/search?q=Hack-Nation+Global+AI+Hackathon+8',lk:'Search for it'},
+{id:'kaggle',name:'Kaggle Generalist Gaming Agent',region:'Online',city:'Online',venue:'Kaggle',org:'Kaggle',s:[2027,2,22],e:[2027,2,22],noBar:true,dur:'Competition, final submission 1 Mar',mode:'Online competition',dl:'2027-02-22',dlText:'Entry deadline 22 Feb; final submissions 1 Mar',fee:'Free',team:'Kaggle team rules',elig:'Global',prize:4250000,prizeText:'$50,000',prizeSub:'$16K · $12K · $9K · $7K · $6K',teams:'Usually thousands of entrants',tracks:['Build an agent that plays many games'],rounds:['Enter by 22 Feb','Final submission by 1 Mar'],warn:'A big prize, but Kaggle draws far more competitors than a hackathon.',link:'https://www.kaggle.com/competitions',lk:'Find it on Kaggle'},
+{id:'mlhghw',name:'MLH Global Hack Week',region:'Online',city:'Online',venue:'MLH',org:'Major League Hacking',s:[2027,1,9],e:[2027,1,15],noBar:true,dur:'1 week',mode:'Online',dl:null,st:'soon',dlText:'Expected in January (2026 edition: 9–15 Jan)',fee:'Free',team:'Any',elig:'Global',prize:0,prizeText:'Swag + points',prizeSub:'',teams:'—',tracks:['Daily challenges and workshops'],rounds:[],warn:'Expected, not confirmed. Good for warming up a new team.',link:'https://ghw.mlh.io/',lk:'MLH Global Hack Week'}
+
+];
+const SRC=[['Unstop: DeFy\'27','https://unstop.com/hackathons/defy27-vellore-institute-of-technology-vit-chennai-1806122'],['DeFy\'27 on Devpost','https://defy-27.devpost.com/'],['Unstop: KAIROS 2027','https://unstop.com/hackathons/kairos-2027-kairos-2027-sathyabama-institute-of-science-and-technology-chennai-tamil-nadu-1832179'],['Internshala: KAIROS 2027','https://internshala.com/competitions/kairos-2027-hackathon/'],['KAIROS official site','https://www.kairos2027.in/'],['Hackcelerate \'27','https://www.hackcelerate.org/'],['Hackverse\'27','https://hackverse2027.vercel.app/'],['Unstop: HackNexus\'27','https://unstop.com/hackathons/hacknexus27-kpr-institution-of-engineering-and-technology-1825823'],['KnowAFest: HackNexus\'27','https://www.knowafest.com/event/hacknexus27'],['Reskilll discover','https://reskilll.com/discover'],['HireToday: DevQuest','https://hiretoday.in/competitiondetails/40000229'],['Techsnap: Bangalore','https://techsnap.in/hackathons/city/bangalore'],['Internshala: GHCI 27','https://internshala.com/competitions/ghci-27-hackathon-human-centered-ai/'],['Agri-Tech 2027 site','https://ecesa-agritech2027.vercel.app/'],['Unstop: Agri-Tech 2027','https://unstop.com/hackathons/agri-tech-hackathon-2027-24-hours-to-hack-the-harvest-k-j-somaiya-college-of-engineering-kjsce-vidyavihar-1792152'],['Unstop: Quasar 5.0','https://unstop.com/hackathons/quasar-50-36-hour-international-hackathon-vasantdada-patil-pratishthans-college-of-engineering-and-visual-art-1772406'],['Quasar official site','https://quasar-vppcoe.vercel.app/'],['Unstop: Technova 2027','https://unstop.com/hackathons/technova-2027-burhani-college-mumbai-1786992'],['Technova official site','https://technova2027.in/'],['Internshala: Mumbai Builds','https://internshala.com/competitions/mumbai-builds-2027-hackathon/'],['Hack For Tomorrow','https://hft.excelmec.org/'],['Techsnap: January 2027','https://techsnap.in/hackathons/january-2027']];
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const now=new Date();const today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+const D=a=>new Date(a[0],a[1]-1,a[2]);
+const P=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const fd=d=>d.getDate()+' '+M[d.getMonth()];
+const left=s=>Math.round((P(s)-today)/864e5);
+const status=e=>{if(e.dl&&left(e.dl)<0)return 'closed';if(e.st)return e.st;return 'open'};
+const SL={open:'Open',closed:'Closed',soon:'Opens soon',check:'Unconfirmed'};
+const when=e=>{const a=D(e.s),b=D(e.e);return +a==+b?fd(a)+' 2027':a.getMonth()==b.getMonth()?a.getDate()+'–'+fd(b)+' 2027':fd(a)+' – '+fd(b)+' 2027'};
+const dlLine=e=>{if(!e.dl)return esc(e.dlText);const n=left(e.dl);const t=n<0?'closed':n==0?'today':n==1?'tomorrow':n+' days left';return `<span class="dl${n>=0&&n<=7?' urgent':''}">${fd(P(e.dl))} · ${t}</span><br>${esc(e.dlText)}`};
+
+/* stats */
+const open=E.filter(e=>status(e)=='open');
+const big=Math.max(...open.filter(e=>e.region!='Online').map(e=>e.prize));
+const next=open.filter(e=>e.dl).sort((a,b)=>P(a.dl)-P(b.dl))[0];
+document.getElementById('stats').innerHTML=[
+['r',open.length,'open to register now'],['',E.length,'events tracked'],['r','₹'+(big/1e5).toFixed(1)+'L','biggest open in-person prize'],
+['',next?fd(P(next.dl)):'—','next deadline'+(next?' ('+next.name+')':'')]
+].map(([c,v,l])=>`<div class="${c}"><strong>${esc(v)}</strong><span>${esc(l)}</span></div>`).join('');
+
+/* timeline */
+const tl=E.filter(e=>!e.noBar).sort((a,b)=>D(a.s)-D(b.s));
+const N=59,J1=new Date(2027,0,1),di=d=>Math.round((d-J1)/864e5);
+const ticks=Array.from({length:N},(_,i)=>new Date(2027,0,1+i));
+const key=[0,9,19,31,40,50,58];
+document.getElementById('tl').innerHTML=`<div class="days"><div></div><div class="g">${ticks.map((d,i)=>`<span class="${key.includes(i)?'k':''}">${d.getDate()==1?M[d.getMonth()]+' 1':d.getDate()}</span>`).join('')}</div></div>`+
+tl.map(e=>{const a=D(e.s),b=D(e.e);const sd=Math.max(0,di(a))+1;const ed=Math.min(N-1,di(b))+1;const st=status(e);
+const cls=st=='open'?'':st=='soon'?'soon':'off';const l=(sd-1)/N*100,w=(ed-sd+1)/N*100;
+const note=e.dl?(st=='closed'?'closed':'apply by '+fd(P(e.dl))):(st=='soon'?'opens soon':'');
+return `<div class="row"><div class="n">${esc(e.name)}<small>${esc(e.city)}</small></div><div class="track"><div class="bar ${cls}${sd>38?' flip':''}" style="left:${l}%;width:${w}%">${note?`<em>${esc(note)}</em>`:''}</div></div></div>`}).join('');
+
+/* prizes */
+const pz=E.filter(e=>e.prize>0&&e.region!='Online').sort((a,b)=>b.prize-a.prize);const mx=pz[0].prize;
+document.getElementById('pz').innerHTML=pz.map(e=>{const w=e.prize/mx*100;const off=status(e)=='closed';const lab=esc(e.prizeText)+(off?' · closed':'');
+return `<div class="pr"><div class="n">${esc(e.name)} <span style="color:var(--mut);font-weight:400">${esc(e.city)}</span></div>${w<30?`<div class="b out"><i style="width:${w}%;${off?'background:var(--mut)':''}"></i>${lab}</div>`:`<div class="b${off?' off':''}" style="width:${w}%">${lab}</div>`}</div>`}).join('');
+
+/* cards */
+let reg='all',only=false;let sort='dl';
+try{const s=JSON.parse(localStorage.getItem('hk27')||'{}');reg=s.reg||reg;only=!!s.only;sort=s.sort||sort}catch(x){}
+const rank={open:0,soon:1,check:2,closed:3};
+const card=e=>{const st=status(e);return `<article class="${st}" id="${e.id}">
+<div class="top"><div><h3>${esc(e.name)}</h3><div class="where">${esc(e.venue)} · ${esc(e.city)}, ${esc(e.region)}</div></div><span class="pill ${st}">${SL[st]}</span></div>
+<div class="prize"><strong>${esc(e.prizeText)}</strong><span>${esc(e.prizeSub)}</span></div>
+<dl><dt>When</dt><dd>${when(e)} · ${esc(e.dur)}</dd><dt>Apply by</dt><dd>${dlLine(e)}</dd><dt>Format</dt><dd>${esc(e.mode)}</dd><dt>Team</dt><dd>${esc(e.team)}</dd><dt>Fee</dt><dd>${esc(e.fee)}</dd><dt>Who can join</dt><dd>${esc(e.elig)}</dd><dt>Teams picked</dt><dd>${esc(e.teams)}</dd><dt>Organiser</dt><dd>${esc(e.org)}</dd></dl>
+${e.tracks.length?`<div><div class="sub">Tracks and themes</div><div class="tags">${e.tracks.map(t=>`<span>${esc(t)}</span>`).join('')}</div></div>`:''}
+${e.rounds.length?`<div><div class="sub">How it runs</div><ol>${e.rounds.map(r=>`<li>${esc(r)}</li>`).join('')}</ol></div>`:''}
+${e.warn?`<div class="warn">${e.warn}</div>`:''}
+<a class="go" href="${esc(e.link)}" target="_blank" rel="noopener">${esc(e.lk)} ↗</a></article>`};
+const render=()=>{let l=E.filter(e=>(reg=='all'||e.region==reg)&&(!only||status(e)=='open'));
+l.sort((a,b)=>{if(sort=='prize')return b.prize-a.prize;if(sort=='date')return D(a.s)-D(b.s);
+const ra=rank[status(a)],rb=rank[status(b)];if(ra!=rb)return ra-rb;return (a.dl?P(a.dl):9e15)-(b.dl?P(b.dl):9e15)});
+document.getElementById('cards').innerHTML=l.length?l.map(card).join(''):'<p class="empty">No events match this filter.</p>';
+document.querySelectorAll('button[data-r]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.r==reg));
+document.getElementById('openOnly').setAttribute('aria-pressed',only);document.getElementById('sort').value=sort;
+try{localStorage.setItem('hk27',JSON.stringify({reg,only,sort}))}catch(x){}};
+document.querySelectorAll('button[data-r]').forEach(b=>b.addEventListener('click',()=>{reg=b.dataset.r;render()}));
+document.getElementById('openOnly').addEventListener('click',()=>{only=!only;render()});
+document.getElementById('sort').addEventListener('change',ev=>{sort=ev.target.value;render()});
+render();
+document.getElementById('src').innerHTML=SRC.map(([t,u])=>`<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a></li>`).join('');
+const T=[
+['Kavach',20,'An Android guardian that spots the "digital arrest" scam script (long video call, CBI/ED talk, then a UPI app opens) and interrupts it with a red screen, a spoken warning in the victim\'s language and a family alert.','About ₹3,000 cr lost. The Supreme Court took up the issue on its own in Oct 2025. A Kerala couple lost ₹2.4 cr in 11 days.','HackNexus (cyber), KAIROS, HackIndia Overdrive','A teammate plays a "CBI officer" on video; the moment the UPI app opens, the screen turns red and the "daughter\'s" phone buzzes.','Not needed'],
+['Deposit Shield',21,'Hash-stamped move-in/move-out photos, a rent-agreement clause scanner, and a one-click legal notice plus E-Jagriti consumer complaint.','Viral Bengaluru deposit fights. Karnataka has no legal cap on deposits.','DeFy\'27 (Web3), DevQuest Web3, Quasar','The landlord claims ₹14K for a crack; the move-in photo with an on-chain timestamp shows it was already there.','Not needed'],
+['Mismatch Pre-flight',19,'Drop in your EPF passbook, AIS and Form 16. It flags every field where the government datasets disagree, picks the right claim form and drafts the grievance.','EPF rejections over name/DOB mismatches; 2025 income-tax refund delays.','Quasar 5.0, HackZ, HACK 2027','Three files in, three red flags out within 10 seconds, plus a printable grievance.','Not needed (everything stays local)'],
+['Paisa-Wapas',20,'Reads bank SMS to catch failed UPI debits, runs RBI\'s T+1 clock, works out the ₹100/day compensation owed and files the complaints.','RBI turnaround rules exist but users rarely claim. DPI hackathons ask for exactly this assistant.','Quasar, DevQuest AI, HackIndia','"Your bank owes you ₹500", and the complaint gets filed.','Not needed'],
+['Ghost-Fix Auditor',20,'Re-photograph a "resolved" pothole from the same spot. Vision compares before and after, catches fake closures, auto-appeals and ranks wards.','Bengaluru Sahaaya complaints closed without any work done; the pothole app is rated 1.7 stars.','HackZ\'26, Hackverse, KAIROS, ImpactHack','"Resolved" turns into "Ghost fix, high confidence", and the ward\'s score drops.','Not needed'],
+['Vellam Watch',19,'Tamil voice notes about flooding are transcribed and mapped onto an OSM flood layer, and ambulance routes are redrawn around flooded roads. An ESP32 water gauge is optional.','Real dataset: 168 Chennai flood reports (2025). OSM recorded 832 flooded roads.','HackZ, Hacksprint, KAIROS, Pragyan (gauge)','A Tamil voice note arrives, a road turns red, and the ambulance route redraws live.','Only if you build the sensor gauge'],
+['Mandi Net-Realisation',19,'A voice advisor that ranks markets by the cash the farmer actually gets after transport, commission and spoilage, not by headline price.','Agmarknet data gaps and delays; Kerala\'s SIH farmer-advisory problem.','KJSCE Agri-Tech (₹3.5L), Hacksprint AgroTech','The nearest mandi drops to third once costs are subtracted; the app speaks the winner in Marathi.','Not needed'],
+['JalAudit',19,'An ESP32 sensor in the sump measures the litres each tanker actually delivered and audits the bill against Bengaluru\'s ₹1,290-per-12KL cap.','Private tankers charge up to ₹3,000; the earlier price cap was barely enforced.','Pragyan Ingenium (hardware), DevQuest Hardware','Pour water into a model tank: "12KL billed, 9KL measured, bill above the cap".','Useful: a real sensor at home streams over the tailnet to the venue'],
+['OTP-Access',19,'A computer-use agent walks banking-app login, OTP and CAPTCHA flows the way a blind TalkBack user would, and cites the Indian accessibility law each failure breaks.','Delhi HC notice to Swiggy and Zepto (2025). CAPTCHA and OTP are the top barriers for blind users.','DeveloperWeek (online), HackIndia AI agents, ImpactHack','TalkBack says only "edit box" on the OTP field, and a cited violation appears.','Not needed'],
+['Agent ATC',18,'"Air-traffic control" for parallel AI coding agents: file leases over MCP, conflict prediction, a record of which agent wrote each line, and token budgets.','Many 2025–26 Hacker News threads about agents overwriting each other; MCP costs about 3,600 tokens per turn.','DeveloperWeek, Hack-Nation 8, KAIROS (AWS)','Three agents on three laptops; the second one is denied a lease and rerouted live.','Essential: three agents on three machines over Tailscale']
+];
+const PL=[['15 Dec','HackZ\'26 Round 1','Ghost-Fix Auditor (Vellam Watch as backup)'],['15 Dec','DeFy\'27 Round 1 (check it is still open)','Deposit Shield, anchored on-chain'],['27 Dec','KJSCE Agri-Tech: abstract + 5–7 min video','Mandi Net-Realisation; start the video by 20 Dec'],['28 Dec','KAIROS 2027','Kavach, or Agent ATC on AWS AgentCore'],['28 Dec','Hacksprint 3.0','Vellam Watch or Mandi'],['31 Dec','Ingenium Pragyan\'27 (hardware)','JalAudit; the prototype is due 17 Jan'],['31 Dec','Quasar 5.0','Mismatch Pre-flight or Paisa-Wapas'],['1 Jan','HACK 2027 (SIMATS)','Paisa-Wapas or Ghost-Fix'],['10 Jan','DevQuest 2027','JalAudit (hardware) or Deposit Shield (Web3)'],['25 Jan','Hackverse\'27','Vellam Watch or Ghost-Fix'],['11 Feb','DeveloperWeek (online)','Agent ATC or OTP-Access, aimed at one $1K sponsor challenge'],['10 Feb','HackIndia Overdrive','Kavach or OTP-Access'],['27 Feb','Hack-Nation 8 (online)','Agent ATC']];
+document.getElementById('tp').innerHTML=T.map(([n,sc,p,ev,fit,demo,mesh],i)=>`<article><div class="top"><h3>${i+1}. ${esc(n)}</h3><div class="sc"><strong>${sc}</strong><span>/25</span></div></div><p>${esc(p)}</p><p><span class="k">Evidence:</span> ${esc(ev)}</p><p><span class="k">Best events:</span> ${esc(fit)}</p><p><span class="k">Demo moment:</span> ${esc(demo)}</p><div class="mesh"><span class="k">Tailscale three-agent setup:</span> ${esc(mesh)}</div></article>`).join('');
+document.getElementById('plan').innerHTML=PL.map(([d,e,t])=>`<div><b>${esc(d)}</b><span>${esc(e)}</span><span>${esc(t)}</span></div>`).join('');
+}
+</script>
+</body>
+</html>
