@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Top hackathons to enter</title>
+<meta name="claude:search" content="A ranked list of the ten best hackathons to enter in January and February 2027 for student teams in South India, Bengaluru and Mumbai, plus one online. Each entry shows the venue, city, prize money, event dates and a live countdown to the registration deadline. Styled like a bright college-fest poster in pink and turmeric with large rank numerals.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;800;900&family=Instrument+Sans:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;
+--paper:light-dark(#ffffff,#16101c);--ink:light-dark(#191226,#f6eef6);--soft:light-dark(#5f566b,#b9adc3);
+--pink:#d6246e;--pinkdeep:light-dark(#b8175a,#8f1046);--tur:#f4b400;--line:light-dark(#ecdfe8,#2e2236);--wash:light-dark(#fbeef4,#221827)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+a:focus-visible{outline:3px solid var(--tur);outline-offset:3px}
+.wrap{max-width:1120px;margin-inline:auto;padding-inline:max(5vw,18px)}
+.disp{font-family:"Big Shoulders Display",Impact,sans-serif}
+
+/* hero */
+.hero{background:var(--pink);color:#fff;padding-block:clamp(28px,5vw,56px) clamp(36px,6vw,72px);position:relative;overflow:hidden}
+.hero .top{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap}
+.hero h1{font-family:"Big Shoulders Display",Impact,sans-serif;font-weight:800;font-size:clamp(34px,5vw,52px);line-height:1.02;margin:0;letter-spacing:.005em;max-width:16ch}
+.hero .asof{font-size:15px;opacity:.85}
+.lead{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(12px,3vw,40px);align-items:end;margin-top:clamp(28px,5vw,56px)}
+.big1{font-family:"Big Shoulders Display",Impact,sans-serif;font-weight:900;font-size:clamp(160px,30vw,340px);line-height:.78;color:var(--tur);margin:0;text-shadow:6px 6px 0 var(--pinkdeep)}
+.lead h2{font-family:"Big Shoulders Display",Impact,sans-serif;font-weight:800;font-size:clamp(40px,6vw,72px);line-height:.95;margin:0 0 10px}
+.lead .place{font-size:19px;font-weight:500;margin:0}
+.lead .why{margin:14px 0 0;max-width:52ch;opacity:.92}
+.facts{display:flex;flex-wrap:wrap;gap:12px 36px;margin-top:22px;align-items:flex-end}
+.facts div{display:flex;flex-direction:column}
+.facts small{font-size:14px;opacity:.85}
+.facts strong{font-family:"Big Shoulders Display",Impact,sans-serif;font-weight:800;font-size:clamp(28px,3.4vw,40px);line-height:1}
+.go{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;font-weight:600;text-decoration:none;border-radius:999px}
+.hero .go{background:#fff;color:var(--pinkdeep)}
+.hero .go:hover{background:var(--tur);color:var(--ink)}
+.clock{font-weight:600}
+.hero .clock{background:var(--tur);color:var(--ink);padding:2px 10px;border-radius:999px;font-size:15px}
+
+/* list */
+.list{padding-block:clamp(24px,4vw,48px) clamp(32px,5vw,64px)}
+.list ol{list-style:none;margin:0;padding:0}
+.list li{display:grid;grid-template-columns:clamp(72px,11vw,128px) minmax(0,1fr) auto;gap:clamp(12px,2.4vw,32px);align-items:center;padding-block:clamp(18px,2.4vw,28px);border-top:2px solid var(--line)}
+.list li:last-child{border-bottom:2px solid var(--line)}
+.rk{font-family:"Big Shoulders Display",Impact,sans-serif;font-weight:900;font-size:clamp(64px,9vw,112px);line-height:.8;color:transparent;-webkit-text-stroke:2px var(--pink);text-align:right}
+.list h3{font-family:"Big Shoulders Display",Impact,sans-serif;font-weight:800;font-size:clamp(28px,3.2vw,38px);line-height:1;margin:0 0 6px}
+.list .place{margin:0;font-weight:500}
+.list .why{margin:6px 0 0;color:var(--soft);font-size:16px;max-width:60ch}
+.when{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:10px;font-size:15px;color:var(--soft)}
+.when .clock{color:var(--pinkdeep)}
+.when .clock.hot{background:var(--tur);color:#191226;padding:0 8px;border-radius:999px}
+.when .clock.shut{color:var(--soft);text-decoration:line-through}
+.side{text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.prize{font-family:"Big Shoulders Display",Impact,sans-serif;font-weight:800;font-size:clamp(30px,3.6vw,44px);line-height:1;color:var(--pink);white-space:nowrap}
+.prize small{display:block;font-family:"Instrument Sans",system-ui,sans-serif;font-weight:500;font-size:14px;color:var(--soft);margin-top:4px;white-space:normal}
+.list .go{border:2px solid var(--ink);min-height:44px;font-size:15px;padding:0 16px}
+.list .go:hover{background:var(--ink);color:var(--paper)}
+
+.note{background:var(--wash);padding-block:28px;font-size:15px;color:var(--soft)}
+.note p{margin:0;max-width:70ch}
+
+@media(max-width:700px){
+ .lead{grid-template-columns:minmax(0,1fr)}
+ .big1{font-size:150px}
+ .list li{grid-template-columns:64px minmax(0,1fr);align-items:start}
+ .side{grid-column:2;align-items:flex-start;text-align:left;flex-direction:row;flex-wrap:wrap;align-items:center;gap:14px}
+ .rk{font-size:64px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .big1{animation:drop .7s cubic-bezier(.2,.8,.2,1.1) both}
+ @keyframes drop{from{transform:translateY(-30%);opacity:0}to{transform:none;opacity:1}}
+ .go{transition:background .15s,color .15s}
+}
+</style>
+</head>
+<body>
+<header class="hero">
+ <div class="wrap">
+  <div class="top">
+   <h1>The hackathons worth your January and February</h1>
+   <span class="asof">Ranked for student teams in Chennai, Kochi, Bengaluru and Mumbai</span>
+  </div>
+  <div class="lead" id="lead"></div>
+ </div>
+</header>
+
+<main class="list">
+ <div class="wrap"><ol id="rest"></ol></div>
+</main>
+
+<footer class="note">
+ <div class="wrap">
+  <p>Details come from Unstop, Devfolio and Devpost listings checked on 14 Dec 2026. Organisers change deadlines and prizes, so open the registration page before you apply. The countdowns use your device's date.</p>
+ </div>
+</footer>
+
+<script>
+{
+const H=[
+{n:"HackZ'26",p:"College of Engineering Guindy, Anna University",c:"Chennai",pz:"₹1.83L",ps:"₹75K first, ₹50K second, ₹25K third",w:"Only 20 teams reach the final, so a good idea has real odds. Security-themed tracks.",d:"29–30 Jan",dl:"2026-12-15",dt:"10:00 AM IST",u:"https://unstop.com/hackathons/hackz26-computer-science-and-engineering-association-csea-ceg-anna-university-1776729"},
+{n:"Agri-Tech Hackathon",p:"K. J. Somaiya School of Engineering, Vidyavihar",c:"Mumbai",pz:"₹3.5L",ps:"Free to enter, teams of 3–4",w:"Farm problems from KJ Somaiya's sugarcane research institute. Round 1 needs an abstract and a short video.",d:"28–29 Jan",dl:"2026-12-27",u:"https://unstop.com/hackathons/agri-tech-hackathon-2027-24-hours-to-hack-the-harvest-k-j-somaiya-college-of-engineering-kjsce-vidyavihar-1792152"},
+{n:"Inceptrix 3.0",p:"JAIN University, Faculty of Engineering",c:"Bengaluru",pz:"₹2.5L",ps:"₹1.25L first. Teams of 4–5",w:"The biggest Bengaluru pool, but you need a fourth teammate. ₹1,000 per team if shortlisted.",d:"19–20 Feb",dl:"2026-12-24",dt:"5:00 PM IST",u:"https://inceptrix-hackathon.devpost.com/"},
+{n:"DevQuest 2027",p:"CMR University",c:"Bengaluru",pz:"₹2L",ps:"30-hour build",w:"Tracks for AI, Web3 and hardware, so an ML team with one hardware builder fits well.",d:"22–23 Jan",dl:"2027-01-10",u:"https://reskilll.com/discover"},
+{n:"Quasar 5.0",p:"VPPCOE & Visual Arts, Sion",c:"Mumbai",pz:"₹1.5L",ps:"Free, 36 hours",w:"Five problem statements with prize money split across them. Listings disagree on the deadline, so treat it as 21 Dec.",d:"23–24 Jan",dl:"2026-12-21",u:"https://unstop.com/hackathons/quasar-50-36-hour-international-hackathon-vasantdada-patil-pratishthans-college-of-engineering-and-visual-art-1772406"},
+{n:"Ingenium Pragyan'27",p:"NIT Trichy, during the Pragyan tech fest",c:"Tiruchirappalli",pz:"₹1.5L",ps:"Hardware only",w:"Send an abstract now, then bring a working prototype to the fest.",d:"17 Jan",dl:"2026-12-31",u:"https://unstop.com/hackathons/ingenium-pragyan27-hardware-hackathon-national-institute-of-technology-nit-tiruchirappalli-1847928"},
+{n:"BeachHack Season 8",p:"A beachside homestay at Blangad, Chavakkad",c:"Thrissur, Kerala",pz:"₹1L",ps:"Cash, plus about ₹7.5L in credits",w:"The best Kerala event this season: 36 hours by the sea. Teams of exactly four.",d:"5–7 Feb",dl:"2026-12-25",u:"https://unstop.com/hackathons/beachhack-season-8-christ-college-of-engineering-irinjalakuda-1759192"},
+{n:"KAIROS 2027",p:"Sathyabama Indoor Stadium",c:"Chennai",pz:"₹1L",ps:"Run by an AWS student group",w:"48 hours, so there's room for a heavier build. The top 75 teams make the final.",d:"22–24 Jan",dl:"2026-12-28",u:"https://unstop.com/hackathons/kairos-2027-kairos-2027-sathyabama-institute-of-science-and-technology-chennai-tamil-nadu-1832179"},
+{n:"Hackverse'27",p:"SRM Institute, Ramapuram campus",c:"Chennai",pz:"₹1L+",ps:"Free, teams of 2–4",w:"Seven tracks and a late deadline, a good second shot if an earlier final doesn't work out.",d:"31 Jan–1 Feb",dl:"2027-01-25",u:"https://hackverse2027.vercel.app/"},
+{n:"DeveloperWeek Hackathon",p:"Devpost",c:"online, from anywhere",pz:"$1K",ps:"per sponsor challenge, five sponsors",w:"Each sponsor judges its own challenge, so the field for each prize is small. US prizes need a W-8BEN form.",d:"25 Jan–11 Feb",dl:"2027-02-11",u:"https://developerweek-2027-hackathon.devpost.com/"}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const now=new Date(),today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+const M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const P=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const clock=e=>{const d=P(e.dl),n=Math.round((d-today)/864e5),day=d.getDate()+' '+M[d.getMonth()]+(e.dt?', '+e.dt:'');
+ if(n<0)return{t:'Registration closed '+day,c:'shut'};
+ if(n==0)return{t:'Closes today'+(e.dt?' at '+e.dt:''),c:'hot'};
+ if(n==1)return{t:'Closes tomorrow'+(e.dt?' at '+e.dt:''),c:'hot'};
+ return{t:'Apply by '+day+', '+n+' days left',c:n<=7?'hot':''}};
+const go=e=>`<a class="go" href="${esc(e.u)}" target="_blank" rel="noopener">Register</a>`;
+const f=H[0],k=clock(f);
+document.getElementById('lead').innerHTML=`<p class="big1" aria-label="Rank 1">1</p><div>
+<h2>${esc(f.n)}</h2><p class="place">${esc(f.p)}, ${esc(f.c)}</p><p class="why">${esc(f.w)}</p>
+<div class="facts"><div><small>Prize pool</small><strong>${esc(f.pz)}</strong></div><div><small>Final</small><strong>${esc(f.d)}</strong></div>
+<div><small>Round 1</small><span class="clock">${esc(k.t)}</span></div>${go(f)}</div></div>`;
+document.getElementById('rest').innerHTML=H.slice(1).map((e,i)=>{const c=clock(e);return `<li>
+<div class="rk" aria-label="Rank ${i+2}">${i+2}</div>
+<div><h3>${esc(e.n)}</h3><p class="place">${esc(e.p)}, ${esc(e.c)}</p><p class="why">${esc(e.w)}</p>
+<div class="when"><span>Event ${esc(e.d)}</span><span class="clock ${c.c}">${esc(c.t)}</span></div></div>
+<div class="side"><div class="prize">${esc(e.pz)}<small>${esc(e.ps)}</small></div>${go(e)}</div></li>`}).join('');
+}
+</script>
+</body>
+</html>
