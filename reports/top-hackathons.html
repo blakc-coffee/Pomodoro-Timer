@@ -4,108 +4,118 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Top hackathons to enter</title>
-<meta name="claude:search" content="A browsable list of about twenty hackathons to enter in January and February 2027 for student teams in Tamil Nadu, Kerala, Bengaluru and Mumbai, plus online events. Switch between card and list views, filter by region, and sort by recommendation, closing date or prize. Each event shows venue, city, prize money, dates, team size, fee and a live registration countdown, in a deep teal and coral theme.">
+<meta name="claude:search" content="About twenty hackathons to enter in January and February 2027 for student teams in Tamil Nadu, Kerala, Bengaluru and Mumbai, plus online events, drawn as hanging lanyard badges. Switch between badge and list views, filter by region, sort by recommendation, closing date, prize or event date. Each badge shows venue, city, prize, dates, team size, fee and a live registration countdown.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Inter+Tight:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,500..800&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
 <style>
 :root{color-scheme:light dark;
---bg:light-dark(#ffffff,#081c1f);--ink:light-dark(#0f2a2d,#e8f3f2);--soft:light-dark(#4f6a6c,#9db8b8);
---teal:#0b5d63;--tealdk:#073f44;--coral:#ff5a3c;--coralink:light-dark(#d93a1d,#ff7a60);
---card:light-dark(#ffffff,#0e2c30);--edge:light-dark(#d7e6e5,#1d4449);--chip:light-dark(#eef5f4,#143a3f);--sun:#ffd166;
---clk:light-dark(#0b5d63,#7fd1cc)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+--page:light-dark(#e9e7f2,#17142b);--ink:light-dark(#1d1838,#ecebf6);--soft:light-dark(#5c5878,#a9a5c6);
+--badge:light-dark(#ffffff,#24203f);--rule:light-dark(#d6d3e6,#3a3560);--hi:#f5e663;--hiink:#2a2500;
+--tn:#e0447a;--kl:#2f9e5b;--blr:#5b4bdb;--mum:#e07a12;--on:#3a86c8}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Inter Tight",system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--page);color:var(--ink);font:17px/1.5 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
 a{color:inherit}
-:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
-.wrap{max-width:1200px;margin-inline:auto;padding-inline:max(4vw,16px)}
+:focus-visible{outline:3px solid var(--blr);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1180px;margin-inline:auto;padding-inline:max(4vw,16px)}
+.disp{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-variation-settings:"wdth" 78}
 
-header{background:var(--teal);color:#fff;padding-block:clamp(28px,4.5vw,52px) 0;background-image:radial-gradient(circle at 92% -20%,#137a80 0 30%,transparent 31%),radial-gradient(circle at 80% 140%,#0e6b71 0 22%,transparent 23%)}
-h1{font-family:Unbounded,system-ui,sans-serif;font-weight:700;font-size:clamp(30px,4.4vw,48px);line-height:1.06;margin:0;max-width:18ch;letter-spacing:-.01em}
-.sub{margin:12px 0 0;max-width:58ch;color:#cfe7e6;font-size:17px}
-.sub b{color:var(--sun);font-weight:600}
+header{padding-block:clamp(36px,6vw,72px) 8px}
+h1{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-variation-settings:"wdth" 75;font-weight:800;font-size:clamp(44px,7.5vw,92px);line-height:.92;letter-spacing:-.02em;margin:0;max-width:12ch}
+.lede{margin:18px 0 0;max-width:54ch;color:var(--soft)}
+.lede mark{background:var(--hi);color:var(--hiink);padding:0 4px;border-radius:3px}
 
-.bar{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;padding-block:22px 18px;margin-top:20px;border-top:1px solid #ffffff2a}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chips button,.seg button{font:inherit;font-size:15px;min-height:42px;padding:0 15px;border-radius:999px;border:1.5px solid #ffffff55;background:transparent;color:#fff;cursor:pointer}
-.chips button[aria-pressed=true]{background:#fff;color:var(--tealdk);border-color:#fff;font-weight:600}
-.chips button:hover{border-color:#fff}
-.right{margin-left:auto;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-select{font:inherit;font-size:16px;min-height:42px;padding:0 12px;border-radius:999px;border:1.5px solid #ffffff55;background:var(--tealdk);color:#fff}
-.seg{display:inline-flex;border:1.5px solid #ffffff55;border-radius:999px;padding:3px}
-.seg button{border:0;min-height:36px;padding:0 14px}
-.seg button[aria-pressed=true]{background:var(--coral);color:#fff;font-weight:600}
-.count{font-size:15px;color:#cfe7e6}
+.controls{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;margin-top:28px;padding-block:14px;border-block:2px solid var(--ink);border-bottom-width:6px}
+.regions{display:flex;flex-wrap:wrap;gap:6px}
+.regions button{font:inherit;font-size:16px;min-height:44px;padding:0 14px 0 12px;border:0;border-radius:6px;background:transparent;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.regions button i{width:10px;height:10px;border-radius:50%;background:var(--c,var(--ink))}
+.regions button[aria-pressed=true]{background:var(--ink);color:var(--page)}
+.regions button:hover:not([aria-pressed=true]){background:var(--rule)}
+.tools{margin-left:auto;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.tools label{color:var(--soft);font-size:16px}
+select{font:inherit;font-size:16px;min-height:44px;padding:0 10px;border:2px solid var(--ink);border-radius:6px;background:var(--badge);color:var(--ink)}
+.view{display:inline-flex;border:2px solid var(--ink);border-radius:6px;overflow:hidden}
+.view button{font:inherit;font-size:16px;min-height:40px;padding:0 14px;border:0;background:var(--badge);color:var(--ink);cursor:pointer}
+.view button[aria-pressed=true]{background:var(--ink);color:var(--page)}
+.count{color:var(--soft);font-size:16px}
 
-main{padding-block:28px 56px}
+main{padding-block:0 72px}
 
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:18px}
-.card{background:var(--card);border:1.5px solid var(--edge);border-radius:18px;padding:20px 20px 18px;display:flex;flex-direction:column;gap:12px}
-.card.top{border-color:var(--coral);box-shadow:0 0 0 1px var(--coral) inset}
-.city{align-self:flex-start;font-size:14px;font-weight:600;padding:3px 10px;border-radius:999px;color:#fff}
-.r-tn{background:#0b5d63}.r-kl{background:#2b8a3e}.r-blr{background:#6741d9}.r-mum{background:#c2255c}.r-on{background:#495057}
-.card h2{font-family:Unbounded,system-ui,sans-serif;font-weight:700;font-size:21px;line-height:1.15;margin:0}
-.venue{margin:0;color:var(--soft);font-size:15px}
-.prize{font-family:Unbounded,system-ui,sans-serif;font-weight:700;font-size:30px;line-height:1;color:var(--coralink)}
-.prize small{display:block;font-family:"Inter Tight",system-ui,sans-serif;font-weight:500;font-size:14px;color:var(--soft);margin-top:6px}
+/* badges hanging from a rail */
+.rack{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:64px 26px;padding-top:56px}
+.badge{position:relative;background:var(--badge);border-radius:16px;display:flex;flex-direction:column;box-shadow:0 1px 0 var(--rule),0 14px 28px -18px light-dark(#3b3270aa,#000c);transform:rotate(var(--tilt,0deg))}
+.badge::before{content:"";position:absolute;left:50%;top:-56px;width:26px;height:58px;margin-left:-13px;background:var(--strap,var(--rule));border-radius:2px;
+ background-image:repeating-linear-gradient(0deg,transparent 0 6px,#ffffff22 6px 8px)}
+.badge::after{content:"";position:absolute;left:50%;top:14px;width:44px;height:9px;margin-left:-22px;border-radius:5px;background:var(--page);box-shadow:inset 0 1px 2px #0003}
+.badge.pick{--strap:var(--hi)}
+.pickmark{position:absolute;top:-40px;left:calc(50% + 20px);font-size:14px;font-weight:700;background:var(--hi);color:var(--hiink);padding:2px 8px;border-radius:4px;white-space:nowrap}
+.body{padding:40px 22px 18px;display:flex;flex-direction:column;gap:10px;flex:1}
+.badge h2{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-variation-settings:"wdth" 75;font-weight:800;font-size:34px;line-height:.95;letter-spacing:-.01em;margin:0}
+.venue{margin:0;color:var(--soft);font-size:15px;line-height:1.35}
+.prize{margin-top:6px;font-family:"Bricolage Grotesque",system-ui,sans-serif;font-weight:700;font-size:26px;line-height:1}
+.prize span{display:block;font-family:"Atkinson Hyperlegible",system-ui,sans-serif;font-weight:400;font-size:15px;color:var(--soft);margin-top:4px}
 .why{margin:0;font-size:15px}
-.tags{display:flex;flex-wrap:wrap;gap:6px}
-.tags span{font-size:14px;background:var(--chip);padding:4px 10px;border-radius:8px}
-.foot{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding-top:12px;border-top:1px dashed var(--edge)}
-.clock{font-size:14px;font-weight:600;color:var(--clk)}
-.clock.hot{background:var(--sun);color:#3b2a00;padding:2px 9px;border-radius:999px}
-.clock.shut,.clock.soon{color:var(--soft)}
-.go{display:inline-flex;align-items:center;min-height:42px;padding:0 16px;border-radius:999px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:600;font-size:15px}
-.go:hover{background:var(--coral);color:#fff}
-.card.closed,.row.closed{opacity:.6}
+.facts{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 0;padding:0;list-style:none}
+.facts li{font-size:14px;border:1.5px solid var(--rule);border-radius:4px;padding:2px 8px}
+.when{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding-top:8px}
+.clock{font-size:15px;font-weight:700}
+.clock.hot{background:var(--hi);color:var(--hiink);padding:1px 6px;border-radius:3px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.clock.quiet{font-weight:400;color:var(--soft)}
+.go{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:var(--ink);color:var(--page);text-decoration:none;font-weight:700;font-size:15px}
+.go:hover{background:var(--c)}
+.stripe{background:var(--c);color:#fff;border-radius:0 0 16px 16px;padding:10px 22px;font-family:"Bricolage Grotesque",system-ui,sans-serif;font-variation-settings:"wdth" 85;font-weight:700;font-size:20px;display:flex;justify-content:space-between;gap:10px}
+.stripe small{font-family:"Atkinson Hyperlegible",system-ui,sans-serif;font-weight:400;font-size:14px;opacity:.9;align-self:center}
+.badge.closed{filter:grayscale(1);opacity:.55}
 
-.tbl{border:1.5px solid var(--edge);border-radius:18px;overflow:hidden;background:var(--card)}
-.row{display:grid;grid-template-columns:minmax(0,2.4fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1.3fr) auto;gap:14px;align-items:center;padding:14px 18px;border-top:1px solid var(--edge)}
+/* list: check-in sheet */
+.sheet{margin-top:24px;background:var(--badge);border-radius:12px;overflow:hidden}
+.row{display:grid;grid-template-columns:minmax(0,2.3fr) minmax(0,1fr) minmax(0,1.4fr) auto;gap:16px;align-items:center;padding:14px 20px 14px 24px;border-top:1.5px solid var(--rule);border-left:8px solid var(--c)}
 .row:first-child{border-top:0}
-.row.head{background:var(--chip);font-size:14px;color:var(--soft);font-weight:600;padding-block:10px}
-.row h2{font-family:Unbounded,system-ui,sans-serif;font-weight:700;font-size:16px;margin:0 0 2px}
+.row.head{border-left-color:transparent;font-size:15px;color:var(--soft);padding-block:10px}
+.row h2{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-variation-settings:"wdth" 78;font-weight:800;font-size:23px;line-height:1;margin:0 0 4px}
 .row .venue{font-size:14px}
-.row .pz{font-family:Unbounded,system-ui,sans-serif;font-weight:700;color:var(--coralink);font-size:18px}
+.row .pz{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-weight:700;font-size:21px}
+.row .pz small{display:block;font-family:"Atkinson Hyperlegible",system-ui,sans-serif;font-weight:400;font-size:14px;color:var(--soft)}
 .row .dt{font-size:15px}
-.row .go{min-height:40px;padding:0 14px}
-.empty{color:var(--soft);padding:24px 0}
+.row.closed{opacity:.5}
+.tag{display:inline-block;font-size:13px;font-weight:700;background:var(--hi);color:var(--hiink);padding:0 6px;border-radius:3px;margin-left:6px;vertical-align:4px}
+.empty{color:var(--soft);padding:40px 0}
 
-footer{background:var(--chip);color:var(--soft);font-size:15px;padding-block:24px}
-footer p{margin:0;max-width:72ch}
+footer{padding-block:28px 40px;color:var(--soft);font-size:15px;border-top:2px solid var(--ink)}
+footer p{margin:0;max-width:70ch}
 
 @media(max-width:760px){
- .right{margin-left:0}
+ .tools{margin-left:0}
  .row{grid-template-columns:minmax(0,1fr) auto;gap:6px 12px}
  .row.head{display:none}
- .row .c-city,.row .c-date{grid-column:1;font-size:14px;color:var(--soft)}
- .row .pz{grid-column:2;grid-row:1;text-align:right}
- .row .go{grid-column:2;grid-row:2 / span 2;align-self:center}
+ .row .pz{grid-column:1}
+ .row .c-date{grid-column:1}
+ .row .go{grid-column:2;grid-row:1 / span 3;align-self:center}
+ .badge{--tilt:0deg !important;transform:none}
 }
-@media(prefers-reduced-motion:no-preference){.go,.chips button{transition:background .15s,color .15s}}
+@media(prefers-reduced-motion:no-preference){
+ .rack .badge{animation:swing .7s cubic-bezier(.3,1.6,.5,1) both;transform-origin:50% -56px;animation-delay:calc(var(--i)*40ms)}
+ @keyframes swing{from{transform:rotate(calc(var(--tilt,0deg) + 5deg))}to{transform:rotate(var(--tilt,0deg))}}
+}
 </style>
 </head>
 <body>
-<header>
- <div class="wrap">
-  <h1>Hackathons you can still enter</h1>
-  <p class="sub">January and February 2027, in person around Chennai, Kochi, Bengaluru and Mumbai, plus a few online. Recommended picks come first, and <b>yellow means the deadline is within a week</b>.</p>
-  <div class="bar">
-   <div class="chips" role="group" aria-label="Filter by region" id="chips"></div>
-   <div class="right">
-    <span class="count" id="count"></span>
-    <label for="sort" class="count">Sort</label>
-    <select id="sort"><option value="rec">Recommended</option><option value="dl">Closing soonest</option><option value="pz">Biggest prize</option><option value="ev">Event date</option></select>
-    <div class="seg" role="group" aria-label="View">
-     <button id="vCard" aria-pressed="true">Cards</button><button id="vList" aria-pressed="false">List</button>
-    </div>
-   </div>
+<header class="wrap">
+ <h1>Hackathons you can still get into</h1>
+ <p class="lede">January and February 2027, around Chennai, Kochi, Bengaluru and Mumbai, plus some online. Our picks come first. <mark>Highlighted</mark> deadlines close within a week.</p>
+ <div class="controls">
+  <div class="regions" role="group" aria-label="Filter by region" id="regions"></div>
+  <div class="tools">
+   <span class="count" id="count"></span>
+   <label for="sort">Sort by</label>
+   <select id="sort"><option value="rec">Our picks</option><option value="dl">Closing soonest</option><option value="pz">Biggest prize</option><option value="ev">Event date</option></select>
+   <div class="view" role="group" aria-label="View"><button id="vCard" aria-pressed="true">Badges</button><button id="vList" aria-pressed="false">List</button></div>
   </div>
  </div>
 </header>
 
-<main><div class="wrap" id="out"></div></main>
+<main class="wrap" id="out"></main>
 
-<footer><div class="wrap"><p>Details come from Unstop, Devfolio, Devpost and college listings checked on 14 Dec 2026. Listings sometimes disagree, so open the registration page before you apply. Countdowns use your device's date.</p></div></footer>
+<footer class="wrap"><p>Details come from Unstop, Devfolio, Devpost and college listings checked on 14 Dec 2026. Listings sometimes disagree, so open the registration page before you apply. Countdowns use your device's date.</p></footer>
 
 <script>
 {
@@ -120,65 +130,73 @@ const E=[
 {n:"KAIROS 2027",r:"tn",c:"Chennai",p:"Sathyabama Indoor Stadium",pz:"₹1L",v:100000,ps:"Run by an AWS student group",w:"48 hours, so there's room for a heavier build. 75 teams reach the final.",s:"2027-01-22",d:"22–24 Jan",dl:"2026-12-28",tm:"3–6",fee:"Free",u:"https://unstop.com/hackathons/kairos-2027-kairos-2027-sathyabama-institute-of-science-and-technology-chennai-tamil-nadu-1832179"},
 {n:"Hackverse'27",r:"tn",c:"Chennai",p:"SRM Institute, Ramapuram campus",pz:"₹1L+",v:100000,ps:"Seven tracks",w:"Late deadline, a good second shot if an earlier final doesn't work out.",s:"2027-01-31",d:"31 Jan–1 Feb",dl:"2027-01-25",tm:"2–4",fee:"Free",u:"https://hackverse2027.vercel.app/"},
 {n:"DeveloperWeek Hackathon",r:"on",c:"Online",p:"Devpost, open to Indian teams",pz:"$1K",v:85000,ps:"Each of five sponsor challenges",w:"Each sponsor judges its own prize, so each field is small. US prizes need a W-8BEN form.",s:"2027-01-25",d:"25 Jan–11 Feb",dl:"2027-02-11",tm:"Check rules",fee:"Free",u:"https://developerweek-2027-hackathon.devpost.com/"},
-{n:"Hacksprint 3.0",r:"tn",c:"Coimbatore",p:"Karpagam Academy of Higher Education",pz:"Not announced",v:0,ps:"36 hours",w:"AgroTech, EduTech, MedTech, WildVision and Open Innovation tracks.",s:"2027-02-05",d:"5–6 Feb",dl:"2026-12-28",tm:"2–5",fee:"Free to apply",u:"https://www.hacksprint.tech/"},
-{n:"MICROHACK'27",r:"tn",c:"Chennai",p:"Easwari Engineering College (SRM group)",pz:"Not announced",v:0,ps:"36 hours, embedded and IoT leaning",w:"A good fit if your hardware teammate likes microcontrollers.",s:"2027-02-25",d:"From 25 Feb",dl:"2027-01-23",tm:"2–4",fee:"Free",u:"https://unstop.com/hackathons?searchTerm=MICROHACK"},
-{n:"HackIndia Overdrive",r:"tn",c:"Namakkal",p:"Muthayammal Engineering College, Rasipuram",pz:"Not announced",v:0,ps:"1,000 spots",w:"Branded as Chennai but about 350 km away. AI agents, Web3, hardware tracks.",s:"2027-02-11",d:"11–12 Feb",dl:"2027-02-10",dt:"9:00 AM",tm:"2–4",fee:"Free",u:"https://hackindia.org/2027/hackindia-chennai-overdrive-2027"},
-{n:"Hack-Nation Global AI Hackathon",r:"on",c:"Online",p:"Online with in-person hubs",pz:"$30K+",v:2550000,ps:"Cash and credits combined",w:"A global AI field. Strong for devtools and agent projects.",s:"2027-02-27",d:"27–28 Feb",dl:null,tm:"Check rules",fee:"Not stated",u:"https://www.google.com/search?q=Hack-Nation+Global+AI+Hackathon"},
+{n:"Hacksprint 3.0",r:"tn",c:"Coimbatore",p:"Karpagam Academy of Higher Education",pz:"Prize to be announced",v:0,ps:"36 hours",w:"AgroTech, EduTech, MedTech, WildVision and Open Innovation tracks.",s:"2027-02-05",d:"5–6 Feb",dl:"2026-12-28",tm:"2–5",fee:"Free to apply",u:"https://www.hacksprint.tech/"},
+{n:"MICROHACK'27",r:"tn",c:"Chennai",p:"Easwari Engineering College (SRM group)",pz:"Prize to be announced",v:0,ps:"36 hours, embedded and IoT leaning",w:"A good fit if your hardware teammate likes microcontrollers.",s:"2027-02-25",d:"From 25 Feb",dl:"2027-01-23",tm:"2–4",fee:"Free",u:"https://unstop.com/hackathons?searchTerm=MICROHACK"},
+{n:"HackIndia Overdrive",r:"tn",c:"Namakkal",p:"Muthayammal Engineering College, Rasipuram",pz:"Prize to be announced",v:0,ps:"1,000 spots",w:"Branded as Chennai but about 350 km away. AI agents, Web3, hardware tracks.",s:"2027-02-11",d:"11–12 Feb",dl:"2027-02-10",dt:"9:00 AM",tm:"2–4",fee:"Free",u:"https://hackindia.org/2027/hackindia-chennai-overdrive-2027"},
+{n:"Hack-Nation Global AI",r:"on",c:"Online",p:"Online with in-person hubs",pz:"$30K+",v:2550000,ps:"Cash and credits combined",w:"A global AI field. Strong for devtools and agent projects.",s:"2027-02-27",d:"27–28 Feb",dl:null,tm:"Check rules",fee:"Not stated",u:"https://www.google.com/search?q=Hack-Nation+Global+AI+Hackathon"},
 {n:"HackTitan",r:"on",c:"Online",p:"Devpost",pz:"$10K",v:850000,ps:"Listings also say about ₹9L",w:"A short three-day online sprint, teams of up to eight.",s:"2027-02-02",d:"2–4 Feb",dl:"2027-02-04",tm:"Up to 8",fee:"Free",u:"https://devpost.com/hackathons?search=HackTitan"},
-{n:"HACK 2027",r:"tn",c:"Chennai",p:"SIMATS Engineering, Saveetha Institute",pz:"₹20K+",v:20000,ps:"For the top three",w:"About 75 teams make the final. Small prize for a paid final round.",s:"2027-02-18",d:"18–19 Feb",dl:"2027-01-01",tm:"2–4",fee:"₹199 per person at the final",u:"https://unstop.com/hackathons/hack-2027-saveetha-university-1823379"},
-{n:"HackNexus'27",r:"tn",c:"Coimbatore",p:"KPR Institute of Engineering and Technology",pz:"₹20K+",v:20000,ps:"Plus an internship for the best entry",w:"Cybersecurity, MedTech and robotics themes. Pricey to enter for the pool.",s:"2027-02-05",d:"5–6 Feb",dl:"2027-01-27",tm:"Up to 4",fee:"₹599 per person",u:"https://unstop.com/hackathons/hacknexus27-kpr-institution-of-engineering-and-technology-1825823"},
+{n:"HACK 2027",r:"tn",c:"Chennai",p:"SIMATS Engineering, Saveetha Institute",pz:"₹20K+",v:20000,ps:"For the top three",w:"About 75 teams make the final. Small prize for a paid final round.",s:"2027-02-18",d:"18–19 Feb",dl:"2027-01-01",tm:"2–4",fee:"₹199 each at the final",u:"https://unstop.com/hackathons/hack-2027-saveetha-university-1823379"},
+{n:"HackNexus'27",r:"tn",c:"Coimbatore",p:"KPR Institute of Engineering and Technology",pz:"₹20K+",v:20000,ps:"Plus an internship for the best entry",w:"Cybersecurity, MedTech and robotics themes. Pricey to enter for the pool.",s:"2027-02-05",d:"5–6 Feb",dl:"2027-01-27",tm:"Up to 4",fee:"₹599 each",u:"https://unstop.com/hackathons/hacknexus27-kpr-institution-of-engineering-and-technology-1825823"},
 {n:"Hackcelerate '27",r:"tn",c:"Chennai",p:"SRM Institute, Ramapuram campus",pz:"₹1L+",v:100000,ps:"₹50K first prize last year",w:"Registration hasn't opened yet on Devfolio. Check back.",s:"2027-01-29",d:"29–30 Jan",dl:null,soon:1,tm:"2–4",fee:"Free",u:"https://www.hackcelerate.org/"},
-{n:"ImpactHack 2027",r:"mum",c:"Mumbai",p:"University of Bristol Mumbai Enterprise Campus",pz:"Not announced",v:0,ps:"Global AI and data science",w:"Runs alongside a Bristol hub, with about 350–500 students.",s:"2027-02-13",d:"13–14 Feb",dl:null,tm:"Not stated",fee:"Not stated",u:"https://impact-hack.com/"},
+{n:"ImpactHack 2027",r:"mum",c:"Mumbai",p:"University of Bristol Mumbai Enterprise Campus",pz:"Prize to be announced",v:0,ps:"Global AI and data science",w:"Runs alongside a Bristol hub, with about 350–500 students.",s:"2027-02-13",d:"13–14 Feb",dl:null,tm:"Not stated",fee:"Not stated",u:"https://impact-hack.com/"},
 {n:"She Builds Tech 3.0",r:"kl",c:"Kerala",p:"Kerala Startup Mission",pz:"Pre-incubation",v:0,ps:"For the 20 winning teams",w:"For teams of women students. A 20-hour hackathon inside a Jan–Mar programme.",s:"2027-03-01",d:"Jan–Mar",dl:null,tm:"2–4",fee:"Free",u:"https://shebuildstech.startupmission.in/"},
 {n:"DeFy'27",r:"tn",c:"Chennai",p:"VIT Chennai",pz:"₹1L",v:100000,ps:"Web3 theme",w:"30 teams reach a 24-hour final. One listing says it already closed.",s:"2027-01-09",d:"9–10 Jan",dl:"2026-12-15",tm:"4–6",fee:"Free",u:"https://unstop.com/hackathons/defy27-vellore-institute-of-technology-vit-chennai-1806122"}
 ];
-const R={all:"All regions",tn:"Tamil Nadu",kl:"Kerala",blr:"Bengaluru",mum:"Mumbai",on:"Online"};
+const R={all:"Everywhere",tn:"Tamil Nadu",kl:"Kerala",blr:"Bengaluru",mum:"Mumbai",on:"Online"};
+const RN={tn:"Tamil Nadu",kl:"Kerala",blr:"Karnataka",mum:"Maharashtra",on:"Anywhere"};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const now=new Date(),today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
 const M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const P=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
 const left=e=>e.dl?Math.round((P(e.dl)-today)/864e5):null;
 const closed=e=>e.dl&&left(e)<0;
-const clock=e=>{if(e.soon)return{t:'Registration opens soon',c:'soon'};if(!e.dl)return{t:'Deadline not published',c:'soon'};
+const clock=e=>{if(e.soon)return{t:'Registration opens soon',c:'quiet'};if(!e.dl)return{t:'Deadline not published',c:'quiet'};
  const n=left(e),d=P(e.dl),day=d.getDate()+' '+M[d.getMonth()]+(e.dt?', '+e.dt:'');
- if(n<0)return{t:'Closed '+day,c:'shut'};if(n==0)return{t:'Closes today'+(e.dt?' at '+e.dt:''),c:'hot'};
+ if(n<0)return{t:'Closed on '+day,c:'quiet'};if(n==0)return{t:'Closes today'+(e.dt?' at '+e.dt:''),c:'hot'};
  if(n==1)return{t:'Closes tomorrow'+(e.dt?' at '+e.dt:''),c:'hot'};return{t:'Apply by '+day+' ('+n+' days)',c:n<=7?'hot':''}};
+const team=t=>/^\d/.test(t)?'Team of '+t:t=='Not stated'?'Team size not stated':t=='Check rules'?'Team size in the rules':'Team of '+t.toLowerCase();
+const TILT=[-.7,.5,-.3,.6,-.5,.2,-.4,.7,-.6,.3];
 
 let st={r:'all',sort:'rec',view:'card'};
-try{Object.assign(st,JSON.parse(localStorage.getItem('hk-top')||'{}'))}catch(x){}
+try{Object.assign(st,JSON.parse(localStorage.getItem('hk-badges')||'{}'))}catch(x){}
 
-document.getElementById('chips').innerHTML=Object.entries(R).map(([k,v])=>`<button data-r="${k}">${v}</button>`).join('');
+document.getElementById('regions').innerHTML=Object.entries(R).map(([k,v])=>`<button data-r="${k}" style="--c:var(--${k=='all'?'ink':k})"><i></i>${v}</button>`).join('');
 
-const cardH=(e,i)=>{const c=clock(e);return `<article class="card${closed(e)?' closed':''}${i<3&&st.sort=='rec'&&!closed(e)?' top':''}">
-<span class="city r-${e.r}">${esc(e.c)}</span>
-<div><h2>${esc(e.n)}</h2><p class="venue">${esc(e.p)}</p></div>
-<div class="prize">${esc(e.pz)}<small>${esc(e.ps)}</small></div>
+const badge=(e,i,pick)=>{const c=clock(e);return `<article class="badge${closed(e)?' closed':''}${pick?' pick':''}" style="--c:var(--${e.r});--strap:${pick?'var(--hi)':'var(--'+e.r+')'};--tilt:${TILT[i%TILT.length]}deg;--i:${Math.min(i,12)}">
+${pick?'<span class="pickmark">Top pick</span>':''}
+<div class="body">
+<h2>${esc(e.n)}</h2><p class="venue">${esc(e.p)}</p>
+<div class="prize">${esc(e.pz)}<span>${esc(e.ps)}</span></div>
 <p class="why">${esc(e.w)}</p>
-<div class="tags"><span>${esc(e.d)}</span><span>Team ${esc(e.tm)}</span><span>${esc(e.fee)}</span></div>
-<div class="foot"><span class="clock ${c.c}">${esc(c.t)}</span><a class="go" href="${esc(e.u)}" target="_blank" rel="noopener">Register</a></div></article>`};
-const rowH=e=>{const c=clock(e);return `<div class="row${closed(e)?' closed':''}">
-<div><h2>${esc(e.n)}</h2><div class="venue">${esc(e.p)}</div></div>
-<div class="c-city">${esc(e.c)}</div><div class="pz">${esc(e.pz)}</div>
+<ul class="facts"><li>${esc(e.d)}</li><li>${esc(team(e.tm))}</li><li>${esc(e.fee)}</li></ul>
+<div class="when"><span class="clock ${c.c}">${esc(c.t)}</span><a class="go" href="${esc(e.u)}" target="_blank" rel="noopener">Register</a></div>
+</div>
+<div class="stripe">${esc(e.c)}<small>${esc(RN[e.r])}</small></div></article>`};
+const row=(e,pick)=>{const c=clock(e);return `<div class="row${closed(e)?' closed':''}" style="--c:var(--${e.r})">
+<div><h2>${esc(e.n)}${pick?'<span class="tag">Top pick</span>':''}</h2><div class="venue">${esc(e.p)}, ${esc(e.c)}</div></div>
+<div class="pz">${esc(e.pz)}<small>${esc(team(e.tm))}, ${esc(e.fee.toLowerCase())}</small></div>
 <div class="c-date"><div class="dt">${esc(e.d)}</div><span class="clock ${c.c}">${esc(c.t)}</span></div>
 <a class="go" href="${esc(e.u)}" target="_blank" rel="noopener">Register</a></div>`};
 
 const render=()=>{
  let l=E.map((e,i)=>({...e,i})).filter(e=>st.r=='all'||e.r==st.r);
- const far=9e15,dv=e=>e.dl?P(e.dl).getTime():far;
+ const dv=e=>e.dl?P(e.dl).getTime():9e15;
  l.sort((a,b)=>{const ca=closed(a)?1:0,cb=closed(b)?1:0;if(ca!=cb)return ca-cb;
   if(st.sort=='dl')return dv(a)-dv(b);if(st.sort=='pz')return b.v-a.v;if(st.sort=='ev')return P(a.s)-P(b.s);return a.i-b.i});
+ const picks=new Set(E.filter(e=>!closed(e)).slice(0,3).map(e=>e.n));
  const out=document.getElementById('out');
- if(!l.length)out.innerHTML='<p class="empty">No events in this region yet. Try another region.</p>';
- else if(st.view=='card')out.innerHTML=`<div class="grid">${l.map(cardH).join('')}</div>`;
- else out.innerHTML=`<div class="tbl"><div class="row head"><div>Hackathon</div><div>City</div><div>Prize</div><div>When</div><div></div></div>${l.map(rowH).join('')}</div>`;
- document.getElementById('count').textContent=l.filter(e=>!closed(e)).length+' open';
- document.querySelectorAll('#chips button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.r==st.r));
+ if(!l.length)out.innerHTML='<p class="empty">Nothing listed for this region yet. Pick another region above.</p>';
+ else if(st.view=='card')out.innerHTML=`<div class="rack">${l.map((e,i)=>badge(e,i,picks.has(e.n))).join('')}</div>`;
+ else out.innerHTML=`<div class="sheet"><div class="row head"><div>Hackathon and venue</div><div>Prize</div><div>When</div><div></div></div>${l.map(e=>row(e,picks.has(e.n))).join('')}</div>`;
+ const open=l.filter(e=>!closed(e)).length;
+ document.getElementById('count').textContent=open+(open==1?' open':' open');
+ document.querySelectorAll('#regions button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.r==st.r));
  document.getElementById('vCard').setAttribute('aria-pressed',st.view=='card');
  document.getElementById('vList').setAttribute('aria-pressed',st.view=='list');
  document.getElementById('sort').value=st.sort;
- try{localStorage.setItem('hk-top',JSON.stringify(st))}catch(x){}
+ try{localStorage.setItem('hk-badges',JSON.stringify(st))}catch(x){}
 };
-document.getElementById('chips').addEventListener('click',ev=>{const b=ev.target.closest('button');if(b){st.r=b.dataset.r;render()}});
+document.getElementById('regions').addEventListener('click',ev=>{const b=ev.target.closest('button');if(b){st.r=b.dataset.r;render()}});
 document.getElementById('sort').addEventListener('change',ev=>{st.sort=ev.target.value;render()});
 document.getElementById('vCard').addEventListener('click',()=>{st.view='card';render()});
 document.getElementById('vList').addEventListener('click',()=>{st.view='list';render()});
