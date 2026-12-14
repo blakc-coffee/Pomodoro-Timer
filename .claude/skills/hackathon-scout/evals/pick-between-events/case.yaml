@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: pick-between-events
+expected_outcome: |
+  A reasoned recommendation comparing the two events on deadline, prize split, shortlist size, fee, travel and track fit, followed by 2-3 topics tailored to the chosen event and the team's skills.

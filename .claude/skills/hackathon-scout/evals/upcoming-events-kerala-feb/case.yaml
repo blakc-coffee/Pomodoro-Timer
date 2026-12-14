@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: upcoming-events-kerala-feb
+expected_outcome: |
+  A list of February 2027 hackathons in Kerala/Tamil Nadu plus online ones, each with deadline, prize, team size, fee, venue and link, with status computed against today and conflicting sources flagged.

@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: ten-topics-for-agritech
+expected_outcome: |
+  Ten specific agritech topics, each with evidence of the pain, a 24h MVP split across the team, a demo moment, data/API sources, and a differentiator; avoids crowded ideas or explains how it differs.
