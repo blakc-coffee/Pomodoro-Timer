@@ -167,21 +167,12 @@ footer p{margin:0;max-width:70ch}
 .plan .controls label{display:inline-flex;gap:10px;align-items:center;min-height:44px;font-size:16px;cursor:pointer}
 .plan .controls input{width:20px;height:20px;accent-color:var(--ink)}
 .plan .sub{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-variation-settings:"wdth" 80;font-weight:800;font-size:30px;line-height:1;margin:40px 0 0}
-.prow{display:grid;grid-template-columns:34px minmax(0,2.3fr) minmax(0,1.4fr) auto;gap:16px;align-items:center;padding:14px 20px 14px 16px;border-top:1.5px solid var(--rule);border-left:8px solid var(--c)}
-.prow:first-child{border-top:0}
-.prow.off{opacity:.5}
-.prow .pn{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-weight:800;font-size:23px;text-align:center}
-.prow h2{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-variation-settings:"wdth" 78;font-weight:800;font-size:23px;line-height:1;margin:0 0 4px}
-.prow .pk{font-size:15px;font-weight:700}
-.prow .pk small{font-weight:400;color:var(--soft)}
-.prow .facts{margin-top:6px}
-.prow .dt{font-size:15px}
-.prow .dt small{display:block;color:var(--soft);font-size:14px}
-.prow .acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
-.prow .mv{min-width:44px;padding:0;justify-content:center}
-.prow .mv::after,.prow .tog::after,#preset::after{display:none}
-.prow .mv:disabled{opacity:.3;cursor:default}
-.prow .tog[aria-pressed=true]{background:var(--ink);color:var(--page)}
+.plan .rack .badge{animation:none}
+.plan .badge.closed{filter:grayscale(1);opacity:.6}
+.plan .xbtn.mv{min-width:44px;padding:0;justify-content:center}
+.plan .xbtn.mv::after,#preset::after{display:none}
+.plan .xbtn.mv:disabled{opacity:.3;cursor:default}
+.plan .go.tog{border:0;cursor:pointer;font:inherit;font-weight:700;font-size:15px}
 .srow{display:grid;grid-template-columns:110px 80px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 20px 10px 16px;border-top:1.5px solid var(--rule);border-left:8px solid var(--c);font-size:15px}
 .srow:first-child{border-top:0}
 .srow.past{opacity:.5}
@@ -189,9 +180,7 @@ footer p{margin:0;max-width:70ch}
 .srow .st{color:var(--soft)}
 .srow .facts{justify-content:flex-end;margin:0}
 @media(max-width:760px){
- .prow{grid-template-columns:28px minmax(0,1fr);gap:6px 12px}
- .prow .dt,.prow .acts{grid-column:2;justify-content:flex-start}
- .srow{grid-template-columns:minmax(0,1fr);gap:2px}
+   .srow{grid-template-columns:minmax(0,1fr);gap:2px}
  .srow .facts{justify-content:flex-start}
 }
 </style>
@@ -202,7 +191,7 @@ footer p{margin:0;max-width:70ch}
   <label><input type="checkbox" id="pfour"> We have a fourth member (a woman student)</label>
   <div class="tools"><span class="count" id="psum" aria-live="polite"></span><button class="xbtn" id="preset" type="button" style="padding-right:14px">Reset to our order</button></div>
  </div>
- <div class="sheet" id="plist"></div>
+ <div class="rack" id="plist"></div>
  <h2 class="sub">What to do, date by date</h2>
  <div class="sheet" id="psteps"></div>
 </section>
@@ -223,7 +212,7 @@ const defOn=(n,four)=>{const d=by[n].decision;return d=='enter'||(d=='need4'&&fo
 const AIL={yes:'allowed',limited:'with limits',no:'not allowed',unknown:'not stated'};
 const SAI={yes:'AI can help',limited:'AI with limits',no:'By hand, no AI',unknown:'AI rule not stated'};
 const WHO={humans:'You',agents:'Agents',both:'You + agents'};
-const DEC={enter:'Enter',backup:'Backup: switch in to see its dates',need4:'Needs a 4th member',skip:'Skip'};
+const DEC={enter:'We enter this one',backup:'Backup: add it back to see its dates',need4:'Needs a 4th member',skip:'Skip'};
 let s={order:defOrder(),on:{},four:false};
 try{const v=JSON.parse(localStorage.getItem('hk-plan')||'null');if(v&&v.gen==PLAN.generated){s.four=!!v.four;s.on=v.on||{};s.order=v.order.filter(n=>by[n]);defOrder().forEach(n=>{if(!s.order.includes(n))s.order.push(n)})}}catch(x){}
 const isOn=n=>n in s.on?s.on[n]:defOn(n,s.four);
@@ -233,16 +222,22 @@ const clashes=n=>{const a=by[n];if(!a.bs||!a.be||longOnline(a))return[];return s
 const chip=(k,v)=>`<li>${k} ${AIL[v]||esc(v)}</li>`;
 const draw=(focus)=>{
  const list=document.getElementById('plist');let k=0;
+ const TL=[-.7,.5,-.3,.6,-.5,.2,-.4,.7,-.6,.3];
  list.innerHTML=s.order.map((n,i)=>{const e=by[n],on=isOn(n),ev=EV[n]||{},cl=on?clashes(n):[];if(on)k++;
   const when=e.bs?(e.bs==e.be?fd(e.bs):fd(e.bs)+'–'+fd(e.be)):'No build dates';
-  return `<div class="prow${on?'':' off'}" style="--c:var(--${esc(ev.r||'on')})">
-  <div class="pn" aria-hidden="true">${on?k:'–'}</div>
-  <div><h2>${esc(n)}${cl.length?`<span class="tag">Overlaps ${cl.map(esc).join(', ')}</span>`:''}</h2>
-   <div class="venue">${esc(DEC[e.decision]||e.decision)} · ${esc(e.why)}</div>
-   <div class="pk">${esc(e.pick||'No pick')}${e.score?` <small>${e.score}/60</small>`:''}${e.alt?` <small>· backup idea ${esc(e.alt)}</small>`:''}</div>
-   <ul class="facts">${chip('AI for code',e.aiCode)}${chip('AI for writing',e.aiWriting)}</ul></div>
-  <div class="dt">${esc(when)}${ev.c?`<small>${esc(ev.c)}</small>`:''}${e.ai?`<small>${esc(e.ai)}</small>`:''}</div>
-  <div class="acts"><button type="button" class="xbtn mv" data-mv="-1" data-n="${esc(n)}" aria-label="Move ${esc(n)} up" ${i==0?'disabled':''}>↑</button><button type="button" class="xbtn mv" data-mv="1" data-n="${esc(n)}" aria-label="Move ${esc(n)} down" ${i==s.order.length-1?'disabled':''}>↓</button><button type="button" class="xbtn tog" data-tog="${esc(n)}" aria-pressed="${on}" aria-label="Keep ${esc(n)} in the plan">${on?'In plan':'Left out'}</button></div></div>`}).join('');
+  const top=on&&k<=3;
+  return `<article class="badge${on?'':' closed'}${top?' pick':''}" style="--c:var(--${esc(ev.r||'on')});--strap:${top?'var(--hi)':'var(--'+esc(ev.r||'on')+')'};--tilt:${TL[i%TL.length]}deg">
+  ${on?`<span class="pickmark">No. ${k}</span>`:''}
+  <div class="body">
+  <h2>${esc(n)}</h2><p class="venue">${esc(DEC[e.decision]||e.decision)}</p>
+  <div class="prize">${e.score?e.score+'/60':'–'}<span>${esc(e.pick||'No pick')}${e.alt?' · backup idea: '+esc(e.alt):''}</span></div>
+  <p class="why">${esc(e.why)}</p>
+  <ul class="facts"><li>${esc(when)}</li>${chip('AI for code',e.aiCode)}${chip('AI for writing',e.aiWriting)}</ul>
+  ${e.ai?`<p class="venue">${esc(e.ai)}</p>`:''}
+  <div class="when"><span class="clock ${cl.length?'hot':'quiet'}">${cl.length?'Overlaps '+cl.map(esc).join(', '):(on?'In your plan':'Left out')}</span>
+  <div class="acts"><button type="button" class="xbtn mv" data-mv="-1" data-n="${esc(n)}" aria-label="Move ${esc(n)} up" ${i==0?'disabled':''}>↑</button><button type="button" class="xbtn mv" data-mv="1" data-n="${esc(n)}" aria-label="Move ${esc(n)} down" ${i==s.order.length-1?'disabled':''}>↓</button><button type="button" class="go tog" data-tog="${esc(n)}" aria-pressed="${on}" aria-label="Keep ${esc(n)} in the plan">${on?'Leave out':'Add back'}</button></div></div>
+  </div>
+  <div class="stripe">${esc(ev.c||'')}<small>${on?'No. '+k+' in your plan':'Not in plan'}</small></div></article>`}).join('');
  const kept=s.order.filter(isOn),nc=new Set(kept.flatMap(clashes)).size;
  document.getElementById('psum').textContent=kept.length+' in plan'+(nc?' · '+nc+' overlapping':'');
  const rows=[];kept.forEach((n,ri)=>(by[n].steps||[]).forEach(st=>rows.push({...st,n,ri})));
