@@ -128,14 +128,14 @@ Status: **19 of 20 events confirmed on an official page.** MICROHACK'27 has no o
 - Hubs: no India hub among the 18 cities, so we join online. Kickoff 27 Feb, 10:30 PM IST.
 - Partners are named 10 Jan; challenges are revealed at kickoff. Judging: creativity, technical depth, communication.
 
-## Picks that no longer fit the real rules (flagged, not replaced)
+## Picks that no longer fit the real rules (flagged, then replaced the same day)
 
-| Event | Pick | Why | Suggested direction |
+| Event | Pick | Why | Replaced by |
 |---|---|---|---|
-| Ingenium Pragyan'27 | SpoofSentinel | Must pick one published PS; none covers GNSS spoofing | Space PS-03 maritime SAR beacon (reuses Kadal-Kavalan and zk-Ellai knowledge) |
-| Ingenium Pragyan'27 | Drone Tripwire | Defence PS is an Eb/N0 estimator | Defence PS-01 (suits the ML/DSP members) |
-| Quasar 5.0 | Dhoka-Dhwani | PS04 is truck vibration energy harvesting | An energy-harvester build, or drop the event's second slot |
-| Quasar 5.0 | Thud-Check | Partial fit: PS02 mandates a full composting platform | Pitch it as the contamination module inside CompostIQ |
+| Ingenium Pragyan'27 | SpoofSentinel | Must pick one published PS; none covers GNSS spoofing | **Thedal**: Doppler-fix sea-rescue beacon with a live drift box (PS-03) |
+| Ingenium Pragyan'27 | Drone Tripwire | Defence PS is an Eb/N0 estimator | **Margin-Lens**: blind Eb/N0 estimator with calibrated error bars (PS-01) |
+| Quasar 5.0 | Dhoka-Dhwani | PS04 is truck vibration energy harvesting | **Kampan-Power**: self-tuning vibration harvester for truck trackers (PS04) |
+| Quasar 5.0 | Thud-Check | Partial fit: PS02 mandates a full composting platform | **CompostIQ with Thud-Check intake** (PS02) |
 | BeachHack S8 | both | Problem statements are released on site | Keep them as shortlisting ideas; expect a new build |
 | Hackverse'27 | both | Problem statements are released at the opening ceremony | Keep them as registration ideas |
 

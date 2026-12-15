@@ -14,6 +14,11 @@ Checked on the official pages ([quasar-vppcoe.vercel.app](https://quasar-vppcoe.
 - Unstop: register by **21 Dec 2026, 11:59 PM**; PPT round to **25 Dec, 11:59 PM**; online PPT presentation 21–30 Dec; final 23–24 Jan. Teams 2–4, free. Prize ₹30,000 per PS (cheque).
 - Terms (20 Oct 2026): open to students and working professionals; judged on innovation, problem understanding, technical feasibility, implementation, impact and presentation quality. The "AI-written content banned" rule was not found on the official pages read today: check the PPT template.
 
+
+**Replacement picks (written 15 Dec, after the PS PDF was read).** These supersede Dhoka-Dhwani and the stand-alone Thud-Check in every section below.
+- **Kampan-Power (PS04):** a magnet-and-coil cantilever whose tip mass a servo moves to re-tune resonance to the truck's dominant frequency (truck spectra are wideband and low-frequency; patents cite about 5–40 Hz). Then a BQ25570-class harvester IC, a supercap and a 3.3 V LDO feed a duty-cycled logger under 20 mA. The demo is a fixed-versus-tuned sweep plus a ride-through timer. The hook is AIS-140 trackers, mandatory on new commercial vehicles ([Wikipedia](https://en.wikipedia.org/wiki/Automotive_Industry_Standard_140), [Fleetx](https://blog.fleetx.io/blog-ais140-guide/)).
+- **CompostIQ with Thud-Check intake (PS02):** build every PS02 essential first (bins, HX711 batch IDs, probes, stirrer, dashboard), then add the drop-sound and density check that rejects contaminated bags before weighing.
+
 ---
 
 ## 1. At a glance

@@ -1,6 +1,6 @@
 # Forty verified builds for twenty hackathons
 
-> **Update, 15 Dec 2026 (official pages checked):** 19 of 20 events were confirmed on their official pages; corrections are in [browser_verification.md](../research_notes/Problem%20statements%20per%20hackathon/browser_verification.md). Key changes: DeFy extended to 24 Dec; Hack-Nation's next batch closes 19 Dec; Pragyan's final moved to 20 Feb, and both Pragyan picks and Quasar's Dhoka-Dhwani do not fit the published statements (flagged); BeachHack and Hackverse release their problem statements on site.
+> **Update, 15 Dec 2026 (official pages checked):** 19 of 20 events were confirmed on their official pages; corrections are in [browser_verification.md](../research_notes/Problem%20statements%20per%20hackathon/browser_verification.md). Key changes: DeFy extended to 24 Dec; Hack-Nation's next batch closes 19 Dec; Pragyan's final moved to 20 Feb, and both Pragyan picks and Quasar's Dhoka-Dhwani did not fit the published statements and were replaced the same day (Thedal, Margin-Lens, Kampan-Power; Thud-Check now sits inside CompostIQ); BeachHack and Hackverse release their problem statements on site.
 
 For the 20 Jan–Feb 2027 hackathons on the list (HackZ'26 excluded), our three-person team has a verified pair of problem statements for every event. Five AI judges (event judge, sponsor, feasibility, originality, user evidence) scored the candidates, a chair chose two per event, and a verifier then checked every pick against a single-prompt baseline and a cliché list. **The verifier changed 18 of the 40 picks in substance: 12 were sharpened, 1 was replaced by the council's runner-up and 5 were replaced by new ideas backed by web evidence.** The final slate tilts away from the defaults that any AI assistant suggests (smart irrigation, flood maps, scam detectors, elder-care chatbots, on-chain "immutability"). Instead it favours narrow, testable mechanisms tied to a named Indian user. Examples are a cane scale that tests itself with a dropped reference weight, a pharmacy-counter check against CDSCO drug alerts, question papers time-locked to a public randomness beacon, and a zero-knowledge proof that a fishing boat stayed in Indian waters. Every pick scored at least 3 out of 5 for buildability by our three-agent setup (Agent A specifies and integrates; B and C build modules against simulated data; the humans do hardware, field data and the pitch). The Tailscale mesh is part of the product in only three picks. Five weekends force a choice of one event each. The urgent work is this week: **DeFy'27 now closes 24 Dec (extended) and needs four to six members**, and Quasar (21 Dec), Inceptrix (24 Dec), BeachHack and the Quasar deck (25 Dec), Agri-Tech (27 Dec) and KAIROS and Hacksprint (28 Dec) all close before New Year. Two caveats run through everything. Nearly all event facts come from search summaries rather than official pages, and She Builds Tech 3.0 has already run, so its picks are for the next edition.
 
@@ -70,10 +70,10 @@ After verification, only two topics appear twice, both at events with no tracks:
 | Event (dates, place) | Pick 1 | Pick 2 | Verification | Playbook |
 |---|---|---|---|---|
 | DeFy'27 (9–10 Jan final, VIT Chennai) | zk-Ellai: zero-knowledge proof that a boat stayed inside the IMBL (international maritime boundary line) | **Thanga-Seettu Proof**: proof of liabilities for gold savings schemes | Kept / New | [defy-27](./hackathon-playbooks/defy-27.md) |
-| Ingenium Pragyan'27 (17 Jan, NIT Trichy) | SpoofSentinel: GNSS spoof and jam detector | **Drone Tripwire**: hover-and-drop pinning | Kept / Sharpened | [ingenium-pragyan-27](./hackathon-playbooks/ingenium-pragyan-27.md) |
+| Ingenium Pragyan'27 (20 Feb final, NIT Trichy) | **Thedal**: Doppler-fix sea-rescue beacon (Space PS-03) | **Margin-Lens**: blind Eb/N0 estimator (Defence PS-01) | Replaced 15 Dec / Replaced 15 Dec | [ingenium-pragyan-27](./hackathon-playbooks/ingenium-pragyan-27.md) |
 | KAIROS 2027 (22–24 Jan, Sathyabama Chennai) | Marunthu-Check: CDSCO batch alert at the pharmacy counter | **Kazhivu-Trace**: locating sewage ingress in piped water | Kept / New | [kairos-2027](./hackathon-playbooks/kairos-2027.md) |
 | DevQuest 2027 (22–23 Jan, CMR Bengaluru) | JalAudit: tanker litres delivered vs billed | Fix-Escrow: CV-verified escrow for micro civic fixes | Kept / Kept | [devquest-2027](./hackathon-playbooks/devquest-2027.md) |
-| Quasar 5.0 (23–24 Jan, Sion Mumbai) | **Thud-Check** (PS02 Waste) | **Dhoka-Dhwani**, C1 evidence (Vibration PS) | Sharpened / Sharpened | [quasar-5](./hackathon-playbooks/quasar-5.md) |
+| Quasar 5.0 (23–24 Jan, Sion Mumbai) | **CompostIQ with Thud-Check intake** (PS02 Waste) | **Kampan-Power**: self-tuning truck vibration harvester (PS04) | Re-scoped / Replaced 15 Dec | [quasar-5](./hackathon-playbooks/quasar-5.md) |
 | Agri-Tech KJSCE (28–29 Jan, Mumbai) | Kata-Sentinel: self-checking cane scale with a signed slip | **Koyta Khata**: cutter-pair debt ledger | Kept / Promoted | [agri-tech-kjsce](./hackathon-playbooks/agri-tech-kjsce.md) |
 | Hackcelerate '27 (29–30 Jan, SRM Ramapuram) | Mismatch Pre-flight: EPF/ITR mismatch reconciler | Paisa-Wapas + AutoPay auditor | Kept / Kept | [hackcelerate-27](./hackathon-playbooks/hackcelerate-27.md) |
 | Hackverse'27 (31 Jan–1 Feb, SRM Ramapuram) | Patta-Watch: Tamil alert on unexpected land transactions | **Vinaa-Lock**: time-locked question papers | Kept / New | [hackverse-27](./hackathon-playbooks/hackverse-27.md) |
@@ -105,12 +105,11 @@ The common thread is to show one hard thing working, measured, on our own hardwa
 - **Thanga-Seettu Proof demo:** a saver scans her passbook QR, and the sum check breaks when the jeweller hides liabilities.
 - **Evidence:** about 425 Tamil Nadu fishermen arrested since June 2024 ([The News Minute](https://www.thenewsminute.com/tamil-nadu/sri-lanka-arrests-25-tamil-nadu-fishermen-for-allegedly-crossing-marine-boundary)), but the counts conflict, so cite one official figure.
 
-**Ingenium Pragyan'27** is driven by partner problem statements: Constelli Signals for Defence and VyomIC for Space/PNT. The abstract is due 31 Dec and must quote the PS. The prototype is shown on 17 Jan ([Unstop](https://unstop.com/hackathons/ingenium-pragyan27-hardware-hackathon-national-institute-of-technology-nit-tiruchirappalli-1847928)).
+**Ingenium Pragyan'27** has three fixed partner problem statements: Constelli's blind Eb/N0 estimator (Defence), VyomIC's LEO maritime search-and-rescue beacon (Space) and INTECH's LPBF failure detection (Industrial). Each team picks one. The PPT is due 31 Dec, a prototype at least 50% complete is shown online on 18–24 Jan, and the final is at NIT Trichy on 20 Feb ([Unstop](https://unstop.com/hackathons/ingenium-pragyan27-hardware-hackathon-national-institute-of-technology-nit-tiruchirappalli-1847928)).
 
 - **Abstract:** quote the PS line by line and map each requirement to a feature.
-- **Demo:** bring a powered receiver showing live satellites, and run the spoof by log replay with no RF transmitted. Report detection latency, false alarms per hour and 60-second dead-reckoning drift.
-- **Evidence:** 465 GPS interference incidents near the border, Nov 2023 to Feb 2025 ([The420.in](https://the420.in/gps-spoofing-gnss-interference-delhi-major-airports-dgca-aai-alert-2025/)). For the drone pick, BSF seized 272 drones on the Punjab border in 2025 ([News On AIR](https://www.newsonair.gov.in/bsf-seizes-272-drones-over-367-kg-heroin-along-punjab-border-in-2025)).
-- **Drone Tripwire demo:** play drone audio from a speaker on a pole rather than flying indoors.
+- **Picks (replaced 15 Dec):** **Thedal** draws a search box from a GNSS-free Doppler fix plus INCOIS drift (Space PS-03; Cyclone Murasu evidence in the playbook). **Margin-Lens** is a blind Eb/N0 estimator with calibrated error bars on an ADALM-Pluto loopback (Defence PS-01).
+- **Demo:** Thedal: GPS off, swing the 'satellite' rig past the beacon and show the ellipse and drift. Margin-Lens: a judge drags the noise slider and fires a gain step.
 
 ### 22–24 January: KAIROS, DevQuest and Quasar compete for one weekend
 
@@ -130,11 +129,10 @@ The common thread is to show one hard thing working, measured, on our own hardwa
 
 **Quasar 5.0** has five fixed problem statements at ₹30k each.
 
-- **Deck rules:** slide 0 plus exactly five slides, **human-written** (AI-generated content is banned), with references. Entries are capped at 100 PPTs per PS, and PS01 and PS03 were already full on 11 Dec ([compostiq plan](https://raw.githubusercontent.com/Abhishek222983101/compostiq/main/docs/01-BUSINESS/HACKATHON-PLAN.md)).
+- **Deck rules:** use the official PPT template, with references. The ban on AI-written content was not found on the official pages read on 15 Dec, so check the template. Entries are capped at 100 PPTs per PS, and PS01 and PS03 were already full on 11 Dec ([compostiq plan](https://raw.githubusercontent.com/Abhishek222983101/compostiq/main/docs/01-BUSINESS/HACKATHON-PLAN.md)).
 - **Agents' role:** they may build the prototype, but must write no slide text.
-- **Thud-Check demo:** drop a closed bag hiding a glass jar, and Wing B is flagged.
-- **Dhoka-Dhwani demo:** loosen a stiffener so the natural-frequency peak drops 6%.
-- **Before committing to Dhoka-Dhwani:** read the Vibration PS PDF.
+- **PS02, CompostIQ with Thud-Check intake:** build every PS02 essential first; then a closed bag hiding a glass jar is rejected before weighing.
+- **PS04, Kampan-Power:** the Vibration PS is truck vibration energy harvesting (3.3 V under 20 mA). The demo is a fixed-versus-self-tuning harvester under a 12–35 Hz sweep, then a ride-through timer. Dhoka-Dhwani was dropped.
 
 ### 28 January–1 February: Mumbai's Agri-Tech beats Chennai's weakest slate
 
@@ -255,7 +253,7 @@ Three softer collisions also need planning:
 A realistic full path is:
 
 1. DeFy (if a fourth member joins), 9–10 Jan
-2. Pragyan, 17 Jan
+2. Pragyan online demo 18–24 Jan; final 20 Feb
 3. KAIROS, 22–24 Jan
 4. Agri-Tech, 28–29 Jan
 5. Hackverse, 31 Jan–1 Feb
@@ -272,12 +270,12 @@ A realistic full path is:
 
 | Date | Action |
 |---|---|
-| **Today, 15 Dec** | **DeFy:** check Unstop now. The deadline may be tonight at 11:59 pm (a 24 Dec extension was seen earlier), and team size may be 4–6. Submit zk-Ellai only if a fourth member joins and the round is open. **Recruit a fourth member, ideally a woman.** **Quasar:** check the PS02 and Vibration PS counts and download the PS PDF. **Pragyan:** download the Constelli and VyomIC problem statements. Order the u-blox M8T, SX1276 LoRa, MCP2515 (with spares), INA226, HX711 and an A7670/SIM7600 modem. Apply for Bhashini and Sarvam keys |
+| **Today, 15 Dec** | **DeFy:** confirmed closing 24 Dec, 11:59 PM, with 4–6 members. Submit zk-Ellai only if a fourth member joins. **Hack-Nation:** apply before 19 Dec, 1:29 PM. **Recruit a fourth member, ideally a woman.** **Pragyan:** choose Thedal or Margin-Lens and order an RTL-SDR or an ADALM-Pluto. Order the u-blox M8T, SX1276 LoRa, MCP2515 (with spares), INA226, HX711 and an A7670/SIM7600 modem. Apply for Bhashini and Sarvam keys |
 | 20 Dec | Decide Quasar vs KAIROS for 22–24 Jan |
 | 21 Dec | Quasar registration closes |
 | 22 Dec | Inceptrix: drop it if no woman has joined |
-| 24 Dec, 5 PM | Inceptrix Round 1: Kere-Sentinel and Deposit Shield, anonymous deck. DeFy Round 1, if extended |
-| 25 Dec | Quasar PPT (human-written, slide 0 plus 5). BeachHack application and deck (exactly 4 members) |
+| 24 Dec | Inceptrix Round 1 by 5 PM: Kere-Sentinel and Deposit Shield, anonymous deck. DeFy Round 1 by 11:59 PM |
+| 25 Dec | Quasar PPT on the official template (PS02 CompostIQ or PS04 Kampan-Power). BeachHack application and deck (exactly 4 members) |
 | 27 Dec | Agri-Tech abstract plus 5–7 minute video. Submit the Hacksprint PPT a day early |
 | 28 Dec | KAIROS Round 0. Hacksprint idea PPT closes |
 | 20–30 Dec | Quasar online 5-minute PPT round |
@@ -290,13 +288,14 @@ A realistic full path is:
 | 10 Jan | DevQuest ideas due. Two Ellai boards (ESP32, GNSS, IMU, LoRa) built |
 | 13 Jan | KJSCE hardware PS drop: re-map Kata-Sentinel |
 | ~15 Jan | Hackverse registration (treat 15 Jan as binding). Hackcelerate template PPT (unverified date) |
-| 17 Jan | Pragyan prototype showcase, NIT Trichy |
 | 18–20 Jan | HACK 2027 online round (submit by 18 Jan) |
+| 18–24 Jan | Pragyan online demo of a prototype at least 50% complete |
 | 22–23 Jan | MICROHACK registration (23 Jan binding) |
 | 25 Jan | DeveloperWeek opens: read the sponsor briefs, file the W-8BEN, start coding |
 | 24–26 Jan | HackNexus registration closes on 26 Jan. Register by 24 Jan, and only if Hacksprint did not shortlist the team. KJSCE software PS drop on 26 Jan |
 | Late Jan, by 30 Jan | Re-check ImpactHack tracks. HackTitan: confirm a real organiser and Devpost page, or drop it |
-| 10 Feb | DeveloperWeek submission (deadline 11 Feb, 11:30 PM IST, unverified). HackIndia registration closes |
+| 10 Feb | DeveloperWeek submission (deadline 11 Feb, 11:30 PM IST). HackIndia registration closes |
+| 20 Feb | Pragyan final, NIT Trichy |
 
 ## Open evidence gaps and unverified event facts
 

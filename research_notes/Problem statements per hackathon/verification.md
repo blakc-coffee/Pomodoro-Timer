@@ -175,8 +175,8 @@ Each entry says why a single prompt would not produce the new version.
 | Agri-Tech KJSCE | Kata-Sentinel (kept) | **Koyta Khata** (promoted) |
 | Inceptrix 3.0 | Kere-Sentinel (kept) | Deposit Shield, chain-free (kept) |
 | DevQuest 2027 | JalAudit (kept) | Fix-Escrow (kept) |
-| Quasar 5.0 | **Thud-Check** (sharpened) | **Dhoka-Dhwani, C1 evidence** (sharpened) |
-| Ingenium Pragyan'27 | SpoofSentinel (kept) | **Drone Tripwire, hover/drop** (sharpened) |
+| Quasar 5.0 | **CompostIQ with Thud-Check intake** (re-scoped 15 Dec) | **Kampan-Power** (replaced 15 Dec; see browser_verification.md) |
+| Ingenium Pragyan'27 | **Thedal** (replaced 15 Dec) | **Margin-Lens** (replaced 15 Dec) |
 | BeachHack S8 | Kadal-Kavalan (kept) | **Joli-Kenni** (new) |
 | KAIROS 2027 | Marunthu-Check (kept) | **Kazhivu-Trace** (new) |
 | Hackverse'27 | Patta-Watch (kept) | **Vinaa-Lock** (new) |

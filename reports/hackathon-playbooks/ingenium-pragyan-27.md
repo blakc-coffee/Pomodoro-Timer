@@ -19,6 +19,12 @@ Checked on the official pages ([unstop.com](https://unstop.com/hackathons/ingeni
 - **Team 2–5.** Unstop says inter-college teams are allowed, but the rule book says all members must be from the same institution (conflict: ask the organisers). NIT Trichy students cannot enter. Free.
 - Prize: ₹30,000 winner + ₹20,000 runner-up **per domain** (₹1.5L). Teams buy their own components; finalist accommodation is paid. Previously built projects must be disclosed. The 15-minute final presentation needs all members present.
 
+
+**Replacement picks (written 15 Dec, after the problem statements were read).** These supersede SpoofSentinel and Drone Tripwire in every section below; choose one for the 31 Dec deck.
+- **Thedal (Space PS-03):** an ESP32 beacon with a GNSS-free mode. An RTL-SDR "payload replica" measures the Doppler shift, and an EKF fuses it with INCOIS currents and wind leeway to draw a drifting search box with an error ellipse. Evidence: Cyclone Murasu (Nov 2026), where seven of nine Kasimedu crew were found dead ([Deccan Chronicle](https://www.deccanchronicle.com/amp/southern-states/tamil-nadu/nine-fishermen-from-chennai-missing-at-sea-amid-cyclone-murasu-2001601), [The Hans India](https://www.thehansindia.com/news/cities/chennai/out-of-nine-missing-fishermen-bodies-of-seven-recovered-coast-guard-1140282)). ISRO's DAT sends alerts but gives no drift forecast ([ISRO](https://www.isro.gov.in/Second_Generation_DistressAlertTransmitter.html)). Needs the hardware builder.
+- **Margin-Lens (Defence PS-01):** a matched-filter estimator with timing recovery, in-band noise from the spectrum's shoulders, a learned bias corrector, conformal `uncertainty_db`, and an ADALM-Pluto loopback with a live link-margin plot. Best fit for the two ML/DSP members. Needs a Pluto (about ₹20k).
+- Recommendation: **Margin-Lens** if the Pluto can be bought this week; otherwise **Thedal** (RTL-SDR only).
+
 ---
 
 ## 1. At a glance
