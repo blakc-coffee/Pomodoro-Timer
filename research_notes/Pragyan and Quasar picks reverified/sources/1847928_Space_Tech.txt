@@ -1,0 +1,141 @@
+                                       INGENIUM’27
+                                         Space Tech - VyomIC
+
+
+Problem Statement: LEO Satellite-Based Maritime Search & Rescue
+System
+ Field                         Details
+
+ Problem ID                    PS-03
+
+ Title                         LEO Satellite-Based Maritime Search & Rescue System
+
+ Domain / Track                Space Technology
+
+ Type                          Hardware + Software
+
+ Sponsored By                  AeroDome Technologies Private Limited (VYOMIC)
+
+
+
+1. Background
+Fishermen and maritime workers operating in remote ocean regions may become stranded without
+reliable communication or navigation facilities. A compact, low-cost emergency beacon capable of
+communicating with low Earth orbit (LEO) satellites could help locate stranded individuals and support
+faster rescue operations.
+
+2. Problem Statement
+Stranded fishermen and maritime workers in remote ocean regions often have no reliable means of
+communication or navigation. There is no compact, low-cost emergency beacon and satellite-assisted
+system that transmits a distress signal, locates the stranded vessel, and predicts how it will drift over
+time to support rescue.
+
+3. Objective
+Participants shall design and build a low-cost hardware prototype of an emergency distress beacon and
+a satellite-assisted Search & Rescue system that demonstrates how a distress signal is transmitted, how
+it is detected and processed by a simulated LEO satellite receiver, and how the individual’s location and
+subsequent movement are estimated, so that an affordable and scalable technology demonstrator
+exists that could form the basis of a future LEO satellite-enabled maritime distress and rescue system. A
+successful solution shall:
+
+    •    Transmit a distress signal from a portable, battery-powered beacon and receive and decode it at
+         a ground-based satellite payload replica.
+    •    Estimate the position of the stranded boat or vessel and report the positioning accuracy and
+         associated uncertainty.
+    •    Predict vessel drift using ocean-current and wind data, estimate position, velocity and
+         trajectory, and keep the search area updated as new observations arrive.
+
+
+
+
+                                                     1
+                                      INGENIUM’27
+                                      Space Tech - VyomIC
+
+
+
+4. Scope
+In scope: the emergency beacon; the ground-based satellite payload replica for signal detection; drift
+prediction; position and trajectory estimation; and the rescue interface for transmitting the distress
+signal and facilitating rescue.
+
+Out of scope: a real satellite. The LEO satellite receiver is simulated by a ground-based payload replica.
+
+5. Requirements
+ Item                          Minimum requirement
+
+ Emergency beacon              Portable, battery-powered beacon using a microcontroller and a location
+                               detection system, with a wireless communication link to the satellite payload.
+
+ Satellite payload replic      Ground-based replica of the satellite payload that receives and decodes the
+ a                             distress transmission using a software-defined radio (SDR) or equivalent RF
+                               receiver.
+
+ Signal detection              Receive and decode the distress transmission at the satellite payload replica.
+
+ Position estimation and       Estimate the geographical position of the stranded boat or vessel using a
+ localisation                  suitable approach: GNSS-based location at the beacon, satellite-based Doppler
+                               measurements processed by the simulated LEO payload, or other innovative
+                               positioning techniques. The selected approach must be demonstrated, with
+                               positioning accuracy and associated uncertainty reported.
+
+ Drift prediction              The payload integrates ocean-current and wind data into a vessel-drift model to
+                               predict the movement of stranded individuals or vessels over time.
+
+ Position and trajectory       Combine multiple distress beacon observations with environmental data to
+ estimation                    estimate each vessel’s position and velocity and predict its future trajectory,
+                               using techniques such as Extended Kalman Filtering or Least Squares estimation.
+                               Continuously update the estimated search area as new observations become
+                               available.
+
+ Rescue interface              An architecture to transmit the distress signal and facilitate rescue.
+
+ Inputs / Outputs              Inputs: distress beacon observations, and ocean-current and wind data.
+                               Outputs: decoded distress message, estimated position and velocity, predicted
+                               trajectory and search-area visualisation, with positioning accuracy and
+                               uncertainty.
+
+
+
+6. Deliverables
+    •   Working hardware prototype of the distress beacon and ground-based satellite payload replica.
+    •   RF signal transmission, reception and beacon decoding demonstration.
+    •   Demonstration of the selected position, velocity and time (PVT) estimation and localisation
+        method, including positioning accuracy and uncertainty.
+
+
+                                                       2
+                                     INGENIUM’27
+                                         Space Tech - VyomIC
+
+
+    •    Ocean-drift prediction, trajectory estimation and search-area visualisation.
+    •    Hardware architecture, circuit diagrams, bill of materials and source code.
+
+7. Evaluation Criteria
+ Criterion                          Weight     What judges look for
+
+ Working hardware prototype         30         Working distress beacon and ground-based satellite payload
+                                               replica.
+
+ RF transmission and reception      20         Distress signal transmitted by the beacon, then received and
+                                               decoded at the payload replica.
+
+ Location detection                 20         Position estimated with the selected method, with positioning
+                                               accuracy and uncertainty reported.
+
+ Drift prediction                   10         Ocean-current and wind data used in a vessel-drift model to
+                                               predict movement over time.
+
+ Cost and power optimisation        10         Low-cost, battery-powered, power-efficient design.
+
+ Innovation and LEO-PNT             10         Novelty of approach and potential to integrate with LEO
+ integration potential                         positioning, navigation and timing (PNT).
+
+ Total                              100
+
+
+
+
+                                                      3
+

@@ -1,0 +1,242 @@
+                                     INGENIUM’27
+                                    DEFENCE - CONSTELLI
+
+
+
+Challenge B: Eb/N0 and SNR Estimator
+ Field                          Details
+
+ Problem ID                     PS-01
+
+ Title                          Eb/N0 and SNR Estimator
+
+ Domain / Track                 Defence
+
+ Type                           Hardware + Software (hardware is the main deliverable)
+
+ Submitted by                   CONSTELLI
+
+
+
+Problem statement
+Receivers display Eb/N0 so that operators can judge the link margin, and a wrong reading leads to
+wrong decisions during a flight test. Build a blind (non-data-aided) estimator that reports Eb/N0 for
+every block of 1,024 bits, for three telemetry modulations. It must stay accurate from 2 to 20 dB and
+follow a link whose quality changes during the recording.
+
+The modulation and bit rate of each file are given. Amplitude, carrier offset, carrier phase and timing
+phase are not.
+
+Signal specification
+ Parameter                                  Value
+ Modulations                                BPSK, QPSK, PCM/FM
+ Bit rate                                   100 kbps to 1 Mbps, given in the metadata
+                                            Integer oversampling of 8 or 10 samples per bit, given in the
+ Sample rate
+                                            metadata
+ File length                                20 blocks of 1,024 bits (20,480 bits)
+                                            2 to 20 dB. It may be constant, vary smoothly as a linear ramp, or
+ Eb/N0
+                                            change in steps within a file
+ Carrier frequency offset                   Up to ±2% of the bit rate
+ RRC roll-off (BPSK, QPSK)                  0.25 to 0.50, given in the metadata
+                                            Random carrier and timing phase, arbitrary amplitude and mid-
+                                            file gain steps. Some files also contain noise shaped by a receiver
+ Other impairments
+                                            IF filter, so the noise outside the signal's main band is weaker
+                                            than inside it
+                                            sample_rate_hz, num_samples, modulation, bit_rate_bps,
+ Metadata revealed
+                                            and rolloff for BPSK and QPSK
+
+
+
+Block k covers bits 1,024k to 1,024k + 1,023, and the first bit starts at the first sample of the file. The
+true Eb/N0 of a block uses the signal power within that block and the noise density inside the signal's
+main band. Gain steps do not change the true value.
+                                       INGENIUM’27
+                                      DEFENCE - CONSTELLI
+
+Hardware prototype requirements
+Integer oversampling (8 or 10 samples per bit) gives 8,192 or 10,240 samples per block, which entry-
+level SDRs can stream continuously. The finale demo uses bit rates of 100 to 300 kbps at 8 samples per
+bit (0.8 to 2.4 MSa/s). Challenge B needs a transmit-capable SDR.
+
+    ▪     Continuous IQ streaming. 0.8 to 2.4 MSa/s continuous capture into a ring buffer, without
+          dropped samples across at least 20 consecutive blocks. Check the sample counter to detect
+          drops.
+    ▪     Fixed RX gain. Hardware AGC disabled and RX gain fixed, so that TX gain steps reach your
+          estimator unchanged. Your Eb/N0 reading must not move when they occur.
+    ▪     Loopback link. A TX-capable SDR such as ADALM-Pluto in coaxial loopback through a fixed
+          attenuator that keeps the RX input safe (30 dB or more). Two SDRs, one transmitting and one
+          receiving over a cable, also work.
+    ▪     Eb/N0 control and truth. Set Eb/N0 by adding calibrated noise to the transmitted samples in
+          software, and create ramps and steps by changing that noise level. Attenuators alone cannot
+          reach 2–6 dB reliably, because signal leaking inside the SDR bypasses them. Transmit known
+          bits so the true Eb/N0 can be measured with a data-aided method next to your blind estimate.
+    ▪     Live display. Feed the ring buffer to your estimator (Python or C++, or an optional FPGA
+          moment accumulator) and show a scrolling link-margin plot.
+
+Required output
+One results.csv with one row per block and these columns:
+
+ Column                     Content
+ file                       File name without extension
+ block                      Block index, starting at 0 (0 to 19)
+ ebn0_db                    Estimated Eb/N0 for the block in dB
+                            Your estimate of the one-sigma error of that value in dB. It is reviewed in the
+ uncertainty_db
+                            report and viva but not scored automatically.
+
+
+
+Deliverables by phase
+ Phase             Deliverable
+                   A source for all three modulations with exact Eb/N0 control and time-varying Eb/N0
+ Phase 1
+                   profiles. Conformance outputs, design note and video.
+                   Estimator runnable with the standard command. Results for your hidden set. A report with
+ Phase 2
+                   bias and RMS-error curves against true Eb/N0 for each modulation.
+ Finale            Live hardware link-margin monitor demo, outputs for the live twist, viva and presentation.
+
+
+
+Phase 1 conformance
+The conformance pack gives 6 cases: each modulation at 4 dB and at 14 dB, with a bit file and fixed
+parameters. For each case, submit the noise-free and noisy files from your source. The fidelity (≥ 0.95)
+and Eb/N0 calibration (±0.2 dB) checks are the same as for Challenge A, and all 6 cases must pass.
+                                       INGENIUM’27
+                                     DEFENCE - CONSTELLI
+
+Scoring
+For each block the error is e = estimated − true Eb/N0, in dB. Blocks with a true Eb/N0 of 6 dB or less
+carry double weight (w = 2, otherwise w = 1), because that is where estimators struggle. The weighted
+RMS error is:
+
+                                        E_rms = √( Σ w·e² ÷ Σ w )
+
+Blocks are also grouped by modulation and by 2 dB bands of true Eb/N0. For every group whose mean
+error is outside ±1.0 dB, a bias penalty of 0.2 dB is added. Your Phase 2 result is E = E_rms + penalties,
+and lower is better. A missing block counts as an error of 10 dB. Finale hardware demos are evaluated
+on how quickly and accurately the display follows live Eb/N0 steps and ramps, and on whether it stays
+steady during TX gain steps.
+
+
+
+
+Submission Guidelines
+Hardware-software integration
+To ensure your hardware prototype pairs seamlessly with your Phase 2 receiver without rewriting core
+DSP or machine learning algorithms, structure your receiver around a modular IQ input wrapper:
+
+                                                                               Supported Open-Source
+ Layer                     Interface & Role
+                                                                               Tools
+                           Expose a CLI flag (--source file vs. --source
+                                                                               SoapySDR, pyadi-iio, pyrtlsdr,
+ 1. IQ source wrapper      sdr) delivering standardized complex64 baseband
+                                                                               NumPy
+                           arrays to the receiver.
+                           USB RX SDRs receiving the organizers' signal over
+ 2. RF capture &                                                               GNU Radio (gr-osmosdr, gr-
+                           a coaxial cable (Challenge A), or TX-capable SDRs
+ loopback                                                                      iio)
+                           in coaxial loopback (Challenges B and C).
+                           Entry-level FPGA boards can run the T4B PN code
+ 3. Optional FPGA core     generator, delay/Doppler emulator, or               Yosys, nextpnr, LiteX, PYNQ
+                           FFT/moment accelerators.
+
+
+
+Minimum hardware
+ Challenge         Minimum hardware                                 Notes
+                   Any USB RX SDR; an RTL-SDR with TCXO is          Receive only. The organizers transmit at
+ A
+                   enough                                           the finale
+                   One TX-capable SDR (for example ADALM-           Coaxial cable and a fixed attenuator of 30
+ B
+                   Pluto), or a TX SDR plus an RX SDR               dB or more
+                   ADALM-Pluto (option 1) or an entry-level FPGA    FPGA boards cost much less but need
+ C
+                   board (option 2)                                 HDL skills
+                                         INGENIUM’27
+                                     DEFENCE - CONSTELLI
+
+Folder structure
+ Path                  Contents
+ /source               Simulation source code
+ /solution             Receiver, estimator or classifier code, with run.py or run_solution.m
+                       SDR/FPGA driver scripts, GNU Radio flowgraphs, or HDL gateware for the Finale
+ /hardware
+                       prototype
+ /conformance          Phase 1 conformance outputs, named as in the conformance pack
+ /results              results.csv for the hidden set (Phase 2)
+ /docs                 Design note, report, hardware wiring/calibration diagram and experiment log, as PDF
+                       How to run everything, the open-source tool versions used, hardware setup steps and
+ README.md
+                       the Git repository link
+
+
+Submit one ZIP archive per phase, named <TeamID>_<Phase>.zip.
+
+
+
+
+Expected Difficulties and Guidance
+This section shows where each challenge is likely to be hard, what background helps, and where AI
+assistants tend to fall short. It is meant for teams and their mentors. AI use is unrestricted, but the steps
+below are where understanding, not generated code, decides the score.
+
+Overview
+                            Overall
+ Challenge                                   Background that helps                Suggested team mix
+                            difficulty
+ B. Eb/N0 and SNR           Easy to          Digital modulation, noise and SNR,   Open from 3rd semester;
+ estimator                  moderate         basic estimation                     one senior member helps
+
+
+In mixed-semester teams, junior members can own the simulation source, testing, dashboard and
+hardware setup, while senior members lead the estimation algorithms. Every member should still be
+able to explain the whole pipeline.
+
+Challenge B: where teams may struggle
+    ▪    PSK after RRC filtering. The envelope is not constant, so a moment-based (M2M4) estimator
+         is biased unless teams matched-filter and recover symbol timing, or calibrate the bias against
+         roll-off. This is the main technical work.
+    ▪    Shaped noise. In shaped-noise files, measuring noise across the full sampled band under-
+         estimates the in-band noise and over-estimates Eb/N0.
+    ▪    Low Eb/N0. Blocks at 2–6 dB count double, and one block holds only 8,192 to 10,240 samples,
+         so both bias and variance matter.
+    ▪    Gain steps inside a block. A step in the middle of a block mixes two power levels in one
+         estimate.
+                                     INGENIUM’27
+                                    DEFENCE - CONSTELLI
+
+    ▪   Scaling. Eb/N0, Es/N0 and SNR in the sampled band differ by known factors. Mixing them up
+        is the most common Phase 1 failure.
+    ▪   Hardware. Dropped samples at 2.4 MSa/s on laptops or a Raspberry Pi, AGC left on, and
+        leakage inside the SDR that limits how low the SNR can go with attenuators.
+
+Where AI helps least
+AI assistants will quickly produce simulation sources, baseline estimators and classifiers. They help least
+with:
+
+    ▪   The gap between simulation and real SDR captures in Challenge B.
+    ▪   Debugging live SDR and FPGA setups.
+    ▪   Correcting estimator bias at low Eb/N0, where only careful measurement shows what is wrong.
+
+Teams that check results against their own measurements, not only against what generated code
+reports, will score better.
+
+
+
+NOTE :
+The teams need not follow the exact phases mentioned in this document.
+
+For the Round 1 you can submit Abstract and start working on the prototype.
+
+For Round 2 – Finish the Phase 1 Deliverables and try implementing the Phase 2 Deliverables too
+
+(Teams with better progress and implementation will be forwarded to final round)
+

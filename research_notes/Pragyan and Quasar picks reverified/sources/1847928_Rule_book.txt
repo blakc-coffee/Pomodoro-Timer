@@ -1,0 +1,122 @@
+1. Eligibility and team formation
+1.​ Sangam is exclusively open to students of NIT Tiruchirappalli.
+2.​ Ingenium is open to students from colleges across India.
+3.​ Each team must consist of 2–5 members.
+4.​ All members of a team must belong to the same institution. Cross-department teams
+    are allowed.
+5.​ Each team must nominate one member as the team leader and primary point of
+    contact.
+6.​ A participant cannot be part of more than one team.
+7.​ All registration details must be accurate and complete.
+8.​ Changes to team composition after Round 1 require prior approval from the
+    organisers.
+
+
+2. General guidelines
+1.​ Each team must select exactly one problem statement from the available domains.
+2.​ Teams must develop solutions that address the requirements of their selected
+    problem statement.
+3.​ All submissions and prototypes must represent the team's own work.
+4.​ Plagiarism, copying or misrepresentation of another team's work will result in
+    disqualification.
+5.​ Teams must adhere to all submission deadlines and competition guidelines.
+6.​ Participants may seek guidance from faculty members, mentors or industry
+    professionals during development.
+
+
+3. Round 1 – Abstract and PPT Submission (Online)
+1.​ Teams must submit a PowerPoint presentation explaining their proposed solution.
+2.​ There is no compulsory PPT template. Teams may use their own presentation
+    format.
+3.​ The PPT should clearly cover:
+        ○​ Understanding of the problem statement.
+        ○​ Proposed solution and working principle.
+        ○​ Hardware components and technologies involved.
+        ○​ Proposed implementation approach.
+        ○​ Expected outcomes and feasibility.
+        ○​ Estimated cost
+4.​ Submissions must be made through the official submission channel before the
+    deadline.
+5.​ Incomplete or late submissions may not be considered.
+6.​ Shortlisting will be based on innovation, feasibility, relevance and quality of the
+    proposed solution.
+4. Round 2 – Prototype Evaluation (Online)
+1.​ Shortlisted teams must demonstrate their prototype through a live online session.
+2.​ Teams must have completed at least 50% of their proposed prototype by this
+    stage.
+3.​ The demonstration must showcase the progress made towards implementing the
+    proposed solution.
+4.​ Teams must explain their technical implementation and components developed.
+5.​ The prototype must remain consistent with the solution proposed in Round 1. Major
+    changes must be justified.
+6.​ Teams must ensure a stable internet connection and a functional demonstration
+    setup.
+7.​ Further shortlisting will be based on technical progress, feasibility and
+    implementation.
+8.​ Requests for rescheduling due to unavoidable circumstances will be considered on a
+    case-by-case basis by the organisers.
+
+
+5. Round 3 – Final Evaluation (Offline at NIT Trichy)
+1.​ Shortlisted teams must attend the final round during Pragyan at NIT Tiruchirappalli.
+2.​ All registered team members must be physically present for the final round.
+3.​ Teams must bring their completed and functional hardware prototypes.
+4.​ Each team will be allotted 15 minutes for its final presentation and demonstration.
+5.​ The presentation must cover the problem, proposed solution, technical
+    implementation, prototype demonstration and results.
+6.​ All team members must be familiar with the project and be prepared to answer
+    questions from the judges.
+7.​ Teams must adhere to the presentation schedule and instructions provided by the
+    organisers.
+8.​ Failure to attend the final round may result in disqualification.
+
+
+6. Hardware and financial responsibilities
+1.​ Teams are entirely responsible for procuring the components and materials required
+    for their projects.
+2.​ All expenses related to prototype development, transportation and other project
+    requirements must be borne by the participants.
+3.​ All prototypes must comply with applicable electrical and general safety
+    requirements.
+4.​ Hazardous materials and unsafe demonstrations are strictly prohibited.
+5.​ Any special infrastructure or equipment requirements must be communicated to the
+    organisers in advance.
+6.​ Participants are responsible for the safety and maintenance of their own equipment.
+7. Intellectual property and originality
+1.​ Projects must be original and must not infringe on third-party intellectual property.
+2.​ External libraries, datasets, designs and resources used must be appropriately
+    acknowledged.
+3.​ Previously developed projects must be disclosed, and teams must clearly explain the
+    new contributions made for the competition.
+4.​ Teams must not share confidential problem statement information or another team's
+    work without permission.
+
+
+8. Judging and evaluation
+1.​ Projects will be evaluated by judges appointed by the organisers.
+2.​ Evaluation criteria will be communicated to participants wherever applicable.
+3.​ Judges' decisions will be final.
+4.​ Organisers reserve the right to disqualify teams for plagiarism, misconduct, false
+    information or violations of competition rules.
+5.​ Any disputes or concerns must be raised with the organising team.
+6.​ Organisers reserve the right to modify competition rules or schedules when
+    necessary, with appropriate notification.
+
+
+9. Prizes, certificates and accommodation
+1.​ Prizes will be awarded separately for each domain.
+2.​ Prize distribution will follow the official event announcement.
+3.​ E-certificates will be provided to participants for participation in the competition.
+4.​ Physical certificates will be provided only to teams shortlisted for the final round.
+5.​ Accommodation for Ingenium finalists will be available on a paid basis, subject to
+    availability and arrangements communicated by the organisers.
+
+
+10. Communication and queries
+1.​ Participants must regularly check their registered email addresses and official
+    communication channels for updates.
+2.​ Any queries or clarifications regarding the competition must be directed to the
+    organisers through the official communication channels.
+3.​ Participants are responsible for staying informed about announcements, deadlines
+    and schedule changes.
+

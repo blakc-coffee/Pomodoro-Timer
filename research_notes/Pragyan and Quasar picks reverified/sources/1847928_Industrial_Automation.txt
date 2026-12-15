@@ -1,0 +1,267 @@
+                                          INGENIUM’27
+                         Industrial Automation – INTECH Additive
+
+Hackathon Problem Statement: Early Failure Detection in LPBF
+ Field                          Details
+
+ Problem ID                     PS-02
+
+ Title                          Early Failure Detection in LPBF: A low-cost hardware testbed with AI early-
+                                warning
+
+ Domain / Track                 Manufacturing (Additive Manufacturing)
+
+ Type                           Hardware + Software (hardware is the main deliverable)
+
+ Submitted by                   INTECH ADDITIVE
+
+
+
+1. Background
+A failed laser powder bed fusion (LPBF) build wastes hours of machine time, expensive powder and
+often a part that cannot be remade. In LPBF, a laser melts metal powder layer by layer to build a part.
+Most failures show early signs in the layers before the build is lost, but these are easy to miss while the
+machine runs unattended.
+
+2. Problem Statement
+Early signs of a developing LPBF failure appear in the layers before the build is lost, but they go
+unnoticed while the machine runs unattended. There is no low-cost way to build, fault-inject and test an
+early-warning system that spots a developing failure, says what it is and where it is, and stops the
+machine before the build is lost.
+
+3. Objective
+Participants shall design and build a desktop powder-bed testbed that runs a layer-by-layer build, senses
+it and has faults injected into it, together with a detector that spots a developing failure early, so that
+the failure is identified by type and location and the machine is paused before the build is lost. The
+testbed is an analogue of an LPBF machine’s layer cycle. It does not melt metal. A successful solution
+shall:
+
+    •    Run an automatic layer-by-layer powder-spreading build, with imaging and non-camera sensing
+         on every layer.
+    •    Reproduce and inject at least three failure modes in a commanded, repeatable way.
+    •    Detect a developing failure early, state what it is and where it is (layer and plate region), and
+         pause the machine on a CRITICAL alert.
+
+
+
+
+                                                       1
+                                     INGENIUM’27
+                       Industrial Automation – INTECH Additive
+4. Scope
+In scope: a desktop powder-bed hardware testbed (layer cycle, imaging, sensing, fault injection,
+controller, closed-loop pause); a layer-by-layer detector and operator view; team-recorded data from
+the testbed; and the documentation and live demonstration listed in Section 7.
+
+Out of scope: melting of metal or any other material; use of a real LPBF machine; and a pre-assembled
+complete testbed.
+
+5. Requirements
+Section 5 lists the minimum requirements. Appendix A is an optional reference design; teams may build
+differently as long as they meet these minimums and the safety rules.
+
+5.1 Hardware requirements
+ Item                        Minimum requirement
+
+ Layer cycle                 Each layer, the build plate lowers (or the recoater rises) and a blade or roller
+                             spreads a fresh powder layer over a bed of roughly 80 × 80 mm or larger. At
+                             least 20 consecutive layers run automatically. The team declares its layer time,
+                             which must not exceed 20 seconds.
+
+ Imaging                     Fixed camera with controlled lighting (raking light recommended); at least one
+                             image per layer after recoating, tagged with layer number, at a resolution that
+                             shows the implemented faults (about 640 × 480 or better).
+
+ Sensing                     At least two non-camera sensor channels per layer, able to reveal the faults the
+                             team implements (for example vibration, zone temperatures, fan speed,
+                             pressure or motor current).
+
+ Fault injection             Commanded by mode, severity, start layer and ramp; faults build up over at
+                             least 3 layers. At least two modes are injected automatically (servo, relay or
+                             PWM). At most one may be manual, at a layer announced only on the scheduler
+                             console, which logs it.
+
+ Controller                  A microcontroller (Arduino, ESP32 or similar) runs motors, sensors and
+                             actuators; a laptop or Raspberry Pi runs the detector over USB or Wi-Fi.
+                             Commands: start layer, pause, resume, emergency stop, inject fault, read
+                             sensors.
+
+ Closed loop                 On a CRITICAL alert the testbed pauses itself and lights a physical indicator (LED,
+                             tower light or buzzer). Resuming is manual.
+
+ Failure modes               Reproduce at least three failure modes, including one visible in the camera
+                             (collision or spreading) and one visible in a non-camera sensor (overheating, lack
+                             of fusion or gas flow). Teams may use any mechanism and must state what each
+                             fault represents. Optional reference analogues are given in Appendix A.
+
+
+
+
+                                                     2
+                                     INGENIUM’27
+                      Industrial Automation – INTECH Additive
+Item                        Minimum requirement
+
+Safety (mandatory)          No melting or burning of any material; heated surfaces at most 80 °C, enforced
+                            in firmware and backed by a hardware thermal cutoff or thermostat set at or
+                            below 80 °C. PTC heaters rated above 80 °C are not allowed because firmware
+                            cannot cap them.
+                            Powder: fine salt or baking soda only. No flour, starch, sugar, silica or talc. Wear
+                            a dust mask.
+                            12 V or 24 V certified supply only, no exposed mains; physical emergency stop
+                            that cuts motors and heaters; keep powder off electronics.
+                            Lasers are optional and must be Class 2 (1 mW or less). Organizers may refuse
+                            any unsafe testbed.
+
+Budget                      Cap of ₹15,000 (about US$170), excluding the team’s laptop and tools. A
+                            reference build of about ₹12,000 is feasible. Reusing old 3D-printer or CNC
+                            parts, webcams and power supplies is encouraged. Use common hobby parts
+                            with short delivery times. Teams build the testbed themselves; a pre-assembled
+                            complete testbed is not allowed.
+
+
+5.2 Software requirements
+Item                        Minimum requirement
+
+Detector                    Runs layer by layer using only data up to the current layer (using later layers is
+                            disqualifying), and fuses at least one image channel with one sensor channel.
+                            The detector may be machine-learning, statistical or rule-based, but its model or
+                            thresholds must be trained or calibrated on the team’s own recorded runs (not
+                            hard-coded to the demo seed), and the write-up must say which approach is
+                            used.
+
+Inputs / Outputs            Output per layer, printed and logged: layer, risk_score (0–1), alert_level (OK,
+                            WARNING, CRITICAL), failure_type (one of the implemented modes or
+                            unknown), and location (a grid cell of at least 4 × 4, or millimetre box; for heat
+                            modes, the team’s heater-zone layout, at least 2 × 2, is acceptable if stated).
+
+Performance                 Runs in under 10 seconds per layer, and faster than the testbed’s layer cycle.
+
+Operator view               A simple dashboard or console showing the latest bed image, sensor traces, risk
+                            score and alert list with layer, type and location.
+
+One command                 python run.py --seed N runs a build on the hardware. The seed sets the fault
+                            schedule (mode, onset, severity), which is written to a separate ground-truth log
+                            that the detector cannot read. The run ends by printing the results.
+
+Scoring definitions         Onset is the first layer with non-zero fault severity; the failure layer is where
+                            severity would ruin the build (declared per mode). The detection is the first
+                            CRITICAL alert. CRITICAL before onset is a false alarm; between onset and failure
+                            it is a detection with lead time = failure layer − alert layer; none by the failure
+                            layer is a miss.
+
+
+
+
+                                                     3
+                                        INGENIUM’27
+                        Industrial Automation – INTECH Additive
+6. Data and Resources
+Teams record their own runs on the testbed: at least 4 healthy runs and 2 per implemented fault, each
+of 20 or more layers, with ground-truth logs. Split training and test by run and lock the test runs before
+tuning; at least two healthy runs and one run of every implemented fault must be in the locked test set.
+Because fault runs are few, a detector trained on healthy runs only (anomaly detection) is acceptable.
+Simulated or public data (cited, with licence) may be added for training. No confidential data may be
+used.
+
+7. Deliverables
+    •   Working testbed, demonstrated live; source code (firmware, detector, dashboard) with a
+        README.
+    •   One-page hardware data sheet: block diagram, wiring, bill of materials with prices paid, and
+        what each part represents.
+    •   Two-page write-up: method, results, limits, and a plain statement of what is real, simulated and
+        assumed. Plus a two-minute backup video of one full run.
+    •   Five-minute demo plus five minutes of questions. A judge picks the seed; the team runs a 12-
+        layer hardware build (shorter than the 20-layer recorded runs so that it fits the demo slot; the
+        seed sets the fault onset between layers 3 and 6, ramping over at least 3 layers). Healthy layers
+        appear, the fault develops, an alert shows type, layer and location, and the machine pauses. The
+        run’s results table is then shown. The seed must not have been used for tuning.
+
+8. Constraints and Rules
+    •   Open-source libraries and pretrained models are allowed, with credit. Claims must be
+        reproducible from the submitted code.
+    •   State plainly what is real, simulated and assumed (for example, that salt and heaters stand in for
+        metal powder and a melt pool).
+    •   Teams build the testbed themselves; a pre-assembled complete testbed is not allowed. Spend
+        must stay within the ₹15,000 cap, with true prices.
+    •   No confidential data. Simulated or public data must be cited with its licence. Training and test
+        data are split by run, and test runs are locked before tuning.
+    •   Disqualification: the detector using data from later layers. Organizers may also refuse any unsafe
+        testbed.
+
+9. Evaluation Criteria
+ Criterion                         Weight    What judges look for
+
+ Hardware prototype and live       30        Runs 20+ layers automatically on recorded runs; camera and
+ demo                                        two other sensors working; three modes reproduced, two
+                                             injected automatically; CRITICAL pauses the machine; safe.
+
+
+
+
+                                                     4
+                                         INGENIUM’27
+                         Industrial Automation – INTECH Additive
+ Criterion                          Weight    What judges look for
+
+ Early detection performance        25        Lead time, share of failures caught and false alarms per 100
+                                              healthy layers, per failure mode, on the seed run and the locked
+                                              test runs.
+
+ Validation honesty                 15        Train and test separated by run, no leakage, honest limits and
+                                              real-versus-analogue statement.
+
+ Cost, feasibility and              10        Spend within the cap with true prices; processing within the
+ documentation                                layer time; another team could rebuild it from the data sheet.
+
+ Software and operator view         10        Required output per layer, clear alerts with layer and location,
+                                              one-command run. Optional extras: why an alert fired, a
+                                              recommended action.
+
+ Innovation                         5         Clever sensing, fault injection or signal fusion; handling of
+                                              unseen failure types.
+
+ Presentation and relevance         5         Cost-saving story and how it would carry over to a real LPBF
+                                              machine.
+
+ Total                              100
+
+Tie-breakers: lower false alarm rate, then earlier average detection.
+
+Appendix A. Reference design (optional, non-binding)
+This appendix is one way to meet Section 5. It is not required and earns no credit for similarity. Teams
+may use different mechanisms if they state what each fault represents and follow the safety rules in
+Section 5.1.
+Reference fault analogues (analogue; injection; sensing)
+Recoater collision: raised pin or bump (1–3 mm) on the plate, or blade set too low; servo pop-up pin
+that rises each layer, or shim under the blade; vibration, DC-motor current or driver stall detection,
+image streaks.
+Powder spreading: nicked blade, short feed, clumped powder; notched blade or hopper gate servo;
+camera, raking light.
+Overheating: local hot spot; one heater zone driven above setpoint; zone probes, IR sensor or thermal
+array.
+Lack of fusion: cold zone (too little energy); one heater zone driven below setpoint; same as
+overheating.
+Gas flow or filter: restricted airflow over the bed; servo flap or paper over the fan inlet; fan speed,
+current, pressure.
+Heat modes: a 2 × 2 grid of small 12 V heating elements (power resistors or cartridge heaters with
+temperature feedback; PTC only if rated 80 °C or lower) under a thin aluminium plate, each switched by
+a MOSFET, gives hot and cold spots a location. Leave air gaps between zones, because aluminium
+spreads heat sideways, and allow a warm-up before the run.
+
+
+                                                      5
+                                      INGENIUM’27
+                        Industrial Automation – INTECH Additive
+Sensing notes: a stepper motor’s current is regulated by its driver and does not show load, so use
+vibration, driver stall detection, or a DC-driven recoater with a current sensor. Four temperature probes
+locate heat faults at 2 × 2 resolution; an IR array allows 4 × 4 but typically costs about ₹2,000–8,000.
+Practical tips: use dried fine salt, since salt clumps in humid air. Baking soda decomposes when warm, so
+keep it away from heated zones. Fix camera focus and exposure so image changes come from the
+powder, not the camera.
+
+
+
+
+                                                    6
+
