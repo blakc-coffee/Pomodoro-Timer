@@ -4,18 +4,29 @@ Written 15 Dec 2026. Sources: `ps_verified.json`, `council_decisions.md`, `verif
 
 ---
 
+## Browser check, 15 Dec 2026
+
+Checked on the official pages ([unstop.com](https://unstop.com/hackathons/inceptrix-30-faculty-of-engineering-and-technology-jain-deemed-to-be-university-1794479), [inceptrix-hackathon.devpost.com](https://inceptrix-hackathon.devpost.com/), [inceptrix.in](https://inceptrix.in/)). Where this block and the sections below disagree, this block wins.
+
+- **Deadline conflict:** Devpost closes **24 Dec 2026, 5:00 PM IST**; Unstop closes 24 Dec, 11:59 PM. Submit by 5 PM.
+- Round 1 is free and covers problem, solution, tech stack, feasibility, implementation approach, **team roles and prototype material**. Evaluation 1–10 Jan; finalists 10–11 Jan; **top 120 teams** pay ₹1,000 between 11 and 20 Jan; on-ground final 19–20 Feb.
+- Teams of **4–5 with at least one woman** (confirmed on Unstop, Devpost and inceptrix.in). College students only. Our trio needs at least one more member, including a woman.
+- Prize ₹1,25,000 / ₹75,000 / ₹50,000. Venue: FET campus, JAIN, Kanakapura Road. Hybrid entry: submissions come via Devpost and Unstop.
+
+---
+
 ## 1. At a glance
 
 | Item | Detail |
 |---|---|
 | Organiser | Tech Council, Faculty of Engineering and Technology, JAIN (Deemed-to-be University) |
 | Theme | "Intelligence Unbound – Beyond Every Boundary". Open innovation, **no tracks** (one aggregator mentions a "green computing track", unverified) |
-| Round 1 | Online idea submission, **free**, due **24 Dec 2026, 5 PM** (assume IST). Format (PPT, PDF or video) not confirmed: check Unstop/Devpost today |
+| Round 1 | Online idea and prototype presentation, **free**. Due **24 Dec 2026, 5:00 PM IST** on Devpost (Unstop says 11:59 PM; use the earlier time). |
 | Round 1 review | Double-blind jury review, **1–9 Jan 2027** |
 | Final | On campus in Bengaluru, **24 hours, 19–20 Feb 2027**. Every finalist must attend in person |
 | Fee | Round 1 free; **₹1,000 per team** if shortlisted |
 | Team size | **4–5 members, at least one woman (mandatory)** |
-| Prize | ₹2,50,000 pool. 2.0 paid ₹1,00,000 / ₹50,000 / ₹25,000 for the top three; the 3.0 split is unverified |
+| Prize | ₹2,50,000: **₹1,25,000 / ₹75,000 / ₹50,000** (Unstop, inceptrix.in). |
 | Field size | 2.0 had 500–600+ registered teams and 100 shortlisted |
 | Payout | Indian organiser, INR bank transfer. No W-8BEN or forex issue |
 

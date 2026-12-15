@@ -4,6 +4,15 @@ Written 15 Dec 2026. Sources: `ps_verified.json`, `verification.md`, `council_de
 
 ---
 
+## Browser check, 15 Dec 2026
+
+Checked on the official pages ([impact-hack.com](https://impact-hack.com/)). Where this block and the sections below disagree, this block wins.
+
+- **Eligibility confirmed:** "run by students, for students, including recent graduates, **from any country**". You must be 18+. So the Mumbai hub (Mumbai Enterprise Campus) is open to non-Bristol students.
+- Free (meals included). MLH official event. Tickets go live **11 Jan 2027**; pre-register on impact-hack.com now. Solo sign-up allowed, with teams formed before the start. Venue open 24 hours from Saturday morning to Sunday afternoon. 500 students across the two hubs.
+
+---
+
 ## 1. At a glance
 
 | Item | Detail |
@@ -13,11 +22,11 @@ Written 15 Dec 2026. Sources: `ps_verified.json`, `verification.md`, `council_de
 | Dates | **13–14 Feb 2027** (start times not found) |
 | Scale | 300–500 students across both hubs (sources conflict) |
 | Challenge areas | "Sustainability, health, finance, and beyond". **No tracks published.** Sponsors set challenge tracks with custom prizes; sponsor judges sit on the main panel |
-| Rounds and deadlines | **No screening round or registration deadline found [unverified].** Expect registration only, then a final submission at the end of the 24 hours |
+| Rounds and deadlines | No screening round. **Tickets go live 11 Jan 2027**; pre-register now. |
 | Team size | Not found **[unverified]** |
-| Fee | One listing says free **[unverified]** |
+| Fee | **Free** (official FAQ). |
 | Prize | Not published; non-cash prizes (interviews, office visits) possible |
-| Eligibility | **Not confirmed that non-Bristol students may enter the Mumbai hub** |
+| Eligibility | **Confirmed: students and recent graduates from any country, 18+.** |
 
 **Go / no-go: CONDITIONAL on eligibility.**
 - Email the organisers (contact via impact-hack.com) by early January: may students from other Indian colleges join the Mumbai hub; team size; registration deadline.

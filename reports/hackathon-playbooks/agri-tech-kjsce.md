@@ -4,6 +4,19 @@ Written 15 Dec 2026. Sources: `ps_verified.json`, `verification.md`, `council_de
 
 ---
 
+## Browser check, 15 Dec 2026
+
+Checked on the official pages ([unstop.com](https://unstop.com/hackathons/agri-tech-hackathon-2027-24-hours-to-hack-the-harvest-k-j-somaiya-college-of-engineering-kjsce-vidyavihar-1792152), [ecesa-agritech2027.vercel.app](https://ecesa-agritech2027.vercel.app/), [ecesa-agritech2027.vercel.app](https://ecesa-agritech2027.vercel.app/problem-statements)). Where this block and the sections below disagree, this block wins.
+
+- Round 1: a **5–6 page abstract (PDF, maximum) + an unlisted YouTube video of 5–7 minutes**, pitched as if to a farmer. Due **27 Dec 2026, 11:59 PM IST**. Shortlist 7 Jan, 8:30 PM.
+- **Fee confirmed:** registration is free, but **₹500 per team** is paid in the Round 2 portal (7–18 Jan). **Only paid teams can claim a problem statement.** Hardware PS drop 13 Jan, 6 PM (first come, first served, live slot counts); software PS drop 26 Jan, 6 PM.
+- Sprint: 28 Jan 9:00 AM to 29 Jan 9:00 AM at KJSSE Vidyavihar; final pitches 29 Jan 1 PM.
+- Team **3–4**; cross-college allowed; students only (UG/PG, any stream). Members cannot change after finalising.
+- Prize ₹3,50,000: ₹1,50,000 / ₹1,20,000 / ₹80,000. **Pre-existing projects are not allowed.** Each team submits one abstract.
+- The 2026 archive has 52 statements (e.g. crop-health sensor, farm rover, spray drone, smart storage, quality grading); 2027 statements are still "in the vault".
+
+---
+
 ## 1. At a glance
 
 | Item | Detail |
@@ -15,8 +28,8 @@ Written 15 Dec 2026. Sources: `ps_verified.json`, `verification.md`, `council_de
 | Problem statements | **Hardware PS go live 13 Jan 2027; software PS go live 26 Jan 2027.** Or bring your own under Open Innovation |
 | Themes (Round 1) | Next-Gen Agri-Tech, Agri-Market Access, **Farmer Empowerment**, Green Growth, Open Innovation |
 | Team size | **3–4** (our trio fits) |
-| Fee | Listed as free, **but** the official site reportedly says "only paid teams can claim a problem statement". Expect a fee after shortlisting **[unverified]** |
-| Prize | ₹3.5L total per Hackathon Radar (another listing says ₹2L); split not found **[unverified]** |
+| Fee | Free to register; **₹500 per team after shortlisting** (confirmed on the official site). Only paid teams can claim a PS. |
+| Prize | **₹3,50,000: ₹1,50,000 / ₹1,20,000 / ₹80,000** (Unstop, confirmed). |
 | Jury | Last edition (Mar 2025) used **three jury rounds**; 2025–26 edition gave a **"Best Hardware Implementation"** award |
 | Past partner | KIAAR (K J Somaiya Institute of Applied Agricultural Research), next to Godavari Biorefineries' sugar complex. 2027 partner unconfirmed |
 

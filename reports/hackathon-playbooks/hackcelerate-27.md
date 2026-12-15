@@ -6,6 +6,15 @@ Team: 3 students (ML/software x2, hardware builder x1) plus three AI coding agen
 
 ---
 
+## Browser check, 15 Dec 2026
+
+Checked on the official pages ([hackcelerate27.devfolio.co](https://hackcelerate27.devfolio.co/), [www.hackcelerate.org](https://www.hackcelerate.org/)). Where this block and the sections below disagree, this block wins.
+
+- **Registration is open on Devfolio (hackcelerate27.devfolio.co) until 27 Jan 2027, 11:59 PM IST.** The Devfolio text says there is **no online idea submission or screening round**: registered teams report to the venue.
+- Organiser: Developer Students Club with the Dept of Cloud Computing & Big Data Analytics, SRM Ramapuram. Free; teams 2–4; open to students and working professionals from any institution. Prize >₹1L. Six tracks as below.
+
+---
+
 ## 1. At a glance
 
 | Item | What we know |
@@ -14,7 +23,7 @@ Team: 3 students (ML/software x2, hardware builder x1) plus three AI coding agen
 | Venue | SRM IST Ramapuram, Chennai. |
 | Organiser | Dept of CSE (Big Data Analytics & Cloud Computing). |
 | Tracks | Web3, Healthcare, Hardware & IoT, Environment & Sustainability, **Fintech**, **Open Innovation**. |
-| Round 1 (2026 pattern) | Online idea PPT on the **official template, uploaded as PDF** on Devfolio; **every member submits the same idea and PPT**; deadline was 15 Jan in 2026. Expect around **15 Jan 2027** (unverified). |
+| Round 1 | **None in 2027**: Devfolio says no online idea or screening round. Register by 27 Jan, 11:59 PM IST. |
 | Team size / fee | **2–4**; members may be from different colleges; fee not found (2026 appeared free). |
 | Prize | >₹1L. 2026: ₹50k / ₹30k / ₹20k (overall, not per track). |
 | Past winners | AuroraWave (SRM KTR), OverClocked (PSNACET/KCET/VCET), NEXARA (SMVEC). Projects unknown. |

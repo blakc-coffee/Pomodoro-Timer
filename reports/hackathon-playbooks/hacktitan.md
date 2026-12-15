@@ -4,13 +4,23 @@ Written 15 Dec 2026. Sources: `ps_verified.json`, `council_decisions.md`, `verif
 
 ---
 
+## Browser check, 15 Dec 2026
+
+Checked on the official pages ([hacktitan.devpost.com](https://hacktitan.devpost.com/), [hacktitan.devpost.com](https://hacktitan.devpost.com/rules)). Where this block and the sections below disagree, this block wins.
+
+- **Devpost page exists: hacktitan.devpost.com**, hosted by "IWU" ("IWU Hackathon"). Online. Submissions run **2 Feb 5:00 PM CST to 4 Feb 1:00 PM CST (5 Feb, 12:30 AM IST)**. Students only, legal age of majority. 311 participants.
+- **The page is mostly placeholder:** the description reads "challenge", the judges are listed as "idk", the criteria say "good presentation = more points", and the rules page has empty headings. The prize reads "$10,000", with a "state farm" $5,000 prize for 2 winners.
+- Verdict: a real listing but **not a trustworthy organiser or rulebook yet**. Do not plan around it; re-check in January.
+
+---
+
 ## 1. At a glance
 
 | Item | Detail |
 |---|---|
 | Organiser | "IWU" (not identified) |
 | Format | Online, **48 hours, 2–4 Feb 2027**. Start and end times not found |
-| Platform | Aggregators say Devpost; no Devpost page found yet |
+| Platform | Devpost: hacktitan.devpost.com (found 15 Dec; mostly placeholder text). |
 | Themes | Tags: **Beginner Friendly, Databases, DevOps**. No tracks or sponsor challenges published |
 | Team size | Solo allowed, **up to 8** |
 | Fee | None found |

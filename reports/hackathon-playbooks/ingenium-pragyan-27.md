@@ -6,18 +6,33 @@ Team: 3 students (ML/software x2, hardware builder x1) plus three AI coding agen
 
 ---
 
+## Browser check, 15 Dec 2026
+
+Checked on the official pages ([unstop.com](https://unstop.com/hackathons/ingenium-pragyan27-hardware-hackathon-national-institute-of-technology-nit-tiruchirappalli-1847928)). Where this block and the sections below disagree, this block wins.
+
+- **Both of our picks fail the rules.** Ingenium requires each team to pick exactly one published problem statement. The three published statements (Unstop attachments) are:
+  - **Defence PS-01 (Constelli): blind Eb/N0 and SNR estimator** for BPSK, QPSK and PCM/FM telemetry, per 1,024-bit block, 2–20 dB, with an SDR loopback demo (ADALM-Pluto plus a 30 dB attenuator). Scored by weighted RMS error, with low-SNR blocks counted double.
+  - **Space PS-03 (VyomIC / AeroDome): LEO satellite-based maritime search-and-rescue beacon**, with a ground SDR "payload replica", position with uncertainty, and an ocean-drift EKF. Weights: hardware 30, RF link 20, location 20, drift 10, cost/power 10, LEO-PNT innovation 10.
+  - **Industrial Automation PS-02 (INTECH Additive): early failure detection in laser powder-bed fusion** on a desktop fault-injection testbed.
+  - SpoofSentinel (GNSS spoofing) and Drone Tripwire match none of them. Both are **flagged** in `ps_verified.json`. Re-map before 31 Dec: PS-03 suits our sea-safety work (Kadal-Kavalan, zk-Ellai), and PS-01 suits the ML/DSP members.
+- **Dates changed.** Round 1 PPT (no template) is due **31 Dec 2026, 11:59 PM**. Round 2 is an **online demo of a prototype at least 50% complete, 18–24 Jan 2027**. The **final is offline at NIT Trichy on 20 Feb 2027** (Pragyan day 2), not 17 Jan.
+- **Team 2–5.** Unstop says inter-college teams are allowed, but the rule book says all members must be from the same institution (conflict: ask the organisers). NIT Trichy students cannot enter. Free.
+- Prize: ₹30,000 winner + ₹20,000 runner-up **per domain** (₹1.5L). Teams buy their own components; finalist accommodation is paid. Previously built projects must be disclosed. The 15-minute final presentation needs all members present.
+
+---
+
 ## 1. At a glance
 
 | Item | What we know |
 |---|---|
 | Format | Partner-problem-statement **hardware** hackathon. Not open innovation. |
-| Partners / tracks | Unstop: **Constelli Signals (Defence)** and **VyomIC (Space Tech / PNT)**. pragyan.org still names the Indian Navy and SAEINDIA (probably last year's text). 2026 had Space, Industrial Automation, Defence. |
-| PS release | "By 10 Dec 2026" (Drive/Unstop download). **Not yet read by us. Do this first.** |
-| Round 1 | Abstract as **PPT, PDF or video**, due **31 Dec 2026, 11:59 pm IST**. Must quote the partner PS. |
-| Round 2 | Shortlisted teams show a **working prototype at Pragyan on 17 Jan 2027**, NIT Trichy campus. |
+| Partners / tracks | Three fixed PS (Unstop attachments): Defence PS-01 Constelli Eb/N0 estimator; Industrial PS-02 INTECH LPBF failure detection; Space PS-03 VyomIC LEO maritime SAR beacon. |
+| PS release | Published. **Read 15 Dec; neither of our picks matches** (see the browser check above). |
+| Round 1 | PPT (own format), due **31 Dec 2026, 11:59 PM IST**. Covers problem understanding, working principle, hardware, implementation, feasibility and estimated cost. |
+| Round 2 | **Online demo of a prototype at least 50% complete, 18–24 Jan 2027.** Final offline at NIT Trichy on **20 Feb 2027**. |
 | Build window | About 16 days at home (1–16 Jan), not a timed on-site sprint. Pre-built code and hardware are expected. |
 | Prize | "Worth ₹1,50,000" pool. 2026 gave a winner and first runner-up per track. |
-| Team size / fee | **Not found (unverified).** Older Pragyan hardware events capped teams at 3, so a trio is safe. Check for a Pragyan registration fee. |
+| Team size / fee | **2–5**, free. Same-institution rule in the rule book vs "inter-college allowed" on Unstop (ask). |
 | Selectivity | 2026: 33 of 115 outside registrations qualified (about 29%). |
 | Venue | NIT Tiruchirappalli. About 5–6 h from Chennai by train/bus. |
 

@@ -4,18 +4,28 @@ Written 15 Dec 2026. Sources: `ps_verified.json`, `council_decisions.md`, `verif
 
 ---
 
+## Browser check, 15 Dec 2026
+
+Checked on the official pages ([hack-nation.ai](https://hack-nation.ai/)). Where this block and the sections below disagree, this block wins.
+
+- Official: **hack-nation.ai, Global AI Hackathon 8, 27–28 Feb 2027.** Applications are reviewed in batches. **The next batch closes Sat 19 Dec 2026, 1:29 PM IST** (11:59 PM PT, 18 Dec); decisions on 20 Dec.
+- Kickoff Sat 27 Feb, 17:00 UTC (10:30 PM IST); submit Sun 28 Feb, 14:00 UTC (7:30 PM IST). **No India hub** among the 18 cities, so we join online. Finals online on 6 Mar.
+- "One project, one challenge, **one team of up to four**." Challenges are revealed at kickoff; partners are named 10 Jan. Prizes $30K+ (first, second and third per track plus an overall winner), judged on **creativity, technical depth and communication**; $200K+ in credits.
+
+---
+
 ## 1. At a glance
 
 | Item | Detail |
 |---|---|
 | Format | Free, hybrid: online or at global hubs (Munich, Armenia and others in past editions; **no Indian hub confirmed**) |
 | Build window | **24 hours, 27–28 Feb 2027** (one aggregator says 48h; trust the official 24h). Start time not found: if it starts on US Eastern morning, the team builds through the Indian night |
-| Application | **Selective**: about 2,000 of 5,500+ applicants accepted in 2026. Deadline not found; apply as early as possible (by mid-Jan) |
+| Application | Batch reviews. **Next batch closes 19 Dec 2026, 1:29 PM IST**; apply now. |
 | Rule that shapes everything | **Every team must build for one official sponsor challenge.** The 2027 challenges are not yet announced, so both picks below are templates |
 | Submission | Not verified for 2027. A 2025 team's repo lists **a demo video, a tech video, a short description and a one-page report**; plan for all four plus a public repo |
 | Finals | Top 3 per challenge pitch at a **virtual final, Sat 6 Mar 2027**. A **Venture Track** follows for the top ~15 teams (judged on technical execution and venture potential) |
 | Prize | "$30K+ in cash and API credits across ~6–8 challenges", plus $200K+ in tools and credits for participants. Split TBA |
-| Team size | Not found (**unverified**); the trio should be within limits. "No idea or team required" to apply |
+| Team size | **Up to 4** (hack-nation.ai). |
 | Payout to India | US/MIT-linked organiser: expect a **W-8BEN** and PayPal/Payoneer/wire (unverified). Part of the prize may be API credits, not cash |
 
 ### Go / no-go

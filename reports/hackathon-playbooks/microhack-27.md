@@ -4,6 +4,15 @@ Written 15 Dec 2026. Sources are `ps_verified.json`, `tn_events_b.md`, `council_
 
 ---
 
+## Browser check, 15 Dec 2026
+
+Checked on the official pages ([internshala.com](https://internshala.com/competitions/microhack-27-national-hackathon/)). Where this block and the sections below disagree, this block wins.
+
+- **No official page found** (not on Unstop, Devfolio or Devpost; no SRM Easwari page found). The Internshala listing is the only source: SRM Easwari Engineering College, Geetham Auditorium; registration closes 23 Jan 2027; hackathon 25 Feb; winners 27 Feb; teams 2–4; free; Microchip dev kits as prizes.
+- Domains on Internshala: Industry 5.0 & smart manufacturing, automotive embedded systems, medical imaging & intelligent healthcare. Facts stay **unverified** until an official page appears.
+
+---
+
 ## 1. At a glance
 
 | Item | What we know |

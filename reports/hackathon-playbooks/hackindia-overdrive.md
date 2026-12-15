@@ -4,6 +4,16 @@ Written 15 Dec 2026. Sources are `ps_verified.json`, `tn_events_b.md`, `council_
 
 ---
 
+## Browser check, 15 Dec 2026
+
+Checked on the official pages ([hackindia.org](https://hackindia.org/2027/hackindia-chennai-overdrive-2027)). Where this block and the sections below disagree, this block wins.
+
+- hackindia.org: registration closes **10 Feb 2027, 03:30 UTC = 9:00 AM IST**; hacking 11 Feb 9:00 AM to 12 Feb 9:00 AM IST. Free; 1,000 spots; only shortlisted teams are emailed.
+- Teams **2–4**; every member registers individually on HackIndia. **Problem statement is open** (bring your own).
+- Judging criteria (no weights): innovation and originality, technical implementation, real-world impact, UX and usability, scalability and practicality, presentation and demo. Judges include Mahesh Chand (C# Corner) and Avneesh Aryan (HackIndia).
+
+---
+
 ## 1. At a glance
 
 | Item | What we know |

@@ -4,18 +4,29 @@ Written 15 Dec 2026. Sources are `ps_verified.json`, `tn_events_b.md`, `council_
 
 ---
 
+## Browser check, 15 Dec 2026
+
+Checked on the official pages ([unstop.com](https://unstop.com/hackathons/hacksprint-30-karpagam-academy-of-higher-education-1778597), [www.hacksprint.tech](https://www.hacksprint.tech/), [hacksprint-3.devfolio.co](https://hacksprint-3.devfolio.co/)). Where this block and the sections below disagree, this block wins.
+
+- Apply on **Devfolio (hacksprint-3.devfolio.co)**: idea PPT due **28 Dec 2026, 11:59 PM IST**. Shortlist on hacksprint.tech, **5 Jan 2027, 5:00 PM**. Final: 36 hours, 5–6 Feb at KAHE.
+- PPT covers problem, solution, innovation, feasibility, impact **and team portfolio** (past projects count in screening).
+- Teams **2–5**, free. Prize "₹1 lakh worth", split TBA.
+- **New track: Cyberwave Physical AI Challenge** (robots that sense, decide and act; simulation accepted).
+
+---
+
 ## 1. At a glance
 
 | Item | What we know |
 |---|---|
 | Host | Karpagam Academy of Higher Education (KAHE), Dept of CSE, Coimbatore |
 | Format | Online idea round (PPT), then a **36-hour offline final** for shortlisted teams |
-| Round 1 deadline | **28 Dec 2026**: registration and idea PPT. Time not published, so treat it as **28 Dec, 6:00 PM** and submit by 27 Dec **(unverified)**. One listing gives a different timeline. |
-| Shortlist announced | 4 Jan 2027 |
+| Round 1 deadline | **28 Dec 2026, 11:59 PM IST** (Devfolio and Unstop, confirmed 15 Dec). |
+| Shortlist announced | **5 Jan 2027, 5:00 PM** (hacksprint.tech). |
 | Final | **5–6 Feb 2027**, 36 hours, on campus. Start time unknown. |
 | Tracks | AgroTech, EduTech, MedTech, **WildVision Tech**, Open Innovation |
-| Team size | Not confirmed. Our trio is very likely fine (most TN college events allow 2–4) **(unverified)**. |
-| Fee | Unresolved. Earlier notes conflict between free and a finale fee **(unverified)**. |
+| Team size | **2–5** (Devfolio, Unstop). |
+| Fee | Free. |
 | Prize | 3.0 is "to be announced". Hacksprint 2.0 advertised a pool of up to ₹1 lakh. |
 | Competition | 2.0 had 4,000+ first-round registrations and 50 to 80+ finalists (sources conflict). Expect a cut of roughly 1 in 50 at the PPT stage. |
 | Listing | Appears on both Devfolio and hackindia.org. Sponsor bounties may appear late **(unverified)**. |

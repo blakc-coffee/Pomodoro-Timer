@@ -6,19 +6,34 @@ Team: 3 students (ML/software x2, hardware builder x1) plus three AI coding agen
 
 ---
 
+## Browser check, 15 Dec 2026
+
+Checked on the official pages ([unstop.com](https://unstop.com/hackathons/defy27-vellore-institute-of-technology-vit-chennai-1806122), [defy-27.devpost.com](https://defy-27.devpost.com/), [defy.daocommunity.in](https://defy.daocommunity.in/)). Where this block and the sections below disagree, this block wins.
+
+- **Round 1 deadline: 24 Dec 2026, 11:59 PM IST** (extended; Unstop details updated 14 Dec, and defy.daocommunity.in agrees). The 15 Dec date below is superseded.
+- Team **4–6** confirmed on Unstop and Devpost. Our trio must add a fourth member. Every member must also sign up at checkin.daocommunity.in.
+- Free. Students (UG/PG, any discipline). Generative AI tools explicitly allowed. MLH Code of Conduct.
+- Round 1 questions: problem (who, how they cope, why it falls short); solution; track fit; what goes on-chain and what is lost without it; business value. No prototype needed.
+- Criteria (no weights): innovation and originality, technical complexity, feasibility, real-world impact, scalability and sustainability.
+- Prize: "₹20 Lakh+" is cash **plus** ElevenLabs, Adaption, Crouton Digital and CodeCrafters credits; Devpost lists ₹1L cash. Bounties: Unity (any track), Adaption ($1,000 credits).
+- Venue conflict: Unstop says Kasturba Auditorium, Devpost says M.G. Auditorium, VIT Chennai.
+- Rule: the Round 2 build must match the Round 1 idea and track.
+
+---
+
 ## 1. At a glance
 
 | Item | What we know |
 |---|---|
 | Format | **Web3-only.** Teams pick a track and define their own problem. |
 | Tracks | **DeFi, Public Goods, Open Innovation.** |
-| Round 1 | **Online idea submission on Unstop.** Deadline: **15 Dec 2026, 11:59 pm IST** (Unstop, seen today) vs **24 Dec** (earlier "extended" note). Registration alone does not count; you must submit. DeFy'26 used a provided template on Devfolio; 2027 template not confirmed. |
+| Round 1 | **Online idea submission on Unstop. Deadline: 24 Dec 2026, 11:59 PM IST** (extended; confirmed on Unstop and defy.daocommunity.in, 15 Dec). Registration alone does not count; you must submit. |
 | Round 1 criteria | Innovation, technical depth/complexity, feasibility, real-world impact, scalability and sustainability, effective use of Web3. No weights. |
 | Shortlist | Top **10 teams per track (30)**; RSVP to confirm. |
 | Final | **24 h offline, 9–10 Jan 2027, VIT Chennai.** Top 6 present to a panel. |
 | Team size | **4–6 members (Unstop).** Every member must join the team on Unstop. |
-| Fee | Not found. |
-| Prize | Conflicting: ₹1L / ₹2.24L / "₹20L" (likely incl. perks). Cash per track + infra credits. 2026: $3,250 + sponsor prizes (ThinkRoot Ventures, Inco). |
+| Fee | Free (Unstop, Devpost). |
+| Prize | "₹20 Lakh+" on Unstop = cash + sponsor credits (ElevenLabs, Adaption, Crouton Digital, CodeCrafters); Devpost shows ₹1L cash. Cash for winner and runner-up per track. |
 
 **Go/no-go**
 - **Only go if (1) a fourth member joins today and (2) Round 1 is still open.** Find a fourth member who can own pitch/design or research (a friend from the same college). If either fails, drop DeFy.

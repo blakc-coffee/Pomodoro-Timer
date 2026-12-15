@@ -4,15 +4,25 @@ Written 15 Dec 2026. Sources: `ps_verified.json`, `council_decisions.md`, `verif
 
 ---
 
+## Browser check, 15 Dec 2026
+
+Checked on the official pages ([developerweek-2027-hackathon.devpost.com](https://developerweek-2027-hackathon.devpost.com/)). Where this block and the sections below disagree, this block wins.
+
+- Devpost: submissions **25 Jan 10:00 AM PST to 11 Feb 2027, 10:00 AM PST (11:30 PM IST)**; winners 11 Feb, 4:30 PM PST.
+- **Nine** $1,000 sponsor challenges, all "Coming in January 2027": Crusoe, Databricks, Spotify, Red Hat (2 winners), MESCIUS (2 winners), **Descope, Nimble, SerpApi, GitKraken**.
+- Round 1 (Overall) judging: **progress, concept (real problem), feasibility as a startup**. Teams may enter several challenges. Attendees must pre-register on **both Eventbrite and Devpost**. Team size is not stated on the page.
+
+---
+
 ## 1. At a glance
 
 | Item | Detail |
 |---|---|
 | Format | Devpost; online 25 Jan–11 Feb 2027, plus an in-person part in Santa Clara (10–11 Feb). The team competes online |
 | Launch | Mon **25 Jan 2027**; sponsor briefs say "Coming in January" |
-| Submission deadline | **11 Feb 2027, 10:00 AM PT = 11:30 PM IST** (from developerweek.com; page mixes years, **unverified**). Submit by 10 Feb IST |
+| Submission deadline | **11 Feb 2027, 10:00 AM PST = 11:30 PM IST** (Devpost, confirmed). Submit by 10 Feb IST. |
 | Judging | Round 1: general panel picks one Overall Winner. Round 2: **each sponsor judges only its own challenge**. Top 5 present on the main stage 11 Feb |
-| Sponsors | Crusoe, Databricks, Spotify, Red Hat, MESCIUS. Crusoe $1,000 cash; Red Hat and MESCIUS "$1,000, 2 winners" (third-party listing) |
+| Sponsors | Nine $1K challenges: Crusoe, Databricks, Spotify, Red Hat (2 winners), MESCIUS (2 winners), Descope, Nimble, SerpApi, GitKraken. |
 | Prize | "$11,000+" on Devpost; Overall is a ~$12,500-value package, mostly non-cash. Realistic target: ~$1K sponsor prizes |
 | Team / fee | Free. Team size not confirmed (Devpost norm is up to 4; **unverified**). Teams may enter several challenges with one project |
 | Eligibility | Open to Indian teams online per the team report; read the 2027 eligibility text |

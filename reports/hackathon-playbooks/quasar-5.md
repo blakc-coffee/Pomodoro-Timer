@@ -4,14 +4,26 @@ Written 15 Dec 2026. Sources: `ps_verified.json`, `verification.md`, `council_de
 
 ---
 
+## Browser check, 15 Dec 2026
+
+Checked on the official pages ([quasar-vppcoe.vercel.app](https://quasar-vppcoe.vercel.app/api/problems/pdf), [unstop.com](https://unstop.com/hackathons/quasar-50-36-hour-international-hackathon-vasantdada-patil-pratishthans-college-of-engineering-and-visual-art-1772406)). Where this block and the sections below disagree, this block wins.
+
+- **The Vibration statement (PS04) is "Vibration-Powered Supply for Low-Energy Truck Electronics":** harvest truck-like vibration (piezo or electromagnetic), condition and store it in a supercapacitor or battery, and deliver a regulated 3.3 V to a load under 20 mA. Required tests: variable vibration, repeatability, and ride-through after vibration stops, plus a BOM and an energy budget. **Dhoka-Dhwani (building health) does not answer it and is flagged.** Re-scope it to an energy-harvesting build or drop it before the 25 Dec deck.
+- **PS02 Waste Management is a specific "CompostIQ" build:** a smart dustbin and composting unit for a housing society, with separate wet and dry bins, a unique batch ID, HX711 load-cell weighing, moisture and temperature sensing, automated stirring and output prediction. Thud-Check must be pitched as one module inside that system.
+- Live counts on quasar-vppcoe.vercel.app, 15 Dec: PS01 FinTech 100/100 (full), PS02 27/100, PS03 EdTech 100/100 (full), PS04 21/100. The PS05 Design & Branding count was not shown.
+- Unstop: register by **21 Dec 2026, 11:59 PM**; PPT round to **25 Dec, 11:59 PM**; online PPT presentation 21–30 Dec; final 23–24 Jan. Teams 2–4, free. Prize ₹30,000 per PS (cheque).
+- Terms (20 Oct 2026): open to students and working professionals; judged on innovation, problem understanding, technical feasibility, implementation, impact and presentation quality. The "AI-written content banned" rule was not found on the official pages read today: check the PPT template.
+
+---
+
 ## 1. At a glance
 
 | Item | Detail |
 |---|---|
 | Organiser | Vasantdada Patil Pratishthan's College of Engineering & Visual Arts (VPPCOE & VA), Sion, Mumbai. Contact quasar@pvppcoe.ac.in |
 | Format | 36-hour offline final on campus, **23–24 Jan 2027** (present, get feedback, improve, final evaluation) |
-| Problem statements | Five fixed PS at **₹30,000 each** (₹1.5L total, paid by cheque): PS01 FinTech collections (**full**), **PS02 Waste Management (unit for a housing society)**, PS03 EdTech placement (**full**), **a Vibration PS (text unread)**, a Design PS (campus wayfinding, for Visual Arts students) |
-| Registration | **Closes 21 Dec 2026** (team-reported; one listing says 31 Dec, so treat 21 Dec as binding) |
+| Problem statements | Five fixed PS at **₹30,000 each**: PS01 FinTech collections (**full**), **PS02 Waste Management (CompostIQ smart dustbin + composting unit)**, PS03 EdTech placement (**full**), **PS04 Vibration energy harvesting for truck electronics (3.3 V, <20 mA)**, PS05 Design & Branding. |
+| Registration | **Closes 21 Dec 2026, 11:59 PM IST** (Unstop, confirmed 15 Dec). |
 | PPT submission | **1–25 Dec 2026, 11:59 pm IST.** First 100 PPTs per PS, first come first served. On 11 Dec, PS02 had about 14–18 |
 | Round 1 | Online **5-minute PPT presentation, 20–30 Dec**; results **1–2 Jan** |
 | Team size | **2–4** (trio fits) |

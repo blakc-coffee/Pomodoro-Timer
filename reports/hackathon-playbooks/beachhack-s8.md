@@ -4,6 +4,19 @@ Written 15 Dec 2026. Sources: `ps_verified.json`, `verification.md`, `council_de
 
 ---
 
+## Browser check, 15 Dec 2026
+
+Checked on the official pages ([unstop.com](https://unstop.com/hackathons/beachhack-season-8-christ-college-of-engineering-irinjalakuda-1759192), [www.beachhack.in](https://www.beachhack.in/)). Where this block and the sections below disagree, this block wins.
+
+- Application deadline: **25 Dec 2026, 11:59 PM IST** (Unstop). Screening 2–6 Jan; results 6 Jan; team confirmation 7–12 Jan; on the beach 5 Feb 2 PM to 7 Feb 1 PM.
+- **Problem statements are released at the event.** The idea you submit is only for shortlisting ("Nobody gets a head start"), so our picks are shortlist pitches, not the final build.
+- **Exactly 4 members** (Unstop min = max = 4). Free; food and stay provided. 25 teams on site; last season 210 applied and 21 got in.
+- Use the official abstract template (tinyurl.com/pitch-deck-bh08). Shortlisting rewards a named person (not a category), an honest hard part, knowing what already exists, and a build that four people can finish in a weekend.
+- The track PDF is attached on Unstop: each track lists what is in scope, what is "not this track" and what gets shortlisted. Earth Systems covers fisheries and early warning; The Edge says "not a sensor that posts readings to a dashboard". Main site launches 19 Dec.
+- Prize: Open ₹1,00,000; HackForChrist ₹50,000 (CCE only); ₹7.5L credits; one month of n8n's $50 plan for everyone. MLH official 2027 season.
+
+---
+
 ## 1. At a glance
 
 | Item | Detail |
@@ -11,7 +24,7 @@ Written 15 Dec 2026. Sources: `ps_verified.json`, `verification.md`, `council_de
 | Organiser | Dept. of CSE (CODe), Christ College of Engineering (CCE), Irinjalakuda |
 | Venue | Nidhi Cottage Homestay, Blangad, Chavakkad, Thrissur district (on the beach) |
 | Final | **36 hours, 5–7 Feb 2027** (start time not found) |
-| Screening | **Application + deck only, no demo. Due 25 Dec 2026, 11:59 PM** (per Unstop) |
+| Screening | **Idea + abstract on the official template, due 25 Dec 2026, 11:59 PM IST** (Unstop). Fresh PS are released at the event. |
 | Tracks | Agents in Production; The Toolchain; **The Trust Layer**; The Rails (UPI, ONDC, DigiLocker, ABDM, Bhashini); **The Edge**; **Earth Systems** (fisheries, floods, erosion, early warning) |
 | Competitions | BeachHack Open (all Indian colleges): **₹1,00,000**. HackForChrist (CCE students only): ₹50,000. Two independent panels, 6 winning teams |
 | Prize pool | "₹9L" = ₹1.5L cash + ₹7–7.5L credits; credit sponsors unnamed. Every participant gets one month of n8n's $50 plan |

@@ -6,12 +6,23 @@ Team: 3 students (ML/software x2, hardware builder x1) plus three AI coding agen
 
 ---
 
+## Browser check, 15 Dec 2026
+
+Checked on the official pages ([unstop.com](https://unstop.com/hackathons/kairos-2027-kairos-2027-sathyabama-institute-of-science-and-technology-chennai-tamil-nadu-1832179)). Where this block and the sections below disagree, this block wins.
+
+- Round 0 (application screening) closes **28 Dec 2026, 11:00 PM IST** on Unstop (not 11:59 PM).
+- Teams **3–6**; inter-college and inter-specialisation teams are "subject to organiser confirmation". A valid physical college ID is required. Every member must RSVP on the AWS Meetup page (dual registration).
+- Free for Round 0 and Round 1. Up to 75 finalist teams. Cash prize **to be announced**; AI and cloud credits.
+- Rules on pre-built projects, APIs and code reuse "will be communicated on the official event website". Not yet published.
+
+---
+
 ## 1. At a glance
 
 | Item | What we know |
 |---|---|
 | Organiser | AWS Student Builder Group (Cloud Club), Sathyabama Institute, Chennai 600119. |
-| Round 0 | Registration / Round 0 due **28 Dec 2026, 11:59 pm IST** (Unstop, Internshala). |
+| Round 0 | Registration / Round 0 due **28 Dec 2026, 11:00 PM IST** (Unstop, confirmed 15 Dec). |
 | Online round | Internshala lists an **online round submission due 4 Jan 2027, 6:00 pm IST** (unverified). The repo talks of "Merit Admission" on a **working POC, architecture and defence**, so expect a POC + architecture submission, not just an idea. |
 | Finale | **48 h on site: 11:30 am Fri 22 Jan to 11:30 am Sun 24 Jan 2027.** Indoor Stadium/Auditorium, Sathyabama. |
 | Finalists | "75 elite teams" vs "100 teams" in the same repo. |
@@ -19,7 +30,7 @@ Team: 3 students (ML/software x2, hardware builder x1) plus three AI coding agen
 | AWS | Optional, but Bedrock, Lambda, ECS, DynamoDB, S3, IoT Core "add technical depth". |
 | Team size | **3–5** (repo, Internshala); Unstop says 3–6. A trio is eligible. |
 | Fee | Free for early rounds (Unstop, Internshala). Finale fee not stated. |
-| Prize | ₹1L on the site; ₹1.75L "proposed" in the repo; Unstop "TBA". |
+| Prize | Unstop: cash pool **to be announced**, plus AI and cloud credits. ₹1L on older listings. |
 | IP | "100% IP charter": sponsors get no rights to your code. |
 | Contact | sistawscc@gmail.com (from Unstop). |
 

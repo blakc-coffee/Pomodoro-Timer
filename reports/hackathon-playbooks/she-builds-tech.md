@@ -6,6 +6,15 @@ Written 15 Dec 2026. Sources: `ps_verified.json`, `verification.md`, `council_de
 
 ---
 
+## Browser check, 15 Dec 2026
+
+Checked on the official pages ([shebuildstech.startupmission.in](https://shebuildstech.startupmission.in/)). Where this block and the sections below disagree, this block wins.
+
+- Official site confirms 3.0 is closed: applications closed 10 Sep 2026, 11:59 PM; shortlist 9 Oct; 20-hour AI hackathon 16–17 Oct 2026; pre-incubation Jan–Mar 2027 for the top 20 teams.
+- Eligibility: **women students in Kerala** (UG, diploma, polytechnic, any year; recent graduates not eligible); teams of 2–4; free. The picks remain for the next edition.
+
+---
+
 ## 1. At a glance
 
 | Item | Detail (3.0 pattern; assume similar for the next edition) |

@@ -4,6 +4,15 @@ Written 15 Dec 2026. Sources are `ps_verified.json`, `tn_events_b.md`, `council_
 
 ---
 
+## Browser check, 15 Dec 2026
+
+Checked on the official pages ([unstop.com](https://unstop.com/hackathons/hacknexus27-kpr-institution-of-engineering-and-technology-1825823)). Where this block and the sections below disagree, this block wins.
+
+- Unstop: registration closes **27 Jan 2027, 00:00 IST** (i.e. end of 26 Jan). Fee **₹599 per person**, charged at registration on Unstop. Teams up to 4 (2–4).
+- Prize ₹10,000 / ₹7,500 / ₹5,000 + an internship offer for the best work. Themes as below. No screening round shown on Unstop.
+
+---
+
 ## 1. At a glance
 
 | Item | What we know |

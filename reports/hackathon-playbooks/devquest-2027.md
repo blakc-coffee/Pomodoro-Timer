@@ -4,15 +4,24 @@ Written 15 Dec 2026. Sources: `ps_verified.json`, `council_decisions.md`, `verif
 
 ---
 
+## Browser check, 15 Dec 2026
+
+Checked on the official pages ([mastryhub.com](https://mastryhub.com/event/devquest-cmru)). Where this block and the sections below disagree, this block wins.
+
+- Official page found: **mastryhub.com/event/devquest-cmru.** Registration and Round 1 run 7 Dec to **10 Jan 2027, 11:59 PM IST**. Fee payment 13–17 Jan (₹250 per shortlisted participant); attendance confirmation 17–20 Jan; check-in 22 Jan, 9:00 AM IST.
+- Teams **2–5**, in person at CMR University, Bengaluru, 30 hours. Three tracks confirmed. Hardware teams bring their own components. Prize ₹1,00,000 / ₹60,000 / ₹40,000. An ETH Scholar session is offered on campus.
+
+---
+
 ## 1. At a glance
 
 | Item | Detail |
 |---|---|
 | Format | Online idea round, then a **30-hour on-campus build at CMR University, Bengaluru, 22–23 Jan 2027**. Internshala calls it "hybrid" (unclear) |
 | Tracks | AI & Open Innovation; Web3 & Blockchain; Hardware Innovation. No set problem statements found (they may appear on MastryHub after registration) |
-| Idea deadline | **10 Jan 2027** (time not found; assume 11:59 PM IST and submit by 9 Jan) |
-| Team size | **2–5** (single source), so the trio fits |
-| Fee | Idea round free; **₹250 confirmation fee** if shortlisted (single source) |
+| Idea deadline | **10 Jan 2027, 11:59 PM IST** (MastryHub, confirmed). |
+| Team size | **2–5** (MastryHub, confirmed). |
+| Fee | Round 1 free; **₹250 per shortlisted participant**, paid 13–17 Jan (MastryHub). |
 | Prize | ₹2,00,000 listed; one listing splits it ₹1,00,000 / ₹60,000 / ₹40,000 |
 | Judging | No rubric published. Assume the usual: innovation, feasibility, impact, presentation, track fit |
 | Payout | Indian organiser, INR. No forex issue |

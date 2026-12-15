@@ -1,6 +1,6 @@
 {
   "Agri-Tech Hackathon": {
-    "note": "KJSCE e-CESA 24h sprint on 28-29 Jan; abstract and video by 27 Dec; hardware PS drop 13 Jan, software PS 26 Jan; only paid teams may claim a PS; clashes with Hackcelerate.",
+    "note": "KJSSE e-CESA 24h sprint 28-29 Jan; abstract (5-6 page PDF) and 5-7 min video by 27 Dec 11:59 PM; Rs 500/team after shortlist; hardware PS 13 Jan, software 26 Jan.",
     "ps": [
       {
         "title": "Kata-Sentinel: Cane Fairness Slip",
@@ -35,7 +35,7 @@
     ]
   },
   "Inceptrix 3.0": {
-    "note": "JAIN Bengaluru open innovation with no tracks; teams of 4-5 including at least one woman; free Round 1 due 24 Dec with double-blind review; Rs 1,000 final fee; final 19-20 Feb clashes with HACK 2027.",
+    "note": "JAIN Bengaluru open innovation; teams of 4-5 with at least one woman; free Round 1 due 24 Dec (Devpost 5 PM, Unstop 11:59 PM: use 5 PM); top 120 pay Rs 1,000; final 19-20 Feb.",
     "ps": [
       {
         "title": "Kere-Sentinel: lake fish-kill early warning",
@@ -70,7 +70,7 @@
     ]
   },
   "DevQuest 2027": {
-    "note": "CMR University x MastryHub, Bengaluru, 30h on 22-23 Jan; tracks AI & Open Innovation, Web3 & Blockchain, Hardware Innovation; ideas due 10 Jan; teams 2-5 (single source); clashes with KAIROS and Quasar.",
+    "note": "CMR University x MastryHub, 30h on 22-23 Jan; tracks AI & Open Innovation, Web3 & Blockchain, Hardware Innovation; ideas due 10 Jan 11:59 PM IST; teams 2-5; Rs 250 per shortlisted person.",
     "ps": [
       {
         "title": "JalAudit: tanker litres delivered vs billed",
@@ -105,18 +105,18 @@
     ]
   },
   "Quasar 5.0": {
-    "note": "VPPCOE Sion, 36h on 23-24 Jan; five fixed PS at Rs 30k each; register by 21 Dec and PPT by 25 Dec; 100-PPT cap per PS with PS01/PS03 full; 5-slide deck, AI-written content banned.",
+    "note": "VPPCOE Sion, 36h on 23-24 Jan; five fixed PS at Rs 30k; register by 21 Dec, PPT by 25 Dec; PS01/PS03 full. PS04 is truck vibration energy harvesting, not building health.",
     "ps": [
       {
         "title": "Thud-Check: wing-level wet-waste contamination by drop sound and density",
-        "track": "PS02 Waste Management (unit for a housing society)",
+        "track": "PS02 Waste Management (CompostIQ): add-on to the mandated composting unit",
         "pitch": "A chute station hears and weighs each closed wet-waste bag to score each wing's plastic and glass contamination.",
         "problem": "Housing societies must compost wet waste on site, but plastic and glass inside closed bags ruin composting; cameras cannot see inside bags, and committees cannot tell which wing is responsible.",
         "who": "Mumbai society committees and composter operators. Evidence gap: the BMC bulk-generator threshold (recalled as 100 kg/day or 20,000 m2) is unverified; cite SWM Rules 2016 before the deck.",
         "build": "A chute with an HX711 load cell sampled fast for the impact pulse, a MEMS microphone, a VL53L1X depth sensor for density, a small audio-plus-density classifier, a per-wing weekly scorecard and WhatsApp nudge.",
         "data": "Self-recorded drops of 150-300 bags with known contents; HX711, load cell, INMP441 microphone, VL53L1X; no camera and no public dataset.",
         "demo": "Drop a closed bag hiding a glass jar and wrappers; the score drops, Wing B is flagged and the nudge appears, while a clean bag passes.",
-        "risks": "Accuracy on soft plastics is unknown, so report precision honestly; needs a drop-recording session; CompostIQ is a PS02 rival.",
+        "risks": "PS02 mandates bins, HX711 batches, composting and stirring; Thud-Check must be one module inside that build.",
         "tailscale": "",
         "why": "Sharpened from Segregation Scorecard (6.4), whose camera classifier and wing dashboard matched the naive PS02 answer; sensing closed bags without a camera keeps the PS02 fit.",
         "agents": "A: feature spec, dataset format, evaluation; B: ESP32 firmware streaming load-cell, mic and ToF windows; C: classifier, scorecard and nudge service on simulated drops. Humans: build chute, record labelled drops.",
@@ -124,14 +124,14 @@
       },
       {
         "title": "Dhoka-Dhwani: tenant-owned building-health evidence for C1 disputes",
-        "track": "Vibration PS (confirm the wording in the PS PDF)",
+        "track": "FLAG: PS04 is truck vibration energy harvesting, not building health",
         "pitch": "A column node tracks the building's natural frequency, tilt and crack growth, giving tenants signed evidence for C1 disputes.",
         "problem": "In Mumbai, tenants and landlords file conflicting structural audits over 'C1 dangerous' tags, often to force or resist eviction, and nobody has continuous data on whether the building is actually degrading.",
         "who": "Tenants of old Mumbai buildings and BMC's Technical Advisory Committee, which rules on conflicting audits; tenants contest C1 tags in court and allege landlords use them to evict (Free Press Journal).",
         "build": "ESP32 with an ADXL355 or MPU6050, ambient-vibration FFT tracking of the first natural frequency, an inclinometer and potentiometer crack gauge, HMAC-signed daily records, drift detection and a TAC-ready evidence report.",
         "data": "Self-logged ambient vibration; a cantilever frame model with removable stiffeners to fake stiffness loss; ESP32, accelerometer, crack slider.",
         "demo": "Loosen a stiffener on the model frame; the natural-frequency peak drops 6%, the drift alarm fires and a signed evidence report is generated.",
-        "risks": "Vibration PS text unknown; a MEMS noise floor may miss real building modes; never claim safety certification, only evidence.",
+        "risks": "FLAG: does not answer PS04 (harvest truck vibration, regulated 3.3 V under 20 mA). Re-scope or drop before 25 Dec.",
         "tailscale": "",
         "why": "Sharpened from the 5.4 tilt monitor, which matched the naive building-vibration alert; frequency drift plus the TAC-dispute user adds a sourced, non-obvious angle.",
         "agents": "A: signal spec and synthetic building-mode generator; B: ESP32 sampling, FFT and signing firmware; C: drift detector, dashboard, evidence report. Humans: build cantilever model with stiffeners, mount node, pitch.",
@@ -140,18 +140,18 @@
     ]
   },
   "Ingenium Pragyan'27": {
-    "note": "NIT Trichy hardware hackathon; partner PS from Constelli Signals (Defence) and VyomIC (Space/PNT), released about 10 Dec but not yet read; abstract due 31 Dec must quote the PS; prototype shown 17 Jan.",
+    "note": "NIT Trichy; fixed PS: Constelli Eb/N0 estimator, VyomIC LEO maritime SAR beacon, INTECH LPBF failure detection. PPT due 31 Dec; 50% prototype online 3rd week Jan; final 20 Feb.",
     "ps": [
       {
         "title": "SpoofSentinel: GNSS spoofing and jamming detector",
-        "track": "Space Tech (VyomIC PNT resilience); Defence secondary",
+        "track": "FLAG: fits no published PS; nearest is Space PS-03 (LEO maritime SAR)",
         "pitch": "A Rs 5k box that detects GPS position or time spoofing within seconds, then falls back to inertial navigation.",
         "problem": "GNSS spoofing and jamming now hit Indian airports and border regions, and low-cost vehicles, drones and boats have no way to know their position fix is fake.",
         "who": "Aircraft, drones and vessels near borders: 465 GPS interference or spoofing incidents in the border region, Nov 2023 to Feb 2025 (The420.in); the minister confirmed Delhi spoofing (News On AIR).",
         "build": "Shared beacon board: u-blox M8T raw receiver plus BNO085 IMU on an ESP32 or Pi; rule checks (C/N0, clock jumps, IMU residuals) plus an isolation forest on replayed UBX logs; alert UI and dead-reckoning fallback.",
         "data": "Self-recorded UBX logs around Trichy, TEXBAT if available, RTKLIB; u-blox M8T, BNO085, ESP32 or Pi.",
         "demo": "Replay a recorded spoof trace: the map position teleports, the box turns red, and the IMU track keeps the true path.",
-        "risks": "Transmitting spoofed RF is illegal, so log replay only; order the receiver now; partner PS wording still unread.",
+        "risks": "FLAG: Ingenium requires exactly one published PS; GNSS spoof detection is none of the three. Re-map before 31 Dec or drop.",
         "tailscale": "",
         "why": "Mean 7.8/10, top at Pragyan; VyomIC's brief in hardware. Adopted the P1-Lite build (8.0, feasibility only) without NavIC; Jammer-Hunter localisation kept as a stretch.",
         "agents": "A: UBX log schema, replay harness, integration; B: detection rules and isolation forest on recorded and synthetic spoof logs; C: map UI and dead-reckoning fallback. Humans: wire receiver and IMU, record drives.",
@@ -159,14 +159,14 @@
       },
       {
         "title": "Drone Tripwire: hover-and-drop detection for narco-drones",
-        "track": "Defence (Constelli Signals)",
+        "track": "FLAG: fits no published PS; Defence PS-01 is an Eb/N0 estimator",
         "pitch": "Cheap time-synced microphone nodes locate small drones and flag the hover that marks a payload drop.",
         "problem": "Pakistani drones drop heroin and pistols across the Punjab border at night; patrols find drop sites late, and most sites lack radar to see where a drone paused.",
         "who": "Border forces: BSF seized 272 drones and over 367 kg of heroin on the Punjab border from January to November 2025 (News On AIR).",
         "build": "Three or four ESP32 plus INMP441 nodes with GNSS-PPS time sync, propeller-harmonic detection, TDOA localisation, a hover detector from steady position and harmonic load change, and a Pi map hub.",
         "data": "Public drone-audio datasets (check licence), recorded hall noise, synthetic TDOA traces; ESP32s, INMP441 mics, GNSS PPS module.",
         "demo": "A speaker on a pole plays drone audio moving, then hovering; the map draws the track and drops a pin where it hovered.",
-        "risks": "Hall noise and sync accuracy; indoor flight may be refused; hover inference unproven, so report localisation error honestly.",
+        "risks": "FLAG: Defence PS is Constelli's blind Eb/N0 estimator, not drone detection. Re-map before 31 Dec or drop.",
         "tailscale": "",
         "why": "Sharpened from the 5.4 acoustic detector, a common defence-hackathon answer; drop-site pinning targets the sourced Punjab narco-drone pattern and covers Constelli's track.",
         "agents": "A: TDOA simulator and accuracy tests; B: node firmware for sampling, PPS stamping, harmonic detection; C: localisation, hover detector, map hub. Humans: wire nodes, survey positions, record noise, pitch.",
@@ -175,7 +175,7 @@
     ]
   },
   "BeachHack Season 8": {
-    "note": "CCE Irinjalakuda at Chavakkad beach, 36h on 5-7 Feb; six tracks including Earth Systems and Agents in Production; exactly 4 members; deck-only screening due 25 Dec; clashes with Hacksprint and HackNexus.",
+    "note": "CCE Irinjalakuda at Chavakkad, 36h 5-7 Feb; exactly 4 members; idea deck due 25 Dec 11:59 PM; fresh PS given on the beach, so the idea only earns shortlisting; 25 teams.",
     "ps": [
       {
         "title": "Kadal-Kavalan: harbour-mouth go/no-go and capsize SOS",
@@ -186,7 +186,7 @@
         "build": "Ellai board (ESP32, GPS, MPU6050, LoRa) in an IP67 box with capsize logic, rules-based bar-crossing risk from wave, tide and wind forecasts, a Malayalam TTS alert, and an n8n escalation flow.",
         "data": "Open-Meteo Marine (INCOIS if accessible), tide tables, Sarvam or Bhashini Malayalam TTS, n8n; ESP32, GPS, IMU, LoRa.",
         "demo": "Tip the boat-box in a sea-water tub, with the real sea as a bonus; the shore laptop shows CAPSIZE with coordinates and the family's phone rings.",
-        "risks": "INCOIS access unverified; LoRa range untested; check existing government transponder schemes first.",
+        "risks": "INCOIS access unverified; LoRa range untested; check existing government transponder schemes first; fresh PS on site may differ.",
         "tailscale": "",
         "why": "Mean 8.6/10, the highest of all 20 events; it matches the Earth Systems text word for word. Adopted the Ellai-board build (8.0, feasibility only).",
         "agents": "A: alert spec, risk rules, integration; B: capsize firmware and LoRa packets with an IMU replay simulator; C: forecast pipeline, Malayalam TTS, n8n escalation. Humans: box, tub and sea tests, pitch.",
@@ -210,7 +210,7 @@
     ]
   },
   "KAIROS 2027": {
-    "note": "AWS Student Builder Group, Sathyabama Chennai, 48h on 22-24 Jan; official page shows one Open Innovation track; AWS optional but adds depth; 200-point Z-scored judging with defence; Round 0 by 28 Dec.",
+    "note": "AWS Student Builder Group, Sathyabama Chennai, 48h 22-24 Jan; Round 0 closes 28 Dec 11:00 PM IST; teams 3-6; prize TBA; inter-college teams subject to organiser confirmation; physical college ID.",
     "ps": [
       {
         "title": "Marunthu-Check: CDSCO batch alert at the pharmacy counter",
@@ -245,11 +245,11 @@
     ]
   },
   "Hackverse'27": {
-    "note": "SRM Ramapuram CSE, 24h on 31 Jan-1 Feb; seven tracks but only AI & Generative Apps and Web3 confirmed; teams 2-4, free; same campus as Hackcelerate two days earlier, so topics must differ.",
+    "note": "SRM Ramapuram CSE (Texus'27 on Devfolio), 24h 31 Jan-1 Feb; seven tracks; PS released at opening ceremony; teams 2-4, free; registration closes 24 Jan 11:59 PM IST.",
     "ps": [
       {
         "title": "Patta-Watch: someone is selling your land",
-        "track": "Cybersecurity & Digital Trust (likely) or AI & Generative Apps",
+        "track": "T05 FinTech & Cybersecurity (or T01 AI & Generative Apps)",
         "pitch": "An agent watches a family's land encumbrance record and alerts them in Tamil within hours of any unexpected transaction.",
         "problem": "Fraudsters impersonate elderly or absent owners to register fake sale deeds, and owners often learn months later, after the objection window has closed.",
         "who": "Elderly and absentee owners, subscribed by an adult or NRI child. Chennai police arrested five for impersonating an 88-year-old to grab a Rs 4 cr+ Thiruvallur plot (DT Next).",
@@ -280,7 +280,7 @@
     ]
   },
   "DeveloperWeek Hackathon": {
-    "note": "Devpost, online 25 Jan-11 Feb; sponsors Crusoe, Databricks, Spotify, Red Hat and MESCIUS with briefs due in January; each sponsor judges its own challenge (about $1K each); W-8BEN needed for prizes.",
+    "note": "Devpost, online 25 Jan-11 Feb (11:30 PM IST); nine $1K sponsor challenges (Crusoe, Databricks, Spotify, Red Hat, MESCIUS, Descope, Nimble, SerpApi, GitKraken); briefs in January; W-8BEN.",
     "ps": [
       {
         "title": "Agent Flight Recorder on Databricks",
@@ -315,7 +315,7 @@
     ]
   },
   "Hacksprint 3.0": {
-    "note": "KAHE Coimbatore, 36h on 5-6 Feb; tracks AgroTech, EduTech, MedTech, WildVision and Open; idea PPT due 28 Dec; clashes with HackNexus and BeachHack.",
+    "note": "KAHE Coimbatore, 36h 5-6 Feb; tracks AgroTech, EduTech, MedTech, WildVision, Open, plus Cyberwave Physical AI; idea PPT on Devfolio by 28 Dec 11:59 PM; shortlist 5 Jan; teams 2-5.",
     "ps": [
       {
         "title": "Aanai-Mesh: seismic footfall plus household-targeted elephant alerts",
@@ -350,7 +350,7 @@
     ]
   },
   "MICROHACK'27": {
-    "note": "Microchip Centre for Edge and Embedded Intelligence, Chennai, 36h from 25 Feb; published Automotive Embedded PS (EV BMS, secure ECU with IDS); treat 23 Jan as the registration deadline; host college unverified.",
+    "note": "Microchip edge-AI centre at SRM Easwari (Internshala only; no official page found); 36h from 25 Feb; free; teams 2-4; register by 23 Jan.",
     "ps": [
       {
         "title": "CAN-Guard: in-vehicle IDS with sender fingerprinting",
@@ -385,7 +385,7 @@
     ]
   },
   "HackIndia Overdrive": {
-    "note": "Muthayammal Engineering College, Rasipuram (Namakkal), 11-12 Feb; tracks AI Agents, Web3, DeepTech, Hardware/IoT and Open; free, shortlisted entry; registration closes 10 Feb; Spark-style rubric expected.",
+    "note": "Muthayammal Engineering College, Rasipuram, 11-12 Feb; tracks AI Agents, Web3, DeepTech, Hardware/IoT, Open; open PS; free, shortlisted entry; registration closes 10 Feb 9:00 AM IST.",
     "ps": [
       {
         "title": "Mutta-Kaval: day-ahead heat plan for layer sheds",
@@ -420,7 +420,7 @@
     ]
   },
   "Hack-Nation Global AI": {
-    "note": "MIT Sloan AI Club, 24h on 27-28 Feb, online and hubs; selective entry (about 2,000 of 5,500 accepted in 2026); must build for one sponsor challenge, still unannounced, so both picks are templates.",
+    "note": "Hack-Nation 8, 24h 27-28 Feb; no India hub, so online; teams up to 4; next application batch closes 19 Dec 1:29 PM IST; challenges revealed at kickoff, partners named 10 Jan.",
     "ps": [
       {
         "title": "OTP-Access: computer-use accessibility auditor",
@@ -455,7 +455,7 @@
     ]
   },
   "HackTitan": {
-    "note": "Online 2-4 Feb, 48h; aggregator-only listing, organiser 'IWU' unverified and no Devpost page found; tags Beginner Friendly, Databases, DevOps; teams up to 8; runs inside DeveloperWeek's window.",
+    "note": "Devpost page exists (hacktitan.devpost.com, organiser IWU), online 2-4 Feb, students only; but judges read 'idk' and rules are blank, so treat as low-trust.",
     "ps": [
       {
         "title": "Migration Guard: stop agents wrecking your database",
@@ -490,7 +490,7 @@
     ]
   },
   "HACK 2027": {
-    "note": "SIMATS Saveetha Chennai; tracks App Development and Cybersecurity; official PS due about 1 Jan, online round 1-20 Jan, 24h finale 18-19 Feb; re-map both picks to the official wording; clashes with Inceptrix.",
+    "note": "SIMATS Saveetha Chennai; register on Devfolio by 19 Jan 11:59 PM IST; PPT screening late Jan; top 75 (Devfolio) or 60 (Unstop); 24h finale 18-19 Feb; no official PS list yet.",
     "ps": [
       {
         "title": "APK-Sentry: stealer-APK triage and C2 takedown pack",
@@ -525,7 +525,7 @@
     ]
   },
   "HackNexus'27": {
-    "note": "KPRIET AI&DS + ACM Coimbatore, 24h on 5-6 Feb; themes AI/ML, Cyber, Industry 4.0/5.0, MedTech, Robotics, Open; Rs 599 per person; clashes with Hacksprint, so treat as a fallback.",
+    "note": "KPRIET AI&DS + ACM Coimbatore, 24h 5-6 Feb; themes AI/ML, Cyber, Industry 4.0/5.0, MedTech, Robotics, Open; Rs 599 per person; registration closes 26 Jan; fallback to Hacksprint.",
     "ps": [
       {
         "title": "Modbus-Guard: shop-floor PLC intrusion detection",
@@ -560,7 +560,7 @@
     ]
   },
   "Hackcelerate '27": {
-    "note": "SRM Ramapuram Big Data & Cloud dept, 24h on 29-30 Jan; tracks Web3, Healthcare, Hardware & IoT, Environment, Fintech, Open; teams 2-4; weakest slate after city rules, and it clashes with Agri-Tech KJSCE.",
+    "note": "SRM Ramapuram DSC, 24h 29-30 Jan; six tracks; teams 2-4, free; Devfolio registration open to 27 Jan 11:59 PM IST; no online screening round; clashes with Agri-Tech KJSCE.",
     "ps": [
       {
         "title": "Mismatch Pre-flight: catch EPF/ITR rejections early",
@@ -595,7 +595,7 @@
     ]
   },
   "ImpactHack 2027": {
-    "note": "Bristol x Mumbai hub, 24h on 13-14 Feb; AI and data science; no tracks published and sponsors set challenge tracks on the day; confirm non-Bristol students may enter the Mumbai hub.",
+    "note": "Bristol x Mumbai hubs, 24h 13-14 Feb; MLH; open to students from any college or country, 18+; free; tickets go live 11 Jan; no tracks, sponsors set challenges.",
     "ps": [
       {
         "title": "Dust-Proof Lite: construction-dust attribution",
@@ -630,7 +630,7 @@
     ]
   },
   "She Builds Tech 3.0": {
-    "note": "KSUM women-only AI hackathon; 3.0 already ran on 16-17 Oct 2026, so these picks target the next edition (likely about Oct 2027); teams of 2-4 must be all women.",
+    "note": "KSUM women-only AI hackathon; 3.0 ran 16-17 Oct 2026 (applications closed 10 Sep), so picks target the next edition; teams of 2-4 Kerala women students.",
     "ps": [
       {
         "title": "Vaayana-Meter: Malayalam reading fluency check",
@@ -665,7 +665,7 @@
     ]
   },
   "DeFy'27": {
-    "note": "VIT Chennai, Web3-only; tracks DeFi, Public Goods and Open Innovation with self-defined problems; Round 1 extended to 24 Dec (some listings still say 14-15 Dec); 30 finalists, 24h final 9-10 Jan.",
+    "note": "VIT Chennai, Web3-only; tracks DeFi, Public Goods, Open Innovation; Round 1 extended to 24 Dec 11:59 PM IST; teams 4-6, free; check-in portal signup; 30 finalists; 24h final 9-10 Jan.",
     "ps": [
       {
         "title": "zk-Ellai: prove the boat stayed in Indian waters",

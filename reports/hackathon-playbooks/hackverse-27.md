@@ -6,13 +6,23 @@ Team: 3 students (ML/software x2, hardware builder x1) plus three AI coding agen
 
 ---
 
+## Browser check, 15 Dec 2026
+
+Checked on the official pages ([hackverse2027.vercel.app](https://hackverse2027.vercel.app/tracks), [texus27.devfolio.co](https://texus27.devfolio.co/overview)). Where this block and the sections below disagree, this block wins.
+
+- Registration is on **Devfolio as "Texus 2027"** (texus27.devfolio.co) and closes **24 Jan 2027, 11:59 PM IST**. The site says "Sunday, 25 January", but 25 Jan 2027 is a Monday. The "15 Jan" listing is not supported by official pages.
+- Seven tracks: T01 AI & Generative Apps, T02 Web3 & Blockchain, T03 HealthTech, T04 Smart Cities & Sustainability, **T05 FinTech & Cybersecurity**, T06 EdTech, T07 Open Innovation. **Detailed problem statements are released at the opening ceremony.** Patta-Watch moves to T05.
+- Teams 2–4, free. Hacking 31 Jan 9:00 AM to 1 Feb 9:00 AM; results at noon. Venue to be announced. Prize ₹1L+.
+
+---
+
 ## 1. At a glance
 
 | Item | What we know |
 |---|---|
 | Dates | **24 h, 31 Jan – 1 Feb 2027**, SRM IST Ramapuram, Chennai. Start time not found (Hackcelerate on the same campus ran 10 am to 10 am). |
-| Tracks | "7 tracks". Confirmed: **T01 AI & Generative Apps**, **T02 Web3 & Blockchain**. Sibling page lists Healthcare & Biomedical, **Cybersecurity & Digital Trust**, Sustainability, Smart Cities & IoT. |
-| Registration | Closes **25 Jan 2027** (one listing says 15 Jan). Treat **15 Jan** as the real deadline. |
+| Tracks | Seven: T01 AI & Generative Apps, T02 Web3 & Blockchain, T03 HealthTech, T04 Smart Cities & Sustainability, T05 FinTech & Cybersecurity, T06 EdTech, T07 Open Innovation. PS released at the opening ceremony. |
+| Registration | Devfolio (Texus 2027) closes **24 Jan 2027, 11:59 PM IST**. |
 | Screening | Unknown. Expect a PPT round (Texus 2026 pattern: 6–8 slides, top 60). |
 | Team size / fee | **2–4, free.** |
 | Prize | ₹1L+ pool. |
