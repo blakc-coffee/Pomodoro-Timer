@@ -290,4 +290,4 @@ Swapped EV batteries pass through many riders, and a pack that was dropped, over
 
 **Lead with CAN-Guard.** It mirrors an official PS directly, uses Microchip silicon naturally (MCP2515, ATECC608), scored 7.6 at the council (top at this event), and has an unmistakable physical demo in the needle. The voltage-fingerprint twist separates it from the stack of timing-only IDS entries.
 
-**Swap-Ledger BMS** is the second choice. It also mirrors an official PS and has stronger India evidence, but the venue's Li-ion ban means a simulated pack, which makes for a weaker live moment.
+**Swap-Ledger BMS** is the second choice. It also mirrors an official PS and has stronger India evidence, but keeping Li-ion cells off the venue bench (our own safety rule; no venue rule is published) means a simulated pack, which makes for a weaker live moment.

@@ -1,0 +1,33 @@
+{
+  "Ingenium Pragyan'27": [
+    "Quote the partner PS line by line in the abstract and map each requirement to a feature.",
+    "Bring a powered device showing live satellites; run the spoof demo by log replay, fully offline.",
+    "Show measured numbers: detection latency, false alarms per hour, dead-reckoning drift at 60 seconds.",
+    "State on the method slide that no RF is transmitted; replay only, and keep a backup video."
+  ],
+  "KAIROS 2027": [
+    "Submit a working POC early; Z-scored checkpoints reward steady visible progress across the 48 hours.",
+    "Make every AWS service do real work and defend each one in one sentence.",
+    "Demo a real strip scan turning red with the exact CDSCO alert line cited.",
+    "Keep an offline SQLite mode and recorded video in case AWS or Wi-Fi fails."
+  ],
+  "Hackverse'27": [
+    "Expect a 6-8 slide PPT round; name a Chennai user and cite one news figure.",
+    "Demo one flow: two EC uploads, a flagged sale deed, a Tamil call ringing.",
+    "Skip land-on-blockchain clichés; for Web3, show the drand beacon unlocking the paper live.",
+    "Never reuse a Hackcelerate topic; the same faculty may judge both events."
+  ],
+  "Hackcelerate '27": [
+    "Follow the official PPT template exactly and submit the same PDF from every member.",
+    "Big Data judges: show a visible ingest-parse-join-rules pipeline and a deployed, login-protected link.",
+    "Lead with a live rupee compensation counter on a failed UPI debit.",
+    "Use synthetic documents only, cite the RBI clause, and keep an offline mode."
+  ]
+  ,
+  "DeFy'27": [
+    "Confirm today's Unstop deadline and 4-6 team rule; add a fourth member before submitting.",
+    "Answer why zk and why chain in one sentence a non-crypto judge accepts.",
+    "Demo a testnet-verified proof beside a blurred map, plus a failing track that publishes nothing.",
+    "Finish with an investor-style deck: user, adoption path, business model, and the ask."
+  ]
+}
