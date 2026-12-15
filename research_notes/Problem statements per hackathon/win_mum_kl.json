@@ -1,0 +1,32 @@
+{
+  "Agri-Tech Hackathon": [
+    "Submit abstract plus a 5-7 minute unlisted video showing real hardware by 27 Dec, 11:59 pm.",
+    "Re-map the pitch to the 13 Jan hardware PS wording; electronics judges reward working hardware.",
+    "Let a judge weigh a bag, then trigger the hidden remote so the slip prints TAMPER.",
+    "Run the demo over USB serial, not Wi-Fi; record a backup video at hour 18."
+  ],
+  "Quasar 5.0": [
+    "Register by 21 Dec and submit early; PPTs are capped at 100 per PS.",
+    "Slide 0 plus exactly 5 human-written slides with references; no AI-generated content.",
+    "Show real sensor waveforms as feasibility proof, then a judge drops a mystery closed bag.",
+    "Act visibly on feedback-round comments before the final evaluation."
+  ],
+  "ImpactHack 2027": [
+    "Confirm Mumbai-hub eligibility first; pick a sponsor track on the day and use its data.",
+    "Lead with honest evaluation: baseline, time-split or placebo test, and stated limits.",
+    "Submit a clean repo, a working app link and a 2-3 minute video before the deadline.",
+    "Frame results as prioritisation, never causal proof; show one big lift-over-random number."
+  ],
+  "BeachHack Season 8": [
+    "Recruit a fourth member, ideally Malayalam-speaking; screening is deck-only, due 25 Dec.",
+    "Put sourced Kerala evidence and a hardware photo in the deck; match the track text.",
+    "In the 7-minute pitch, tip the box into sea water and make a phone ring.",
+    "Use n8n visibly for escalation and prepare crisp answers for the 3-minute Q&A."
+  ],
+  "She Builds Tech 3.0": [
+    "3.0 already ran in Oct 2026; target the next edition with an all-women team of 2-4.",
+    "The written application is the main gate: sourced Kerala need, pilot partner, clear AI role.",
+    "Demo one polished live feature, such as catching planted reading mistakes in real time.",
+    "Judges fund pre-incubation, so show a pilot plan and business model alongside the demo."
+  ]
+}

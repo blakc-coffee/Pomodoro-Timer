@@ -1,0 +1,32 @@
+{
+  "Hacksprint 3.0": [
+    "Submit the idea PPT by 27 Dec using their headings: problem, solution, innovation, feasibility, impact, team.",
+    "Lead with geophone footfall and household-targeted Tamil calls, not another camera-plus-SMS elephant alert.",
+    "Demo moment: sandbag footfall triggers detection and a judge's phone rings naming their house.",
+    "Functionality is judged, so freeze features at hour 26 and keep replay plus backup video ready."
+  ],
+  "MICROHACK'27": [
+    "Register by 22 Jan and mirror an official problem statement's wording in every slide.",
+    "Use Microchip silicon visibly: MCP2515 CAN controllers and ATECC608 keys, with edge inference on the MCU.",
+    "Demo moment: spoofed speed jumps the needle, then IDS holds it steady and names the impostor ECU.",
+    "Show HCRL only as a baseline; voltage fingerprinting is the differentiator. Bring spare transceivers."
+  ],
+  "HackIndia Overdrive": [
+    "Register early in January; shortlisting is the gate and registration closes 10 Feb, 9 AM.",
+    "Expect technical depth 30 and demo 25: show the fitted shed model, optimiser and results chart.",
+    "Demo moment: day-ahead plan keeps THI under the danger line while a threshold controller crosses it.",
+    "Keep the LLM behind one interface so any AI-tool sponsor can be swapped in for its prize."
+  ],
+  "HACK 2027": [
+    "Re-map picks to the official problem statements released about 1 Jan; submit the PPT by 18 Jan.",
+    "Lead with C2 extraction and takedown drafting; a permission-based APK classifier is the naive answer.",
+    "Demo moment: forward a harmless look-alike challan.apk and the bot names its Telegram drop box in Tamil.",
+    "Never run live malware or contact attacker endpoints at the venue; show VM-only evaluation numbers."
+  ],
+  "HackNexus'27": [
+    "Attend only if not shortlisted at Hacksprint on 4 Jan; register by 24 Jan.",
+    "Fit 24 hours: one physical moment, a simulated PLC first, real hardware by hour six.",
+    "Demo moment: the attacker writes max speed and the conveyor holds steady while the rogue IP is named.",
+    "Show proper ML evaluation on CIC Modbus 2023 and close the Indian ICS evidence gap beforehand."
+  ]
+}
